@@ -21,27 +21,32 @@ import nodejs from '../../../assets/tools/nodejs.svg';
 import expressjs from '../../../assets/tools/expressjs.svg';
 import postgresql from '../../../assets/tools/postgresql.svg';
 
+const SOLID_TILE_SIZE = 'h-8 w-auto sm:h-9 lg:h-10';
+const STANDARD_MARK_SIZE = 'h-9 w-auto max-w-[44px] sm:h-10 sm:max-w-[48px] lg:h-11 lg:max-w-[52px]';
+const PORTRAIT_MARK_SIZE = 'h-9 w-auto sm:h-10 lg:h-11';
+const WIDE_MARK_SIZE = 'h-7 w-auto max-w-[48px] sm:h-8 sm:max-w-[54px] lg:h-9 lg:max-w-[58px]';
+
 const creativeTools = [
-  { name: 'Adobe Premiere Pro', icon: adobePremierePro },
-  { name: 'Adobe Photoshop', icon: adobePhotoshop },
-  { name: 'Adobe Illustrator', icon: adobeIllustrator },
-  { name: 'Figma', icon: figma },
-  { name: 'Filmora', icon: filmora },
-  { name: 'CorelDRAW', icon: corelDraw },
+  { name: 'Adobe Premiere Pro', icon: adobePremierePro, sizeClass: SOLID_TILE_SIZE },
+  { name: 'Adobe Photoshop', icon: adobePhotoshop, sizeClass: SOLID_TILE_SIZE },
+  { name: 'Adobe Illustrator', icon: adobeIllustrator, sizeClass: SOLID_TILE_SIZE },
+  { name: 'Figma', icon: figma, sizeClass: PORTRAIT_MARK_SIZE },
+  { name: 'Filmora', icon: filmora, sizeClass: SOLID_TILE_SIZE },
+  { name: 'CorelDRAW', icon: corelDraw, sizeClass: PORTRAIT_MARK_SIZE },
 ];
 
 const developmentTools = [
-  { name: 'HTML5', icon: html5 },
-  { name: 'CSS3', icon: css3 },
-  { name: 'JavaScript', icon: javascript },
-  { name: 'TypeScript', icon: typescript },
-  { name: 'React', icon: react },
-  { name: 'Vite', icon: vite },
-  { name: 'Next.js', icon: nextjs },
-  { name: 'Spring Boot', icon: springBoot },
-  { name: 'Node.js', icon: nodejs },
-  { name: 'Express.js', icon: expressjs },
-  { name: 'PostgreSQL', icon: postgresql },
+  { name: 'HTML5', icon: html5, sizeClass: STANDARD_MARK_SIZE },
+  { name: 'CSS3', icon: css3, sizeClass: STANDARD_MARK_SIZE },
+  { name: 'JavaScript', icon: javascript, sizeClass: SOLID_TILE_SIZE },
+  { name: 'TypeScript', icon: typescript, sizeClass: SOLID_TILE_SIZE },
+  { name: 'React', icon: react, sizeClass: STANDARD_MARK_SIZE },
+  { name: 'Vite', icon: vite, sizeClass: STANDARD_MARK_SIZE },
+  { name: 'Next.js', icon: nextjs, sizeClass: STANDARD_MARK_SIZE },
+  { name: 'Spring Boot', icon: springBoot, sizeClass: STANDARD_MARK_SIZE },
+  { name: 'Node.js', icon: nodejs, sizeClass: STANDARD_MARK_SIZE },
+  { name: 'Express.js', icon: expressjs, sizeClass: WIDE_MARK_SIZE },
+  { name: 'PostgreSQL', icon: postgresql, sizeClass: STANDARD_MARK_SIZE },
 ];
 
 function MarqueeRow({ items, direction, ariaLabel }) {
@@ -68,14 +73,16 @@ function MarqueeRow({ items, direction, ariaLabel }) {
               {set.map((item, itemIndex) => (
                 <div
                   key={`${item.name}-${setIndex}-${itemIndex}`}
-                  className="flex shrink-0 items-center gap-3 sm:gap-4 px-4 sm:px-5 py-2.5 sm:py-3.5 rounded-xl bg-[#F1F5F9]/70 border border-[#0F172A]/10 text-[#0F172A] shadow-xs hover:bg-[#FFFFFF] hover:border-[#00488E]/40 hover:shadow-sm transition-all duration-300"
+                  className="flex shrink-0 items-center gap-3 sm:gap-4 min-h-[58px] sm:min-h-[68px] lg:min-h-[72px] px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-[#F1F5F9]/70 border border-[#0F172A]/10 text-[#0F172A] shadow-xs hover:bg-[#FFFFFF] hover:border-[#00488E]/40 hover:shadow-sm transition-all duration-300"
                   role="listitem"
                 >
-                  <img
-                    src={item.icon}
-                    alt={`${item.name} icon`}
-                    className="h-9 w-9 sm:h-11 sm:w-11 lg:h-12 lg:w-12 flex-shrink-0 object-contain transition-transform duration-300"
-                  />
+                  <div className="flex shrink-0 items-center justify-center">
+                    <img
+                      src={item.icon}
+                      alt={`${item.name} icon`}
+                      className={`${item.sizeClass} flex-shrink-0 object-contain transition-transform duration-300`}
+                    />
+                  </div>
                   <span className="whitespace-nowrap text-[14px] sm:text-[15px] font-medium leading-[1.3] text-[#00488E]">
                     {item.name}
                   </span>
