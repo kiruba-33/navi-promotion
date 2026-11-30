@@ -12,7 +12,7 @@ const PortfolioModal = lazy(() => import("./PortfolioModal"));
 
 export default function PortfolioGrid() {
   const [activeCategory, setActiveCategory] =
-    useState("Digital Marketing");
+    useState("All");
 
   const [activeSubCategory, setActiveSubCategory] =
     useState("All");
@@ -21,6 +21,8 @@ export default function PortfolioGrid() {
     useState(null);
 
   const [hasOpenedModal, setHasOpenedModal] = useState(false);
+
+  const mainCategories = ["All", ...Object.keys(categories)];
 
   const handleCategoryChange = (category) => {
     setActiveCategory(category);
@@ -32,13 +34,16 @@ export default function PortfolioGrid() {
     setSelectedProject(project);
   };
 
-  const filteredProjects = portfolioItems.filter(
-    (item) =>
-      item.category === activeCategory &&
-      (activeSubCategory === "All"
-        ? true
-        : item.subCategory === activeSubCategory)
-  );
+  const filteredProjects =
+    activeCategory === "All"
+      ? portfolioItems
+      : portfolioItems.filter(
+          (item) =>
+            item.category === activeCategory &&
+            (activeSubCategory === "All"
+              ? true
+              : item.subCategory === activeSubCategory)
+        );
 
   return (
     <section className="py-14 sm:py-16 lg:py-20 bg-[#FFFFFF]">
@@ -49,7 +54,7 @@ export default function PortfolioGrid() {
           <span
             className="
               label-text
-              text-[#2563EB]
+              text-[#00488E]
             "
           >
             Portfolio
@@ -88,82 +93,108 @@ export default function PortfolioGrid() {
             gap-3
           "
         >
-          {Object.keys(categories).map(
-            (category) => (
-              <button
-                key={category}
-                onClick={() =>
-                  handleCategoryChange(category)
-                }
-                className={`
-                  rounded-[10px]
-                  px-5
-                  py-2.5
-                  text-[14px]
-                  font-medium
-                  transition-all
-                  duration-200
-                  select-none
-                  cursor-pointer
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]
-
-                  ${
-                    activeCategory === category
-                      ? "bg-[#102A56] text-[#FFFFFF] shadow-sm"
-                      : "bg-[#F1F5F9] text-[#0F172A] border border-[#0F172A]/10 hover:bg-[#102A56] hover:text-[#FFFFFF]"
+          {mainCategories.map(
+            (category) => {
+              const isActive = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() =>
+                    handleCategoryChange(category)
                   }
-                `}
-              >
-                {category}
-              </button>
-            )
+                  className={`
+                    inline-flex
+                    items-center
+                    gap-2
+                    rounded-[10px]
+                    px-5
+                    py-2.5
+                    text-[14px]
+                    font-medium
+                    transition-all
+                    duration-200
+                    select-none
+                    cursor-pointer
+                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E]
+
+                    ${
+                      isActive
+                        ? "bg-[#00488E] text-[#FFFFFF] shadow-sm"
+                        : "bg-[#F1F5F9] text-[#0F172A] border border-[#0F172A]/10 hover:bg-[#00488E] hover:text-[#FFFFFF]"
+                    }
+                  `}
+                >
+                  {isActive && (
+                    <span
+                      className="h-1.5 w-1.5 rounded-full bg-[#F7A800]"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>{category}</span>
+                </button>
+              );
+            }
           )}
         </div>
 
         {/* Sub Categories */}
-        <div
-          className="
-            mb-12
-            flex
-            flex-wrap
-            justify-center
-            gap-2.5
-          "
-        >
-          {categories[activeCategory].map(
-            (subCategory) => (
-              <button
-                key={subCategory}
-                onClick={() =>
-                  setActiveSubCategory(
-                    subCategory
-                  )
-                }
-                className={`
-                  rounded-[8px]
-                  px-4
-                  py-2
-                  text-[12px]
-                  sm:text-[13px]
-                  font-medium
-                  tracking-[0.02em]
-                  transition-all
-                  duration-200
-                  select-none
-                  cursor-pointer
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]
-
-                  ${
-                    activeSubCategory === subCategory
-                      ? "bg-[#2563EB] text-[#FFFFFF] border border-[#2563EB] shadow-xs"
-                      : "border border-[#0F172A]/15 bg-[#FFFFFF] text-[#0F172A]/75 hover:border-[#2563EB] hover:text-[#2563EB]"
+        {activeCategory !== "All" && categories[activeCategory] && (
+          <div
+            className="
+              mb-8
+              flex
+              flex-wrap
+              justify-center
+              gap-2.5
+            "
+          >
+            {categories[activeCategory].map(
+              (subCategory) => (
+                <button
+                  key={subCategory}
+                  type="button"
+                  onClick={() =>
+                    setActiveSubCategory(
+                      subCategory
+                    )
                   }
-                `}
-              >
-                {subCategory}
-              </button>
-            )
-          )}
+                  className={`
+                    rounded-[8px]
+                    px-4
+                    py-2
+                    text-[12px]
+                    sm:text-[13px]
+                    font-medium
+                    tracking-[0.02em]
+                    transition-all
+                    duration-200
+                    select-none
+                    cursor-pointer
+                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E]
+
+                    ${
+                      activeSubCategory === subCategory
+                        ? "bg-[#00488E] text-[#FFFFFF] border border-[#00488E] shadow-xs"
+                        : "border border-[#0F172A]/15 bg-[#FFFFFF] text-[#0F172A]/75 hover:border-[#00488E] hover:text-[#00488E]"
+                    }
+                  `}
+                >
+                  {subCategory}
+                </button>
+              )
+            )}
+          </div>
+        )}
+
+        {/* Accurate Active Project Count */}
+        <div className="mb-8 flex items-center justify-between border-b border-[#0F172A]/10 pb-3.5 text-[13px] text-[#0F172A]/65">
+          <span>
+            Showing <strong className="font-semibold text-[#0F172A]">{filteredProjects.length}</strong>{" "}
+            {filteredProjects.length === 1 ? "project" : "projects"}
+            {activeCategory !== "All" ? ` in ${activeCategory}` : " across all categories"}
+            {activeCategory !== "All" && activeSubCategory !== "All" ? ` · ${activeSubCategory}` : ""}
+          </span>
         </div>
 
         {/* Portfolio Grid */}
@@ -171,10 +202,12 @@ export default function PortfolioGrid() {
           className="
             grid
             grid-cols-1
-            gap-6
+            gap-x-6
+            gap-y-10
             md:grid-cols-2
             lg:grid-cols-3
-            lg:gap-8
+            lg:gap-x-8
+            lg:gap-y-12
           "
         >
           {filteredProjects.map((project) => (

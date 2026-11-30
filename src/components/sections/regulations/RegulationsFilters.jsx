@@ -34,7 +34,7 @@ export default function RegulationsFilters({
             bg-[#FFFFFF]
             p-5
             shadow-lg
-            shadow-[#102A56]/10
+            shadow-[#00488E]/10
           "
         >
           <div
@@ -56,7 +56,7 @@ export default function RegulationsFilters({
                   h-4
                   w-4
                   -translate-y-1/2
-                  text-[#2563EB]
+                  text-[#00488E]
                 "
                aria-hidden="true" focusable="false" />
 
@@ -80,9 +80,9 @@ export default function RegulationsFilters({
                   font-normal
                   text-[#0F172A]
                   placeholder:text-[#0F172A]/45
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E]
                   transition-all
-                  focus:border-[#2563EB]
+                  focus:border-[#00488E]
                   focus:bg-[#FFFFFF]
                 "
               />
@@ -112,12 +112,12 @@ export default function RegulationsFilters({
                     transition-colors
                     duration-200
                     cursor-pointer
-                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]
+                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E]
 
                     ${
                       activeCategory === filter.id
-                        ? "bg-[#2563EB] text-[#FFFFFF] shadow-xs"
-                        : "border border-[#0F172A]/15 bg-[#FFFFFF] text-[#0F172A]/75 hover:border-[#2563EB] hover:text-[#2563EB]"
+                        ? "bg-[#00488E] text-[#FFFFFF] shadow-xs"
+                        : "border border-[#0F172A]/15 bg-[#FFFFFF] text-[#0F172A]/75 hover:border-[#00488E] hover:text-[#00488E]"
                     }
                   `}
                 >

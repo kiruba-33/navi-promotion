@@ -48,13 +48,13 @@ const NavLinks = ({ isScrolled }) => {
       {/* HOME — no prefetch needed (eagerly loaded) */}
       <Link
         to="/"
-        className={`text-[14px] lg:text-[15px] font-medium transition-colors duration-200 whitespace-nowrap rounded-md px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${
+        className={`text-[14px] lg:text-[15px] font-medium transition-colors duration-200 whitespace-nowrap rounded-md px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E] ${
           isRouteActive("/")
             ? isScrolled
-              ? "text-[#F97316] font-semibold"
-              : "text-[#FFFFFF] font-semibold underline decoration-[#F97316] decoration-2 underline-offset-8"
+              ? "text-[#00488E] font-semibold underline decoration-[#F7A800] decoration-2 underline-offset-8"
+              : "text-[#FFFFFF] font-semibold underline decoration-[#F7A800] decoration-2 underline-offset-8"
             : isScrolled
-            ? "text-[#0F172A] hover:text-[#F97316]"
+            ? "text-[#0F172A] hover:text-[#00488E]"
             : "text-[#F1F5F9] hover:text-[#FFFFFF]"
         }`}
       >
@@ -86,13 +86,13 @@ const NavLinks = ({ isScrolled }) => {
             to={link.href}
             onMouseEnter={() => prefetchRoute(link.href)}
             onFocus={() => prefetchRoute(link.href)}
-            className={`text-[14px] lg:text-[15px] font-medium transition-colors duration-200 whitespace-nowrap rounded-md px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${
+            className={`text-[14px] lg:text-[15px] font-medium transition-colors duration-200 whitespace-nowrap rounded-md px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E] ${
               active
                 ? isScrolled
-                  ? "text-[#F97316] font-semibold"
-                  : "text-[#FFFFFF] font-semibold underline decoration-[#F97316] decoration-2 underline-offset-8"
+                  ? "text-[#00488E] font-semibold underline decoration-[#F7A800] decoration-2 underline-offset-8"
+                  : "text-[#FFFFFF] font-semibold underline decoration-[#F7A800] decoration-2 underline-offset-8"
                 : isScrolled
-                ? "text-[#0F172A] hover:text-[#F97316]"
+                ? "text-[#0F172A] hover:text-[#00488E]"
                 : "text-[#F1F5F9] hover:text-[#FFFFFF]"
             }`}
           >

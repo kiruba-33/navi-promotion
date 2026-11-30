@@ -5,7 +5,7 @@
  *
  * Design rules:
  * - Matches the site's bg-[#f5f5f4] body background (no flash)
- * - Uses the brand's orange-500 accent on the progress line
+ * - Uses the brand's blue (#00488E) and yellow (#F7A800) gradient on the progress line
  * - No heavy animation library — pure CSS only
  * - min-h-screen prevents CLS (layout shift) during load
  * - Accessible: aria-live="polite" and role="status"
@@ -35,7 +35,7 @@ export default function PageLoadingFallback() {
           left: 0,
           right: 0,
           height: "3px",
-          background: "linear-gradient(90deg, #102A56 0%, #2563EB 65%, #F97316 100%)",
+          background: "linear-gradient(90deg, #00488E 0%, #F7A800 100%)",
           transformOrigin: "left center",
           animation: "navi-progress 1.4s ease-in-out infinite",
           zIndex: 9999,

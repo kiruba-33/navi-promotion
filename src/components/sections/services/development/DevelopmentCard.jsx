@@ -46,26 +46,15 @@ export default function DevelopmentCard({
 
 
 
-      {/* Default Dark Overlay */}
-      <div
-        className="
-          absolute
-          inset-0
-          bg-gradient-to-r
-          from-[#102A56]/90
-          via-[#102A56]/70
-          to-[#102A56]/35
-        "
-      />
-
+      {/* Neutral Contrast Overlay for Text Readability */}
       <div
         className="
           absolute
           inset-0
           bg-gradient-to-t
-          from-[#102A56]/80
-          via-transparent
-          to-[#102A56]/20
+          from-black/80
+          via-black/40
+          to-black/15
         "
       />
 
@@ -138,7 +127,7 @@ export default function DevelopmentCard({
                     rounded-lg
 
                     bg-white/95
-                    text-[#102A56]
+                    text-[#00488E]
                   "
                 >
                   {feature}

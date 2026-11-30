@@ -1,19 +1,26 @@
 import React from "react";
 import { TrendingUp, CheckCircle2, ShieldCheck, Zap } from "lucide-react";
+import { WhyItIsAbstractSvg } from "../../../svg/ServiceDetailWaveSvgs";
 
 export default function WhyItIs({
   title = "Why It Matters",
   benefits = [],
 }) {
   return (
-    <section className="py-12 sm:py-16 lg:py-20 bg-[#F1F5F9] border-b border-slate-200/80">
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden py-12 sm:py-16 lg:py-20 border-b border-slate-200/80">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 select-none"
+      >
+        <WhyItIsAbstractSvg />
+      </div>
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Sticky Header (4 cols) */}
           <div className="lg:col-span-4 lg:sticky lg:top-28">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-white border border-[#2563EB]/20 shadow-2xs mb-5 select-none">
-              <TrendingUp className="w-4 h-4 text-[#F97316]" />
-              <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-[#2563EB]">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-white border border-[#00488E]/20 shadow-2xs mb-5 select-none">
+              <TrendingUp className="w-4 h-4 text-[#00488E]" />
+              <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-[#00488E]">
                 Business Impact
               </span>
             </div>
@@ -29,7 +36,7 @@ export default function WhyItIs({
             {/* Value Callout Card */}
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs hidden lg:block">
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-[#F1F5F9] flex items-center justify-center text-[#2563EB]">
+                <div className="w-10 h-10 rounded-xl bg-[#F1F5F9] flex items-center justify-center text-[#00488E]">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
@@ -49,15 +56,15 @@ export default function WhyItIs({
               {benefits.map((benefit, index) => (
                 <div
                   key={index}
-                  className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-7 shadow-xs hover:border-[#2563EB]/40 hover:shadow-md transition-all duration-300"
+                  className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-7 shadow-xs hover:border-[#00488E]/40 hover:shadow-md transition-all duration-300"
                 >
                   <div>
                     {/* Index & Icon */}
                     <div className="flex items-center justify-between mb-5">
-                      <span className="text-xs font-semibold tracking-widest text-[#2563EB] bg-[#F1F5F9] px-2.5 py-1 rounded-lg border border-[#2563EB]/20">
+                      <span className="text-xs font-semibold tracking-widest text-[#00488E] bg-[#F1F5F9] px-2.5 py-1 rounded-lg border border-[#00488E]/20">
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      <div className="w-8 h-8 rounded-lg bg-[#F1F5F9] group-hover:bg-[#102A56] flex items-center justify-center text-[#2563EB] group-hover:text-white transition-colors">
+                      <div className="w-8 h-8 rounded-lg bg-[#F1F5F9] group-hover:bg-[#00488E] flex items-center justify-center text-[#00488E] group-hover:text-white transition-colors">
                         <CheckCircle2 className="w-4 h-4" />
                       </div>
                     </div>

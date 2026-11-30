@@ -7,8 +7,8 @@ export default function CareersLocationMap() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <div className="max-w-3xl mb-12 lg:mb-14">
-          <span className="inline-flex items-center gap-2 rounded-lg border border-[#2563EB]/20 bg-[#F1F5F9] px-3.5 py-1.5 text-[12px] font-medium uppercase tracking-[0.14em] text-[#2563EB]">
-            <MapPin className="w-3.5 h-3.5 text-[#F97316]" aria-hidden="true" />
+          <span className="inline-flex items-center gap-2 rounded-lg border border-[#00488E]/20 bg-[#F1F5F9] px-3.5 py-1.5 text-[12px] font-medium uppercase tracking-[0.14em] text-[#00488E]">
+            <MapPin className="w-3.5 h-3.5 text-[#00488E]" aria-hidden="true" />
             Our Headquarters
           </span>
 
@@ -28,8 +28,8 @@ export default function CareersLocationMap() {
           {/* Office Info Card */}
           <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl border border-slate-200 bg-[#F1F5F9] p-6 sm:p-8 lg:p-9 shadow-xs">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-lg bg-white border border-[#2563EB]/15 px-3 py-1 text-xs font-medium text-[#102A56] mb-6">
-                <span className="h-2 w-2 rounded-full bg-[#F97316] animate-pulse" />
+              <div className="inline-flex items-center gap-2 rounded-lg bg-white border border-[#00488E]/15 px-3 py-1 text-xs font-medium text-[#00488E] mb-6">
+                <span className="h-2 w-2 rounded-full bg-[#F7A800] animate-pulse" />
                 Active Office &amp; Studio
               </div>
 
@@ -40,36 +40,36 @@ export default function CareersLocationMap() {
               <div className="space-y-5 text-sm sm:text-[15px]">
                 {/* Location */}
                 <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 text-[#2563EB] shadow-2xs">
+                  <div className="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 text-[#00488E] shadow-2xs">
                     <MapPin className="w-4 h-4" />
                   </div>
                   <div>
                     <p className="text-[11px] font-medium uppercase tracking-wider text-[#0F172A]/55">Location</p>
-                    <p className="font-medium text-[#102A56] mt-0.5">Theni, Tamil Nadu 625531, India</p>
+                    <p className="font-medium text-[#00488E] mt-0.5">Theni, Tamil Nadu 625531, India</p>
                   </div>
                 </div>
 
                 {/* Working Hours */}
                 <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 text-[#2563EB] shadow-2xs">
+                  <div className="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 text-[#00488E] shadow-2xs">
                     <Clock className="w-4 h-4" />
                   </div>
                   <div>
                     <p className="text-[11px] font-medium uppercase tracking-wider text-[#0F172A]/55">Working Hours</p>
-                    <p className="font-medium text-[#102A56] mt-0.5">Mon – Sat | 9:00 AM – 6:00 PM</p>
+                    <p className="font-medium text-[#00488E] mt-0.5">Mon – Sat | 9:00 AM – 6:00 PM</p>
                   </div>
                 </div>
 
                 {/* Contact Phone */}
                 <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 text-[#2563EB] shadow-2xs">
+                  <div className="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 text-[#00488E] shadow-2xs">
                     <Phone className="w-4 h-4" />
                   </div>
                   <div>
                     <p className="text-[11px] font-medium uppercase tracking-wider text-[#0F172A]/55">Phone</p>
                     <a
                       href="tel:+919876543210"
-                      className="font-medium text-[#102A56] hover:text-[#2563EB] transition-colors mt-0.5 block"
+                      className="font-medium text-[#00488E] hover:text-[#0F172A] transition-colors mt-0.5 block"
                     >
                       +91 98765 43210
                     </a>
@@ -78,14 +78,14 @@ export default function CareersLocationMap() {
 
                 {/* Careers Email */}
                 <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 text-[#F97316] shadow-2xs">
+                  <div className="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 text-[#00488E] shadow-2xs">
                     <Mail className="w-4 h-4" />
                   </div>
                   <div>
                     <p className="text-[11px] font-medium uppercase tracking-wider text-[#0F172A]/55">Careers Email</p>
                     <a
                       href="mailto:careers@navipromotions.com"
-                      className="font-medium text-[#102A56] hover:text-[#2563EB] transition-colors mt-0.5 block"
+                      className="font-medium text-[#00488E] hover:text-[#0F172A] transition-colors mt-0.5 block"
                     >
                       careers@navipromotions.com
                     </a>
@@ -107,9 +107,10 @@ export default function CareersLocationMap() {
                   gap-2.5
                   w-full
                   rounded-[10px]
-                  bg-[#2563EB]
-                  hover:bg-[#102A56]
+                  bg-[#00488E]
+                  hover:bg-[#F7A800]
                   text-white
+                  hover:text-[#00488E]
                   px-5
                   py-3
                   text-[14px]

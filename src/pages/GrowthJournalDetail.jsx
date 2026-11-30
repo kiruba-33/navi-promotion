@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 
@@ -8,7 +8,6 @@ import {
   Calendar,
   Clock,
   Share2,
-  Bookmark,
   Zap,
   Target,
   Activity,
@@ -22,6 +21,12 @@ import CTA from "../components/CTA";
 import { useHeroScrollAnimation } from "../hooks/useHeroScrollAnimation";
 import { journalEntries } from "../data/growthJournalData";
 import BookStrategyModal from "../components/ui/BookStrategyModal";
+import FieldNoteCard from "../components/sections/growthJournal/FieldNoteCard";
+import {
+  parseJournalSections,
+  getCaseStudyStageLabel,
+  renderFormattedText,
+} from "../components/sections/growthJournal/journalParser";
 
 function JournalHeroSection({ entry }) {
   const { containerRef, yText, opacityHero, scaleImage } = useHeroScrollAnimation({
@@ -47,8 +52,8 @@ function JournalHeroSection({ entry }) {
                 gap-2
                 rounded-[10px]
                 bg-[#F1F5F9]
-                hover:bg-[#102A56]
-                text-[#102A56]
+                hover:bg-[#00488E]
+                text-[#00488E]
                 hover:text-white
                 px-4
                 py-2
@@ -72,35 +77,35 @@ function JournalHeroSection({ entry }) {
                 rounded-lg
                 bg-[#F1F5F9]
                 border
-                border-[#2563EB]/20
+                border-[#00488E]/20
                 px-3.5
                 py-1.5
                 text-[12px]
                 font-medium
                 uppercase
                 tracking-wider
-                text-[#2563EB]
+                text-[#00488E]
               "
             >
-              <Flame size={13} className="text-[#F97316]" />
+              <Flame size={13} className="text-[#00488E]" />
               {entry.type}
             </span>
 
             <div className="flex items-center gap-2 text-[#0F172A]/65 text-xs font-medium">
-              <Calendar size={14} className="text-[#F97316]" />
+              <Calendar size={14} className="text-[#00488E]" />
               <span>{entry.date}</span>
             </div>
 
             <span className="w-1 h-1 rounded-full bg-slate-300" />
 
             <div className="flex items-center gap-2 text-[#0F172A]/65 text-xs font-medium">
-              <Clock size={14} className="text-[#2563EB]" />
+              <Clock size={14} className="text-[#00488E]" />
               <span>{entry.readingTime}</span>
             </div>
 
             <span className="w-1 h-1 rounded-full bg-slate-300" />
 
-            <span className="text-[11px] font-medium uppercase tracking-wider text-[#2563EB] bg-[#F1F5F9] px-2.5 py-1 rounded-md border border-[#2563EB]/20">
+            <span className="text-[11px] font-medium uppercase tracking-wider text-[#00488E] bg-[#F1F5F9] px-2.5 py-1 rounded-md border border-[#00488E]/20">
               Verified Data
             </span>
           </div>
@@ -140,11 +145,11 @@ function JournalHeroSection({ entry }) {
                     shadow-2xs
                   "
                 >
-                  <div className="w-11 h-11 rounded-xl bg-white border border-[#2563EB]/20 flex items-center justify-center text-[#F97316]">
+                  <div className="w-11 h-11 rounded-xl bg-white border border-[#00488E]/20 flex items-center justify-center text-[#00488E]">
                     <Activity size={20} />
                   </div>
                   <div>
-                    <span className="text-[24px] sm:text-[28px] font-semibold text-[#102A56] block leading-tight">
+                    <span className="text-[24px] sm:text-[28px] font-semibold text-[#00488E] block leading-tight">
                       {metric.value}
                     </span>
                     <span className="text-[11px] font-medium uppercase tracking-wider text-[#0F172A]/65">
@@ -186,7 +191,7 @@ function JournalHeroSection({ entry }) {
 
           {/* Image Tagline */}
           <div className="absolute bottom-6 left-6 sm:bottom-8 sm:left-8 text-white z-10 max-w-xl">
-            <span className="text-[11px] font-medium uppercase tracking-wider text-[#F97316] bg-black/50 border border-white/20 px-3 py-1 rounded-lg backdrop-blur-md mb-2 inline-block">
+            <span className="text-[11px] font-medium uppercase tracking-wider text-[#F7A800] bg-black/50 border border-white/20 px-3 py-1 rounded-lg backdrop-blur-md mb-2 inline-block">
               Case Experiment
             </span>
             <p className="text-sm sm:text-base font-medium text-[#F1F5F9] drop-shadow-md">
@@ -205,10 +210,15 @@ export default function GrowthJournalDetailPage() {
   const [copied, setCopied] = useState(false);
   const [isBookModalOpen, setIsBookModalOpen] = useState(false);
 
-  // Other entries for Related Experiments
-  const otherEntries = journalEntries
-    .filter((e) => e.id !== id)
-    .slice(0, 3);
+  const otherEntries = useMemo(
+    () => journalEntries.filter((e) => e.id !== id).slice(0, 3),
+    [id]
+  );
+
+  const parsedContent = useMemo(
+    () => parseJournalSections(entry?.content),
+    [entry?.content]
+  );
 
   const handleShare = () => {
     if (navigator.clipboard) {
@@ -230,7 +240,7 @@ export default function GrowthJournalDetailPage() {
           </p>
           <Link
             to="/growth-journal"
-            className="inline-flex items-center gap-2 rounded-[10px] bg-[#2563EB] px-5 py-3 text-[14px] font-medium text-white hover:bg-[#102A56] transition-colors"
+            className="inline-flex items-center gap-2 rounded-[10px] bg-[#00488E] px-5 py-3 text-[14px] font-medium text-white hover:bg-[#F7A800] hover:text-[#00488E] transition-colors"
           >
             <ArrowLeft size={16} />
             <span>Back to Journal</span>
@@ -240,70 +250,10 @@ export default function GrowthJournalDetailPage() {
     );
   }
 
-  // Parse markdown into clean structured blocks
-  const parseMarkdownContent = (rawContent) => {
-    if (!rawContent) return [];
-    const lines = rawContent.split("\n");
-    const blocks = [];
-    let currentParagraph = [];
-
-    const flushParagraph = () => {
-      if (currentParagraph.length > 0) {
-        const text = currentParagraph.join(" ").trim();
-        if (text) {
-          blocks.push({ type: "p", content: text });
-        }
-        currentParagraph = [];
-      }
-    };
-
-    for (let i = 0; i < lines.length; i++) {
-      const line = lines[i].trim();
-
-      if (!line) {
-        flushParagraph();
-        continue;
-      }
-
-      if (line.startsWith("### ")) {
-        flushParagraph();
-        blocks.push({ type: "h3", content: line.replace("### ", "").trim() });
-      } else if (line.startsWith("## ")) {
-        flushParagraph();
-        blocks.push({ type: "h2", content: line.replace("## ", "").trim() });
-      } else if (line.startsWith("# ")) {
-        flushParagraph();
-        blocks.push({ type: "h1", content: line.replace("# ", "").trim() });
-      } else if (/^\d+\.\s/.test(line)) {
-        flushParagraph();
-        blocks.push({
-          type: "numbered",
-          number: line.match(/^(\d+)\./)[1],
-          content: line.replace(/^\d+\.\s*/, "").trim(),
-        });
-      } else if (line.startsWith("- ") || line.startsWith("* ")) {
-        flushParagraph();
-        blocks.push({
-          type: "bullet",
-          content: line.replace(/^[-*]\s*/, "").trim(),
-        });
-      } else {
-        currentParagraph.push(line);
-      }
-    }
-    flushParagraph();
-    return blocks;
-  };
-
-  const contentBlocks = parseMarkdownContent(entry.content);
-
-  const formatInline = (text) => {
-    if (!text) return "";
-    return text.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
-  };
+  const { introBlocks, sections } = parsedContent;
 
   return (
-    <main className="min-h-screen bg-[#F1F5F9] selection:bg-[#2563EB] selection:text-white font-sans">
+    <main className="min-h-screen bg-[#F1F5F9] selection:bg-[#00488E] selection:text-white font-sans">
       <Helmet>
         <title>{entry.title} | Navi Growth Journal</title>
         <meta name="description" content={entry.summary} />
@@ -312,111 +262,120 @@ export default function GrowthJournalDetailPage() {
       <JournalHeroSection entry={entry} />
 
       {/* =========================================================
-          3. EDITORIAL 2-COLUMN ARTICLE LAYOUT
+          3. CASE-STUDY STRUCTURED READING LAYOUT
          ========================================================= */}
-      <section className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 pb-20 sm:pb-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
-          {/* Main Article Column */}
+      <section className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 pb-16 sm:pb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          {/* Main Case-Study Reading Column */}
           <div className="lg:col-span-8 space-y-8">
-            {/* Executive Summary Blockquote */}
-            <div className="rounded-2xl bg-white border-l-4 border-[#F97316] p-6 sm:p-8 shadow-xs">
-              <span className="text-xs font-medium uppercase tracking-wider text-[#2563EB] block mb-2">
-                Executive Hypothesis &amp; Problem Statement
+            {/* Overview Block */}
+            <div className="rounded-[16px] bg-[#FFFFFF] border border-[#0F172A]/10 border-l-4 border-l-[#F7A800] p-6 sm:p-8">
+              <span className="text-[11.5px] font-semibold uppercase tracking-[0.1em] text-[#00488E] block mb-2.5">
+                Overview &amp; Context
               </span>
-              <p className="text-[16px] sm:text-[18px] font-medium text-[#102A56] leading-[1.6]">
-                &ldquo;{entry.summary}&rdquo;
+              <p className="text-[16px] sm:text-[18px] font-medium text-[#0F172A] leading-[1.6] max-w-[65ch]">
+                {entry.summary}
               </p>
+
+              {introBlocks.length > 0 && (
+                <div className="mt-4 pt-4 border-t border-[#0F172A]/10 space-y-4 max-w-[65ch]">
+                  {introBlocks.map((block, idx) => (
+                    <p
+                      key={idx}
+                      className="text-[15.5px] sm:text-[16.5px] leading-[1.7] text-[#0F172A]/80"
+                    >
+                      {renderFormattedText(block.content)}
+                    </p>
+                  ))}
+                </div>
+              )}
             </div>
 
-            {/* Rendered Structured Article Content */}
-            <div className="space-y-6 text-[#0F172A]/85 leading-relaxed">
-              {contentBlocks.map((block, idx) => {
-                if (block.type === "h3" || block.type === "h2") {
-                  return (
-                    <div key={idx} className="pt-6 sm:pt-8 first:pt-0">
-                      <div className="flex items-center gap-2.5 mb-3">
-                        <span className="w-2.5 h-2.5 rounded-sm bg-[#F97316]" />
-                        <h2 className="heading-section text-[22px] sm:text-[26px] font-semibold text-[#0F172A] leading-[1.25] tracking-[-0.02em]">
-                          {block.content}
-                        </h2>
-                      </div>
-                    </div>
-                  );
-                }
+            {/* Structured Case Study Breakdown Sections */}
+            {sections.map((section) => (
+              <section
+                key={section.id}
+                id={section.id}
+                className="scroll-mt-28 rounded-[16px] bg-[#FFFFFF] border border-[#0F172A]/10 p-6 sm:p-8"
+              >
+                <div className="mb-5 pb-4 border-b border-[#0F172A]/10 flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <span className="h-2.5 w-2.5 rounded-sm bg-[#F7A800]" aria-hidden="true" />
+                    <h2 className="heading-section text-[21px] sm:text-[25px] font-semibold text-[#0F172A] leading-[1.25] tracking-[-0.015em]">
+                      {section.title}
+                    </h2>
+                  </div>
 
-                if (block.type === "numbered") {
-                  return (
-                    <div
-                      key={idx}
-                      className="flex items-start gap-3.5 rounded-xl border border-slate-200/90 bg-white p-4 sm:p-5 shadow-xs"
-                    >
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#2563EB] text-white text-xs font-medium">
-                        {block.number}
-                      </span>
+                  <span className="rounded-[8px] bg-[#F1F5F9] px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.06em] text-[#00488E]">
+                    {getCaseStudyStageLabel(section.title)}
+                  </span>
+                </div>
+
+                <div className="space-y-5 max-w-[65ch]">
+                  {section.blocks.map((block, blockIdx) => {
+                    if (block.type === "ol") {
+                      return (
+                        <ol key={blockIdx} className="space-y-3">
+                          {block.items.map((itemText, itemIdx) => (
+                            <li
+                              key={itemIdx}
+                              className="flex items-start gap-3.5 rounded-[12px] bg-[#F1F5F9]/75 p-4"
+                            >
+                              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] bg-[#00488E] text-[12px] font-semibold text-[#FFFFFF]">
+                                {itemIdx + 1}
+                              </span>
+                              <p className="text-[15px] sm:text-[16px] leading-[1.65] text-[#0F172A]/85">
+                                {renderFormattedText(itemText)}
+                              </p>
+                            </li>
+                          ))}
+                        </ol>
+                      );
+                    }
+
+                    if (block.type === "ul") {
+                      return (
+                        <ul key={blockIdx} className="space-y-3 pl-1">
+                          {block.items.map((itemText, itemIdx) => (
+                            <li key={itemIdx} className="flex items-start gap-3">
+                              <CheckCircle2
+                                size={17}
+                                className="text-[#00488E] shrink-0 mt-1"
+                                aria-hidden="true"
+                              />
+                              <p className="text-[15px] sm:text-[16px] leading-[1.65] text-[#0F172A]/85">
+                                {renderFormattedText(itemText)}
+                              </p>
+                            </li>
+                          ))}
+                        </ul>
+                      );
+                    }
+
+                    return (
                       <p
-                        className="text-[15px] sm:text-[16px] text-[#0F172A]/85 leading-[1.6] font-normal"
-                        dangerouslySetInnerHTML={{
-                          __html: formatInline(block.content),
-                        }}
-                      />
-                    </div>
-                  );
-                }
-
-                if (block.type === "bullet") {
-                  return (
-                    <div
-                      key={idx}
-                      className="flex items-start gap-3 pl-2 sm:pl-4"
-                    >
-                      <CheckCircle2
-                        size={18}
-                        className="text-[#2563EB] shrink-0 mt-1"
-                      />
-                      <p
-                        className="text-[15px] sm:text-[16px] text-[#0F172A]/85 leading-[1.65]"
-                        dangerouslySetInnerHTML={{
-                          __html: formatInline(block.content),
-                        }}
-                      />
-                    </div>
-                  );
-                }
-
-                return (
-                  <p
-                    key={idx}
-                    className="text-[15px] sm:text-[17px] leading-[1.7] text-[#0F172A]/85 font-normal"
-                    dangerouslySetInnerHTML={{
-                      __html: formatInline(block.content),
-                    }}
-                  />
-                );
-              })}
-            </div>
+                        key={blockIdx}
+                        className="text-[15.5px] sm:text-[17px] leading-[1.72] text-[#0F172A]/85 font-normal"
+                      >
+                        {renderFormattedText(block.content)}
+                      </p>
+                    );
+                  })}
+                </div>
+              </section>
+            ))}
 
             {/* Tags Strip */}
             {entry.tags && entry.tags.length > 0 && (
-              <div className="pt-8 sm:pt-10 border-t border-slate-200">
-                <span className="text-xs font-medium uppercase tracking-wider text-[#0F172A]/55 block mb-3">
+              <div className="rounded-[16px] bg-[#FFFFFF] border border-[#0F172A]/10 p-6">
+                <span className="text-[11.5px] font-semibold uppercase tracking-[0.1em] text-[#0F172A]/55 block mb-3">
                   Experiment Taxonomy
                 </span>
-                <div className="flex flex-wrap gap-2 sm:gap-2.5">
+                <div className="flex flex-wrap gap-2">
                   {entry.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="
-                        rounded-lg
-                        border
-                        border-slate-200
-                        bg-white
-                        px-3.5
-                        py-1.5
-                        text-xs
-                        font-medium
-                        text-[#102A56]
-                        shadow-2xs
-                      "
+                      className="rounded-[8px] border border-[#0F172A]/10 bg-[#F1F5F9] px-3 py-1.5 text-[12px] font-medium text-[#00488E]"
                     >
                       #{tag}
                     </span>
@@ -425,167 +384,162 @@ export default function GrowthJournalDetailPage() {
               </div>
             )}
 
-            {/* Bottom Conversion Card */}
-            <div className="rounded-2xl bg-[#102A56] text-white p-6 sm:p-8 mt-10 relative overflow-hidden">
-              <div className="absolute right-0 top-0 -mt-8 -mr-8 w-48 h-48 bg-[#2563EB]/20 rounded-full blur-2xl" />
-              <div className="relative z-10 space-y-4">
-                <span className="inline-block rounded-lg bg-white/10 border border-white/15 px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-[#F97316]">
-                  Actionable Strategy
-                </span>
-                <h3 className="heading-section text-[22px] sm:text-[26px] font-semibold leading-[1.25] text-white">
-                  Want to apply this strategy to your brand?
-                </h3>
-                <p className="text-[#F1F5F9]/85 text-[14px] sm:text-[15px] leading-[1.6] max-w-xl">
-                  Our growth strategists help businesses evaluate performance
-                  gaps and engineer high-converting digital campaigns.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setIsBookModalOpen(true)}
-                  className="
-                    inline-flex
-                    items-center
-                    gap-2
-                    rounded-[10px]
-                    bg-[#F97316]
-                    hover:bg-[#2563EB]
-                    text-white
-                    px-5
-                    py-3
-                    text-[14px]
-                    font-medium
-                    shadow-md
-                    transition-all
-                    cursor-pointer
-                  "
-                >
-                  <span>Book Strategy Call</span>
-                  <ArrowUpRight size={16} />
-                </button>
-              </div>
+            {/* Actionable Strategy Callout */}
+            <div className="rounded-[16px] bg-[#00488E] text-[#FFFFFF] p-6 sm:p-8">
+              <span className="inline-block rounded-[8px] bg-white/10 border border-white/15 px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-[#F7A800] mb-3">
+                Actionable Strategy
+              </span>
+              <h3 className="heading-section text-[22px] sm:text-[26px] font-semibold leading-[1.25] text-[#FFFFFF] mb-3">
+                Want to apply this strategy to your brand?
+              </h3>
+              <p className="text-[#F1F5F9]/85 text-[14px] sm:text-[15px] leading-[1.6] max-w-xl mb-5">
+                Partner with Navi Promotions to analyze performance bottlenecks and plan structured marketing experiments.
+              </p>
+              <button
+                type="button"
+                onClick={() => setIsBookModalOpen(true)}
+                className="inline-flex items-center gap-2 rounded-[10px] bg-[#F7A800] hover:bg-[#FFFFFF] text-[#00488E] px-5 py-2.5 text-[14px] font-semibold transition-colors cursor-pointer"
+              >
+                <span>Book Strategy Call</span>
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </button>
             </div>
           </div>
 
-          {/* Sticky Sidebar Column */}
-          <aside className="lg:col-span-4 space-y-7">
-            {/* The Lab Protocol */}
-            <div className="rounded-2xl bg-[#102A56] text-white p-6 sm:p-7 shadow-lg relative overflow-hidden">
-              <Zap className="absolute -bottom-6 -right-6 w-32 h-32 text-white/5" />
-              <div className="relative z-10 space-y-5">
-                <div className="flex items-center gap-2">
-                  <Flame className="w-5 h-5 text-[#F97316]" />
-                  <h3 className="text-[18px] font-semibold text-white">
-                    The Lab Protocol
-                  </h3>
+          {/* Sticky Analytical Sidebar */}
+          <aside className="lg:col-span-4">
+            <div className="space-y-6 lg:sticky lg:top-28">
+              {/* Case-Study Section Navigation */}
+              {sections.length > 0 && (
+                <div className="rounded-[16px] bg-[#FFFFFF] border border-[#0F172A]/10 p-6">
+                  <div className="mb-3.5 flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#F7A800]" aria-hidden="true" />
+                    <h4 className="text-[11.5px] font-semibold uppercase tracking-[0.1em] text-[#0F172A]/60">
+                      Case Study Breakdown
+                    </h4>
+                  </div>
+                  <nav aria-label="Experiment sections">
+                    <ul className="space-y-2.5">
+                      {sections.map((section) => (
+                        <li key={section.id}>
+                          <a
+                            href={`#${section.id}`}
+                            className="flex items-center justify-between gap-2 text-[13.5px] font-medium text-[#0F172A]/75 hover:text-[#00488E] transition-colors"
+                          >
+                            <span>{section.title}</span>
+                            <span className="text-[11px] text-[#0F172A]/45">
+                              {getCaseStudyStageLabel(section.title).split(" ")[0]}
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
                 </div>
+              )}
 
-                <p className="text-[13px] text-[#F1F5F9]/80 leading-[1.6]">
-                  Every log published here is derived from live client
-                  engagements, internal data pipelines, and verified attribution
-                  metrics.
-                </p>
-
-                <div className="space-y-3 pt-2">
-                  <div className="flex items-center gap-3 text-xs text-[#F1F5F9]/85">
-                    <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-[#F97316] shrink-0">
-                      <Activity size={14} />
-                    </div>
-                    <span className="font-medium">Live Data Auditing</span>
+              {/* The Lab Protocol Card */}
+              <div className="rounded-[16px] bg-[#00488E] text-[#FFFFFF] p-6 relative overflow-hidden">
+                <Zap className="absolute -bottom-6 -right-6 w-28 h-28 text-white/5" aria-hidden="true" />
+                <div className="relative z-10 space-y-4">
+                  <div className="flex items-center gap-2">
+                    <Flame className="w-5 h-5 text-[#F7A800]" aria-hidden="true" />
+                    <h3 className="text-[17px] font-semibold text-[#FFFFFF]">
+                      Growth Lab Notes
+                    </h3>
                   </div>
 
-                  <div className="flex items-center gap-3 text-xs text-[#F1F5F9]/85">
-                    <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-[#F97316] shrink-0">
-                      <Target size={14} />
-                    </div>
-                    <span className="font-medium">ROAS &amp; Conversion Focused</span>
-                  </div>
+                  <p className="text-[13px] text-[#F1F5F9]/85 leading-[1.6]">
+                    Logged from practical campaign observations, funnel adjustments, and recorded execution outcomes.
+                  </p>
 
-                  <div className="flex items-center gap-3 text-xs text-[#F1F5F9]/85">
-                    <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-[#F97316] shrink-0">
-                      <CheckCircle2 size={14} />
+                  <div className="space-y-2.5 pt-1 text-[12px] text-[#F1F5F9]/90">
+                    <div className="flex items-center gap-2.5">
+                      <Activity size={14} className="text-[#F7A800] shrink-0" aria-hidden="true" />
+                      <span>Observed Funnel Signals</span>
                     </div>
-                    <span className="font-medium">Verified Execution Notes</span>
+                    <div className="flex items-center gap-2.5">
+                      <Target size={14} className="text-[#F7A800] shrink-0" aria-hidden="true" />
+                      <span>Documented Outcomes</span>
+                    </div>
+                    <div className="flex items-center gap-2.5">
+                      <CheckCircle2 size={14} className="text-[#F7A800] shrink-0" aria-hidden="true" />
+                      <span>Practical Field Takeaways</span>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            {/* Share & Actions */}
-            <div className="rounded-2xl bg-white border border-slate-200 p-6 shadow-xs">
-              <h4 className="text-xs font-medium uppercase tracking-wider text-[#0F172A]/55 mb-4">
-                Share Experiment
-              </h4>
-              <div className="flex items-center gap-3">
+              {/* Share Experiment */}
+              <div className="rounded-[16px] bg-[#FFFFFF] border border-[#0F172A]/10 p-6">
+                <h4 className="text-[11.5px] font-semibold uppercase tracking-[0.1em] text-[#0F172A]/55 mb-3.5">
+                  Share Experiment
+                </h4>
                 <button
                   type="button"
                   onClick={handleShare}
-                  className="
-                    flex-1
-                    inline-flex
-                    items-center
-                    justify-center
-                    gap-2
-                    h-11
-                    rounded-[10px]
-                    bg-[#F1F5F9]
-                    hover:bg-[#2563EB]
-                    text-[#102A56]
-                    hover:text-white
-                    text-[14px]
-                    font-medium
-                    transition-colors
-                    cursor-pointer
-                  "
+                  className="w-full inline-flex items-center justify-center gap-2 h-10 rounded-[10px] bg-[#F1F5F9] hover:bg-[#00488E] text-[#00488E] hover:text-[#FFFFFF] text-[13.5px] font-medium transition-colors cursor-pointer"
                 >
                   {copied ? (
                     <>
-                      <Check size={16} className="text-emerald-500" />
+                      <Check size={15} className="text-[#F7A800]" aria-hidden="true" />
                       <span>Link Copied!</span>
                     </>
                   ) : (
                     <>
-                      <Share2 size={16} />
+                      <Share2 size={15} aria-hidden="true" />
                       <span>Copy Link</span>
                     </>
                   )}
                 </button>
               </div>
             </div>
-
-            {/* Other Experiments / Related Entries */}
-            {otherEntries.length > 0 && (
-              <div className="rounded-2xl bg-white border border-slate-200 p-6 shadow-xs space-y-4">
-                <h4 className="text-xs font-medium uppercase tracking-wider text-[#0F172A]/55">
-                  Related Experiments
-                </h4>
-                <div className="space-y-3">
-                  {otherEntries.map((other) => (
-                    <Link
-                      key={other.id}
-                      to={`/growth-journal/${other.id}`}
-                      className="group flex items-start gap-3 p-2 rounded-xl hover:bg-[#F1F5F9] transition-colors"
-                    >
-                      <img
-                        src={other.image}
-                        alt={other.title}
-                        className="w-14 h-14 rounded-lg object-cover shrink-0"
-                      />
-                      <div className="min-w-0">
-                        <span className="text-[11px] font-medium text-[#F97316] uppercase block truncate">
-                          {other.type}
-                        </span>
-                        <h5 className="text-[13px] font-semibold text-[#0F172A] group-hover:text-[#2563EB] transition-colors line-clamp-2">
-                          {other.title}
-                        </h5>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
           </aside>
         </div>
       </section>
+
+      {/* =========================================================
+          4. RELATED FIELD NOTES GRID
+         ========================================================= */}
+      {otherEntries.length > 0 && (
+        <section
+          aria-labelledby="related-field-notes-heading"
+          className="border-t border-[#0F172A]/10 bg-[#FFFFFF] py-14 sm:py-16"
+        >
+          <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <div className="mb-2 inline-flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#F7A800]" aria-hidden="true" />
+                  <span className="text-[12px] font-medium uppercase tracking-[0.12em] text-[#00488E]">
+                    Continue Exploring
+                  </span>
+                </div>
+                <h2
+                  id="related-field-notes-heading"
+                  className="heading-section text-[22px] sm:text-[28px] font-semibold text-[#0F172A]"
+                >
+                  Related Field Notes
+                </h2>
+              </div>
+
+              <Link
+                to="/growth-journal"
+                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#00488E] hover:underline underline-offset-4"
+              >
+                <span>All Growth Lab Logs</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {otherEntries.map((other) => (
+                <FieldNoteCard key={other.id} entry={other} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Global CTA */}
       <CTA />

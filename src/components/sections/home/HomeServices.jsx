@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
+import HomeServicesAbstractSvg from './HomeServicesAbstractSvg';
 
 const services = [
   {
@@ -54,14 +55,20 @@ export default function HomeServices() {
   return (
     <section
       id="services"
-      className="py-12 sm:py-16 lg:py-20 bg-[#F1F5F9] relative flex items-center overflow-hidden"
+      className="py-12 sm:py-16 lg:py-20 bg-[#FFFFFF] relative flex items-center overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 select-none"
+      >
+        <HomeServicesAbstractSvg />
+      </div>
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full">
         
         {/* Header Section */}
         <div className="max-w-3xl mx-auto text-center flex flex-col items-center mb-10 sm:mb-12 lg:mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#102A56]/10 bg-[#FFFFFF] text-[#102A56] text-[12px] sm:text-[13px] font-medium leading-[1.4] mb-4 shadow-xs select-none">
-            <BriefcaseBusiness className="w-4 h-4 text-[#F97316]" aria-hidden="true" focusable="false" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#00488E]/15 bg-[#FFFFFF] text-[#00488E] text-[12px] sm:text-[13px] font-medium leading-[1.4] mb-4 shadow-xs select-none">
+            <BriefcaseBusiness className="w-4 h-4 text-[#00488E]" aria-hidden="true" focusable="false" />
             <span>Core Capabilities</span>
           </div>
           
@@ -80,14 +87,14 @@ export default function HomeServices() {
             <React.Fragment key={service.id || index}>
               <div
                 id={service.id}
-                className="p-7 sm:p-8 group flex flex-col h-full relative overflow-hidden scroll-mt-32 rounded-2xl border border-[#0F172A]/10 bg-[#FFFFFF] shadow-xs hover:shadow-md hover:border-[#F97316]/40 hover:-translate-y-0.5 transition-all duration-300"
+                className="p-7 sm:p-8 group flex flex-col h-full relative overflow-hidden scroll-mt-32 rounded-2xl border border-[#0F172A]/10 bg-[#FFFFFF] shadow-xs hover:shadow-md hover:border-[#00488E]/40 hover:-translate-y-0.5 transition-all duration-300"
               >
                 {/* Top subtle orange accent bar on hover */}
-                <div className="absolute top-0 inset-x-0 h-0.5 bg-[#F97316] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute top-0 inset-x-0 h-0.5 bg-[#F7A800] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 
                 {/* Icon block */}
-                <div className="w-12 h-12 sm:w-14 sm:h-14 bg-[#F97316]/10 border border-[#F97316]/20 rounded-xl flex items-center justify-center mb-5 group-hover:bg-[#F97316] group-hover:border-[#F97316] transition-colors duration-300">
-                  <service.icon className="w-6 h-6 text-[#F97316] group-hover:text-[#FFFFFF] transition-colors duration-300" aria-hidden="true" focusable="false" />
+                <div className="w-12 h-12 sm:w-14 sm:h-14 bg-[#F7A800]/15 border border-[#F7A800]/40 rounded-xl flex items-center justify-center mb-5 group-hover:bg-[#00488E] group-hover:border-[#00488E] transition-colors duration-300">
+                  <service.icon className="w-6 h-6 text-[#00488E] group-hover:text-[#F7A800] transition-colors duration-300" aria-hidden="true" focusable="false" />
                 </div>
                 
                 {/* Card Title */}
@@ -103,9 +110,9 @@ export default function HomeServices() {
                 {/* Action Link */}
                 <Link 
                   to={service.link} 
-                  className="mt-auto inline-flex items-center text-[#2563EB] font-medium group-hover:text-[#F97316] transition-colors duration-200 cursor-pointer text-[14px] sm:text-[15px] leading-[1.4] gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2">
+                  className="mt-auto inline-flex items-center text-[#00488E] font-medium group-hover:text-[#00488E] transition-colors duration-200 cursor-pointer text-[14px] sm:text-[15px] leading-[1.4] gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E] focus-visible:ring-offset-2">
                   <span>Explore Service</span>
-                  <ArrowRight className="w-4 h-4 text-[#F97316] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" focusable="false" />
+                  <ArrowRight className="w-4 h-4 text-[#00488E] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" focusable="false" />
                 </Link>
               </div>
             </React.Fragment>

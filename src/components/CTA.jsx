@@ -2,6 +2,7 @@ import React from "react";
 import { MessageCircle } from "lucide-react";
 
 import ArrowButton from "./ui/ArrowButton";
+import { CTAAbstractSvg } from "./svg/SiteCommonWaveSvgs";
 
 export default function CTA() {
   return (
@@ -9,13 +10,19 @@ export default function CTA() {
       className="
         relative
         overflow-hidden
-        bg-[#F1F5F9]
         border-t border-[#0F172A]/10
         py-14
         sm:py-16
         lg:py-20
       "
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 select-none"
+      >
+        <CTAAbstractSvg />
+      </div>
+
       <div
         className="
           relative
@@ -71,7 +78,7 @@ export default function CTA() {
           <ArrowButton
             text="Book Strategy Consultation"
             to="/contact"
-            variant="orange"
+            variant="yellow"
             className="w-full sm:w-auto justify-center"
           />
 
@@ -92,24 +99,25 @@ export default function CTA() {
               rounded-[10px]
               bg-[#FFFFFF]
               border
-              border-[#102A56]/20
+              border-[#00488E]/25
               text-[14px]
               sm:text-[15px]
-              text-[#102A56]
+              text-[#00488E]
               font-medium
               leading-[1.3]
               transition-colors
               duration-200
-              hover:border-[#F97316]
-              hover:text-[#F97316]
-              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2
+              hover:border-[#00488E]
+              hover:bg-[#00488E]
+              hover:text-[#FFFFFF]
+              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E] focus-visible:ring-offset-2
             "
           >
             <MessageCircle
               className="
                 w-5
                 h-5
-                text-[#F97316]
+                text-current
               "
               aria-hidden="true"
               focusable="false"

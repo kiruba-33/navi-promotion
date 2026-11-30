@@ -53,7 +53,7 @@ export default function Footer() {
   const { company, quickLinks, services, resources, contact } = footerData;
 
   return (
-    <footer className="relative bg-[#102A56] text-[#F1F5F9] font-sans border-t border-white/10 overflow-hidden">
+    <footer className="relative bg-[#0F172A] text-[#CBD5E1] font-sans border-t border-white/10 overflow-hidden">
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 relative z-10 pt-16 sm:pt-20">
         
         {/* =========================================================
@@ -74,14 +74,14 @@ export default function Footer() {
               </div>
 
               {/* Company Description */}
-              <p className="text-[#F1F5F9]/80 text-[14px] leading-[1.6] mb-6 font-normal max-w-sm">
+              <p className="text-[#CBD5E1] text-[14px] leading-[1.6] mb-6 font-normal max-w-sm">
                 {company.description}
               </p>
             </div>
 
             {/* Social Media Profile Links directly below logo/description */}
             <div>
-              <p className="text-[12px] font-medium uppercase tracking-[0.05em] text-[#F1F5F9]/60 mb-3">
+              <p className="text-[12px] font-medium uppercase tracking-[0.05em] text-[#CBD5E1]/75 mb-3">
                 Connect With Us
               </p>
               <div className="flex flex-wrap items-center gap-2.5">
@@ -92,7 +92,7 @@ export default function Footer() {
                     target={social.href.startsWith("http") ? "_blank" : undefined}
                     rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
                     aria-label={`Navi Promotions on ${social.name}`}
-                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-white/20 bg-white/5 flex items-center justify-center text-[#F97316] hover:text-[#FFFFFF] hover:bg-[#F97316] hover:border-[#F97316] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] transition-all duration-200 cursor-pointer"
+                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-[#F7A800]/30 bg-[#F7A800]/10 flex items-center justify-center text-[#F7A800] hover:text-[#0F172A] hover:bg-[#F7A800] hover:border-[#F7A800] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F7A800] transition-all duration-200 cursor-pointer"
                   >
                     <SocialIcon type={social.key} />
                   </a>
@@ -102,7 +102,7 @@ export default function Footer() {
           </div>
 
           {/* SECTION 2: QUICK LINKS (Equal Width) */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 lg:pt-[5.5rem]">
             <h3 className="text-[#FFFFFF] text-[13px] font-semibold uppercase tracking-[0.04em] mb-5">
               Quick Links
             </h3>
@@ -111,7 +111,7 @@ export default function Footer() {
                 <li key={link.label}>
                   <Link
                     to={link.href}
-                    className="group text-[#F1F5F9]/80 hover:text-[#FFFFFF] transition-colors duration-200 inline-flex items-center"
+                    className="group text-[#CBD5E1] hover:text-[#F7A800] transition-colors duration-200 inline-flex items-center"
                   >
                     <span className="group-hover:translate-x-1 transition-transform duration-200">
                       {link.label}
@@ -123,7 +123,7 @@ export default function Footer() {
           </div>
 
           {/* SECTION 3: SERVICES (Equal Width) */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 lg:pt-[5.5rem]">
             <h3 className="text-[#FFFFFF] text-[13px] font-semibold uppercase tracking-[0.04em] mb-5">
               Services
             </h3>
@@ -132,7 +132,7 @@ export default function Footer() {
                 <li key={item.label}>
                   <Link
                     to={item.href}
-                    className="group text-[#F1F5F9]/80 hover:text-[#FFFFFF] transition-colors duration-200 inline-flex items-center"
+                    className="group text-[#CBD5E1] hover:text-[#F7A800] transition-colors duration-200 inline-flex items-center"
                   >
                     <span className="group-hover:translate-x-1 transition-transform duration-200">
                       {item.label}
@@ -144,7 +144,7 @@ export default function Footer() {
           </div>
 
           {/* SECTION 4: RESOURCES (Equal Width) */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 lg:pt-[5.5rem]">
             <h3 className="text-[#FFFFFF] text-[13px] font-semibold uppercase tracking-[0.04em] mb-5">
               Resources
             </h3>
@@ -153,7 +153,7 @@ export default function Footer() {
                 <li key={item.label}>
                   <Link
                     to={item.href}
-                    className="group text-[#F1F5F9]/80 hover:text-[#FFFFFF] transition-colors duration-200 inline-flex items-center"
+                    className="group text-[#CBD5E1] hover:text-[#F7A800] transition-colors duration-200 inline-flex items-center"
                   >
                     <span className="group-hover:translate-x-1 transition-transform duration-200">
                       {item.label}
@@ -165,45 +165,45 @@ export default function Footer() {
           </div>
 
           {/* SECTION 5: CONTACT (Equal Width) */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 lg:pt-[5.5rem]">
             <h3 className="text-[#FFFFFF] text-[13px] font-semibold uppercase tracking-[0.04em] mb-5">
               Contact
             </h3>
-            <ul className="space-y-3.5 text-[14px] font-normal text-[#F1F5F9]/80">
+            <ul className="space-y-3.5 text-[14px] font-normal text-[#CBD5E1]">
               <li className="flex items-start gap-3 group">
-                <div className="w-8 h-8 rounded-lg bg-[#2563EB]/25 border border-[#2563EB]/40 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#F97316] group-hover:border-[#F97316] transition-all duration-200">
-                  <MapPin className="w-3.5 h-3.5 text-[#F97316] group-hover:text-[#FFFFFF] transition-colors duration-200" aria-hidden="true" />
+                <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/15 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#F7A800] group-hover:border-[#F7A800] transition-all duration-200">
+                  <MapPin className="w-3.5 h-3.5 text-[#F7A800] group-hover:text-[#0F172A] transition-colors duration-200" aria-hidden="true" />
                 </div>
                 <span className="pt-0.5 text-[13px] leading-[1.5]">{contact.address}</span>
               </li>
 
               <li className="flex items-center gap-3 group">
-                <div className="w-8 h-8 rounded-lg bg-[#2563EB]/25 border border-[#2563EB]/40 flex items-center justify-center shrink-0 group-hover:bg-[#F97316] group-hover:border-[#F97316] transition-all duration-200">
-                  <Mail className="w-3.5 h-3.5 text-[#F97316] group-hover:text-[#FFFFFF] transition-colors duration-200" aria-hidden="true" />
+                <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/15 flex items-center justify-center shrink-0 group-hover:bg-[#F7A800] group-hover:border-[#F7A800] transition-all duration-200">
+                  <Mail className="w-3.5 h-3.5 text-[#F7A800] group-hover:text-[#0F172A] transition-colors duration-200" aria-hidden="true" />
                 </div>
                 <a
                   href={`mailto:${contact.email}`}
-                  className="hover:text-[#FFFFFF] transition-colors duration-200 text-[13px] truncate"
+                  className="hover:text-[#F7A800] transition-colors duration-200 text-[13px] truncate"
                 >
                   {contact.email}
                 </a>
               </li>
 
               <li className="flex items-center gap-3 group">
-                <div className="w-8 h-8 rounded-lg bg-[#2563EB]/25 border border-[#2563EB]/40 flex items-center justify-center shrink-0 group-hover:bg-[#F97316] group-hover:border-[#F97316] transition-all duration-200">
-                  <Phone className="w-3.5 h-3.5 text-[#F97316] group-hover:text-[#FFFFFF] transition-colors duration-200" aria-hidden="true" />
+                <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/15 flex items-center justify-center shrink-0 group-hover:bg-[#F7A800] group-hover:border-[#F7A800] transition-all duration-200">
+                  <Phone className="w-3.5 h-3.5 text-[#F7A800] group-hover:text-[#0F172A] transition-colors duration-200" aria-hidden="true" />
                 </div>
                 <a
                   href={`tel:${contact.phone}`}
-                  className="hover:text-[#FFFFFF] transition-colors duration-200 text-[13px]"
+                  className="hover:text-[#F7A800] transition-colors duration-200 text-[13px]"
                 >
                   {contact.phone}
                 </a>
               </li>
 
               <li className="flex items-start gap-3 group">
-                <div className="w-8 h-8 rounded-lg bg-[#2563EB]/25 border border-[#2563EB]/40 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#F97316] group-hover:border-[#F97316] transition-all duration-200">
-                  <Clock className="w-3.5 h-3.5 text-[#F97316] group-hover:text-[#FFFFFF] transition-colors duration-200" aria-hidden="true" />
+                <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/15 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#F7A800] group-hover:border-[#F7A800] transition-all duration-200">
+                  <Clock className="w-3.5 h-3.5 text-[#F7A800] group-hover:text-[#0F172A] transition-colors duration-200" aria-hidden="true" />
                 </div>
                 <span className="pt-0.5 text-[13px] leading-[1.5]">{contact.hours}</span>
               </li>
@@ -215,19 +215,19 @@ export default function Footer() {
         {/* =========================================================
             BOTTOM COPYRIGHT BAR
            ========================================================= */}
-        <div className="py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] sm:text-[13px] font-normal text-[#F1F5F9]/70">
+        <div className="py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] sm:text-[13px] font-normal text-[#CBD5E1]/80">
           <div>
             © {new Date().getFullYear()} <span className="text-[#FFFFFF] font-medium">Navi Promotions</span>. All rights reserved.
           </div>
 
           <div className="flex items-center gap-6">
-            <Link to="/regulations" className="hover:text-[#FFFFFF] transition-colors duration-200">
+            <Link to="/regulations" className="hover:text-[#F7A800] transition-colors duration-200">
               Privacy Policy
             </Link>
-            <Link to="/regulations" className="hover:text-[#FFFFFF] transition-colors duration-200">
+            <Link to="/regulations" className="hover:text-[#F7A800] transition-colors duration-200">
               Terms and Conditions
             </Link>
-            <Link to="/regulations" className="hover:text-[#FFFFFF] transition-colors duration-200">
+            <Link to="/regulations" className="hover:text-[#F7A800] transition-colors duration-200">
               Cookies
             </Link>
           </div>

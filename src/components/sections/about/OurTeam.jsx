@@ -12,9 +12,9 @@ export default function OurTeam() {
         {/* Header */}
         <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-12 lg:mb-14">
           <div
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#102A56]/10 bg-[#F1F5F9] text-[#102A56] text-[12px] sm:text-[13px] font-medium mb-4 shadow-xs select-none"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#00488E]/15 bg-[#F1F5F9] text-[#00488E] text-[12px] sm:text-[13px] font-medium mb-4 shadow-xs select-none"
           >
-            <Users className="w-4 h-4 text-[#F97316]" aria-hidden="true" />
+            <Users className="w-4 h-4 text-[#00488E]" aria-hidden="true" />
             <span>Our Team</span>
           </div>
 
@@ -80,7 +80,7 @@ export default function OurTeam() {
                     duration-300
                     ease-out
                     shadow-xs hover:shadow-md
-                    ${isFounder ? "cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]" : ""}
+                    ${isFounder ? "cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E]" : ""}
                   `}
                 >
                   {/* Image with optimized portrait framing for CEO */}
@@ -97,7 +97,7 @@ export default function OurTeam() {
                     `}
                   />
 
-                  {/* Deep Navy Overlay */}
+                  {/* Neutral Portrait Readability Gradient */}
                   <div
                     className={`
                       absolute
@@ -105,17 +105,18 @@ export default function OurTeam() {
                       pointer-events-none
                       ${
                         isFounder
-                          ? "bg-gradient-to-t from-[#102A56]/95 via-[#102A56]/45 via-35% to-transparent to-70%"
-                          : "bg-gradient-to-t from-[#102A56]/95 via-[#102A56]/55 to-transparent"
+                          ? "bg-gradient-to-t from-black/80 via-black/30 via-35% to-transparent to-70%"
+                          : "bg-gradient-to-t from-black/80 via-black/35 to-transparent"
                       }
                     `}
                   />
 
-                  {/* Hover Accent Gradient */}
+                  {/* Subtle Neutral Hover Scrim */}
                   <div
                     className="
                       absolute
                       inset-0
+                      bg-black/15
                       opacity-0
                       group-hover:opacity-100
                       transition-opacity
@@ -123,10 +124,6 @@ export default function OurTeam() {
                       ease-out
                       pointer-events-none
                     "
-                    style={{
-                      background:
-                        "linear-gradient(135deg, rgba(16, 42, 86, 0.85), rgba(37, 99, 235, 0.75))",
-                    }}
                   />
 
                   {/* Content */}
@@ -156,7 +153,7 @@ export default function OurTeam() {
 
                       <p
                         className="
-                          text-[#F97316]
+                          text-[#F7A800]
                           font-medium
                           text-[12px]
                           sm:text-[13px]
@@ -185,7 +182,7 @@ export default function OurTeam() {
                             font-medium
                             uppercase
                             tracking-[0.04em]
-                            text-[#F97316]
+                            text-[#F7A800]
                           "
                         >
                           Read Full Bio →
@@ -213,8 +210,9 @@ export default function OurTeam() {
                                 border-white/25
                                 backdrop-blur-md
                                 text-[#FFFFFF]
-                                hover:bg-[#2563EB]
-                                hover:border-[#2563EB]
+                                hover:bg-[#F7A800]
+                                hover:border-[#F7A800]
+                                hover:text-[#00488E]
                                 transition-colors
                                 duration-200
                               "
@@ -262,8 +260,9 @@ export default function OurTeam() {
                                 border-white/25
                                 backdrop-blur-md
                                 text-[#FFFFFF]
-                                hover:bg-[#2563EB]
-                                hover:border-[#2563EB]
+                                hover:bg-[#F7A800]
+                                hover:border-[#F7A800]
+                                hover:text-[#00488E]
                                 transition-colors
                                 duration-200
                               "

@@ -10,8 +10,8 @@ export default function ValuesSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <div className="max-w-3xl mb-12 lg:mb-14">
-          <span className="inline-flex items-center gap-2 rounded-lg border border-[#2563EB]/20 bg-[#F1F5F9] px-3.5 py-1.5 text-[12px] font-medium uppercase tracking-[0.14em] text-[#2563EB]">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#F97316]" aria-hidden="true" />
+          <span className="inline-flex items-center gap-2 rounded-lg border border-[#00488E]/20 bg-[#F1F5F9] px-3.5 py-1.5 text-[12px] font-medium uppercase tracking-[0.14em] text-[#00488E]">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#00488E]" aria-hidden="true" />
             Our Values
           </span>
 
@@ -43,7 +43,7 @@ export default function ValuesSection() {
                   p-6
                   sm:p-7
                   shadow-xs
-                  hover:border-[#2563EB]/40
+                  hover:border-[#00488E]/40
                   hover:shadow-md
                   transition-all
                   duration-300
@@ -54,15 +54,15 @@ export default function ValuesSection() {
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <div className="w-11 h-11 rounded-xl bg-[#F1F5F9] text-[#2563EB] group-hover:bg-[#102A56] group-hover:text-white transition-colors flex items-center justify-center">
+                    <div className="w-11 h-11 rounded-xl bg-[#F7A800]/15 border border-[#F7A800]/40 text-[#00488E] group-hover:bg-[#00488E] group-hover:text-[#F7A800] transition-colors flex items-center justify-center">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="text-2xl font-semibold text-[#102A56]/20 group-hover:text-[#F97316] transition-colors">
+                    <span className="text-2xl font-semibold text-[#00488E]/20 group-hover:text-[#00488E] transition-colors">
                       {value.number}
                     </span>
                   </div>
 
-                  <h3 className="heading-card text-[19px] font-semibold leading-[1.3] text-[#0F172A] group-hover:text-[#2563EB] transition-colors mb-2.5">
+                  <h3 className="heading-card text-[19px] font-semibold leading-[1.3] text-[#0F172A] group-hover:text-[#00488E] transition-colors mb-2.5">
                     {value.title}
                   </h3>
 

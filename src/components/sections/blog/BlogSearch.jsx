@@ -34,7 +34,6 @@ export default function BlogSearch({
         "
       >
         <div className="relative">
-
           <Search
             className="
               absolute
@@ -43,16 +42,16 @@ export default function BlogSearch({
               -translate-y-1/2
               w-5
               h-5
-              text-[#2563EB]
+              text-[#00488E]
             "
-           aria-hidden="true" focusable="false" />
+            aria-hidden="true"
+            focusable="false"
+          />
 
           <input
             type="text"
             value={searchQuery}
-            onChange={(e) =>
-              setSearchQuery(e.target.value)
-            }
+            onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search articles, trends, insights..."
             className="
               w-full
@@ -62,7 +61,7 @@ export default function BlogSearch({
               bg-[#F1F5F9]
               border
               border-transparent
-              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/25 focus-visible:border-[#2563EB] focus:bg-white
+              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E]/25 focus-visible:border-[#00488E] focus:bg-white
               pl-12
               pr-5
               text-sm
@@ -73,7 +72,6 @@ export default function BlogSearch({
               transition-all
             "
           />
-
         </div>
       </div>
     </section>

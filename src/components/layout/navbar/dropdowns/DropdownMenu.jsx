@@ -36,13 +36,13 @@ const DropdownMenu = ({
     >
       <button
         onClick={() => setIsOpen((prev) => !prev)}
-        className={`flex items-center gap-1 text-[14px] lg:text-[15px] font-medium transition-colors duration-200 whitespace-nowrap cursor-pointer rounded-md px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${
+        className={`flex items-center gap-1 text-[14px] lg:text-[15px] font-medium transition-colors duration-200 whitespace-nowrap cursor-pointer rounded-md px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E] ${
           isActive
             ? isScrolled
-              ? "text-[#F97316] font-semibold"
-              : "text-[#FFFFFF] font-semibold underline decoration-[#F97316] decoration-2 underline-offset-8"
+              ? "text-[#00488E] font-semibold underline decoration-[#F7A800] decoration-2 underline-offset-8"
+              : "text-[#FFFFFF] font-semibold underline decoration-[#F7A800] decoration-2 underline-offset-8"
             : isScrolled
-            ? "text-[#0F172A] hover:text-[#F97316]"
+            ? "text-[#0F172A] hover:text-[#00488E]"
             : "text-[#F1F5F9] hover:text-[#FFFFFF]"
         }`}
       >
@@ -78,22 +78,22 @@ const DropdownMenu = ({
             transition={{
               duration: 0.25,
             }}
-            className="absolute top-full left-0 mt-2 w-72 bg-[#FFFFFF] border border-[#0F172A]/10 p-2 rounded-2xl shadow-xl shadow-[#102A56]/10 z-50"
+            className="absolute top-full left-0 mt-2 w-72 bg-[#FFFFFF] border border-[#0F172A]/10 p-2 rounded-2xl shadow-xl shadow-[#00488E]/10 z-50"
           >
             {items.map((item) => (
               <Link
                 key={item.href}
                 to={item.href}
                 onClick={() => setIsOpen(false)}
-                className="group flex items-center gap-3.5 p-3 rounded-xl hover:bg-[#F1F5F9] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+                className="group flex items-center gap-3.5 p-3 rounded-xl hover:bg-[#F1F5F9] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E]"
                 onFocus={() => prefetchRoute(item.href)}
               >
-                <div className="w-10 h-10 rounded-lg bg-[#F1F5F9] border border-[#102A56]/10 group-hover:bg-[#F97316] group-hover:border-[#F97316] flex items-center justify-center transition-colors duration-200 shrink-0">
-                  <item.icon className="w-4 h-4 text-[#F97316] group-hover:text-[#FFFFFF] transition-colors duration-200" />
+                <div className="w-10 h-10 rounded-lg bg-[#F1F5F9] border border-[#00488E]/15 group-hover:bg-[#00488E] group-hover:border-[#00488E] flex items-center justify-center transition-colors duration-200 shrink-0">
+                  <item.icon className="w-4 h-4 text-[#00488E] group-hover:text-[#F7A800] transition-colors duration-200" />
                 </div>
 
                 <div>
-                  <span className="block text-[14px] font-semibold text-[#0F172A] group-hover:text-[#F97316] transition-colors">
+                  <span className="block text-[14px] font-semibold text-[#0F172A] group-hover:text-[#00488E] transition-colors">
                     {item.name}
                   </span>
 

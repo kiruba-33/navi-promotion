@@ -39,7 +39,7 @@ export const aboutContentData = {
   },
 
   description:
-    "Navi Promotions is a digital marketing and technology company founded on February 21, 2021, in Theni, Tamil Nadu. We help businesses build stronger brands, create meaningful digital experiences, and use technology to achieve their business goals.",
+    "Navi Promotions is a digital marketing and technology company founded on February 21, 2021 in Theni, Tamil Nadu. We help businesses build stronger brands, create meaningful digital experiences, and use technology to achieve their business goals.",
 
   secondaryDescription:
     "From strategy and branding to digital marketing, web development and creative production, we bring the right capabilities together to turn ideas into practical business solutions.",

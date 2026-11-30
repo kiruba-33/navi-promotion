@@ -25,7 +25,7 @@ export default function GalleryModal({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelectedEvent(null)}
-              className="absolute inset-0 bg-[#102A56]/70 backdrop-blur-md"
+              className="absolute inset-0 bg-[#00488E]/70 backdrop-blur-md"
             />
 
             <motion.div
@@ -91,7 +91,7 @@ export default function GalleryModal({
                       text-[#0F172A]/70
                     "
                   >
-                    <Calendar className="h-4 w-4 text-[#F97316]" aria-hidden="true" focusable="false" />
+                    <Calendar className="h-4 w-4 text-[#00488E]" aria-hidden="true" focusable="false" />
                     {selectedEvent.date}
                   </div>
                 </div>
@@ -109,9 +109,9 @@ export default function GalleryModal({
                     border
                     border-[#0F172A]/15
                     bg-[#F1F5F9]
-                    text-[#102A56]
+                    text-[#00488E]
                     transition-colors
-                    hover:bg-[#102A56]
+                    hover:bg-[#00488E]
                     hover:text-[#FFFFFF]
                     cursor-pointer
                   "
@@ -191,7 +191,7 @@ export default function GalleryModal({
                                 items-center
                                 justify-center
                                 rounded-lg
-                                bg-[#2563EB]/95
+                                bg-[#00488E]/95
                                 text-[#FFFFFF]
                                 shadow-md
                               "
@@ -253,11 +253,12 @@ export default function GalleryModal({
                     items-center
                     justify-center
                     rounded-lg
-                    bg-[#102A56]/80
+                    bg-[#00488E]/80
                     border border-white/20
                     backdrop-blur-md
                     text-[#FFFFFF]
-                    hover:bg-[#2563EB]
+                    hover:bg-[#F7A800]
+                    hover:text-[#00488E]
                     transition-colors
                     cursor-pointer
                   "
@@ -289,10 +290,11 @@ export default function GalleryModal({
                     items-center
                     justify-center
                     rounded-lg
-                    bg-[#102A56]/80
+                    bg-[#00488E]/80
                     border border-white/20
                     text-[#FFFFFF]
-                    hover:bg-[#2563EB]
+                    hover:bg-[#F7A800]
+                    hover:text-[#00488E]
                     transition-colors
                     backdrop-blur-md
                     lg:flex
@@ -324,10 +326,11 @@ export default function GalleryModal({
                     items-center
                     justify-center
                     rounded-lg
-                    bg-[#102A56]/80
+                    bg-[#00488E]/80
                     border border-white/20
                     text-[#FFFFFF]
-                    hover:bg-[#2563EB]
+                    hover:bg-[#F7A800]
+                    hover:text-[#00488E]
                     transition-colors
                     backdrop-blur-md
                     lg:flex

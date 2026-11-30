@@ -49,7 +49,7 @@ import {
    Shared input className helpers (Compact)
 ───────────────────────────────────────────── */
 const inputBase =
-  "w-full rounded-[10px] border border-slate-200 bg-[#F1F5F9] px-3.5 py-2 text-xs sm:text-sm font-normal text-[#0F172A] outline-none transition-all placeholder:text-slate-400 focus:border-[#2563EB] focus:bg-white focus:ring-2 focus:ring-[#2563EB]/15";
+  "w-full rounded-[10px] border border-slate-200 bg-[#F1F5F9] px-3.5 py-2 text-xs sm:text-sm font-normal text-[#0F172A] outline-none transition-all placeholder:text-slate-400 focus:border-[#00488E] focus:bg-white focus:ring-2 focus:ring-[#00488E]/15";
 
 const inputError =
   "border-red-400 bg-red-50 focus:border-red-400 focus:ring-red-400/10";
@@ -62,10 +62,10 @@ function Field({ label, htmlFor, required, error, children }) {
 
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={htmlFor} className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#102A56]">
+      <label htmlFor={htmlFor} className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#00488E]">
         {label}
         {required && (
-          <span className="ml-1 text-[#F97316]" aria-hidden="true">*</span>
+          <span className="ml-1 text-[#00488E]" aria-hidden="true">*</span>
         )}
       </label>
       {children}
@@ -358,8 +358,8 @@ export default function ApplyNowModal({ job, onClose }) {
                   tracking-wider
                   ${
                     isInternship
-                      ? "border border-[#F97316]/30 bg-[#F97316]/10 text-[#F97316]"
-                      : "border border-[#2563EB]/20 bg-[#F1F5F9] text-[#102A56]"
+                      ? "border border-[#F7A800]/50 bg-[#F7A800]/20 text-[#00488E]"
+                      : "border border-[#00488E]/20 bg-[#F1F5F9] text-[#00488E]"
                   }
                 `}
               >
@@ -379,7 +379,7 @@ export default function ApplyNowModal({ job, onClose }) {
             <button
               type="button"
               onClick={onClose}
-              className="h-8 w-8 flex items-center justify-center rounded-lg bg-[#F1F5F9] hover:bg-[#102A56] text-[#0F172A] hover:text-white transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] cursor-pointer"
+              className="h-8 w-8 flex items-center justify-center rounded-lg bg-[#F1F5F9] hover:bg-[#00488E] text-[#0F172A] hover:text-white transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E] cursor-pointer"
               aria-label="Close modal"
             >
               <X size={16} strokeWidth={2.2} aria-hidden="true" />
@@ -396,7 +396,7 @@ export default function ApplyNowModal({ job, onClose }) {
                 className="flex flex-col items-center py-10 text-center"
               >
                 <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F1F5F9]">
-                  <CheckCircle2 size={36} className="text-[#2563EB]" aria-hidden="true" focusable="false" />
+                  <CheckCircle2 size={36} className="text-[#00488E]" aria-hidden="true" focusable="false" />
                 </div>
                 <h3 className="heading-card mb-2 text-xl font-semibold text-[#0F172A]">
                   Application Submitted!
@@ -438,10 +438,10 @@ export default function ApplyNowModal({ job, onClose }) {
                   <div className="flex items-center gap-2 rounded-[10px] border border-slate-200 bg-[#F1F5F9] px-3.5 py-2">
                     <Briefcase
                       size={14}
-                      className="shrink-0 text-[#F97316]"
+                      className="shrink-0 text-[#00488E]"
                       aria-hidden="true"
                     />
-                    <span className="text-xs sm:text-sm font-medium text-[#102A56]">
+                    <span className="text-xs sm:text-sm font-medium text-[#00488E]">
                       {job.title}
                     </span>
                   </div>
@@ -697,12 +697,12 @@ export default function ApplyNowModal({ job, onClose }) {
                           setErrors((prev) => ({ ...prev, confirmed: "" }));
                         }
                       }}
-                      className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#2563EB] focus:ring-[#2563EB]/20 accent-[#2563EB] cursor-pointer"
+                      className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#00488E] focus:ring-[#00488E]/20 accent-[#00488E] cursor-pointer"
                       required
                     />
                     <span className="text-xs sm:text-sm font-normal text-[#0F172A]/80 leading-snug">
                       I confirm that all the information provided above is true, accurate, and complete.
-                      <span className="ml-1 text-[#F97316]" aria-hidden="true">*</span>
+                      <span className="ml-1 text-[#00488E]" aria-hidden="true">*</span>
                     </span>
                   </label>
                   {errors.confirmed && (
@@ -761,14 +761,15 @@ export default function ApplyNowModal({ job, onClose }) {
                     justify-center
                     gap-2
                     rounded-[10px]
-                    bg-[#F97316]
+                    bg-[#F7A800]
                     px-4
                     py-3
                     text-[14px]
-                    font-medium
-                    text-white
+                    font-semibold
+                    text-[#00488E]
                     transition-all
-                    hover:bg-[#102A56]
+                    hover:bg-[#00488E]
+                    hover:text-white
                     disabled:cursor-not-allowed
                     disabled:opacity-60
                     cursor-pointer

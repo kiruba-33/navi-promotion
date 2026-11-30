@@ -27,7 +27,7 @@ const HeroControls = memo(({
                   key={slide.id}
                   onClick={() => setCurrentSlide(index)}
                   style={{ fontFamily: "inherit" }}
-                  className="group text-left shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-4 focus-visible:ring-offset-[#102A56] rounded-sm cursor-pointer"
+                  className="group text-left shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F7A800] focus-visible:ring-offset-4 focus-visible:ring-offset-[#00488E] rounded-sm cursor-pointer"
                   aria-current={active ? "true" : "false"}
                 >
 
@@ -35,7 +35,7 @@ const HeroControls = memo(({
                   <div
                     className={`h-[3px] rounded-sm mb-3 transition-all duration-500 ${
                       active
-                        ? "bg-[#F97316] w-20"
+                        ? "bg-[#F7A800] w-20"
                         : "bg-[#FFFFFF]/25 w-12 group-hover:w-16 group-hover:bg-[#FFFFFF]/50"
                     }`}
                   />
@@ -66,9 +66,9 @@ const HeroControls = memo(({
                 onClick={() => setCurrentSlide(index)}
                 aria-label={`Go to slide ${index + 1}`}
                 aria-current={currentSlide === index ? "true" : "false"}
-                className={`rounded-full transition-all duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] relative after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[44px] after:h-[44px] after:content-[''] ${
+                className={`rounded-full transition-all duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F7A800] relative after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[44px] after:h-[44px] after:content-[''] ${
                   currentSlide === index
-                    ? "w-8 h-2 bg-[#F97316]"
+                    ? "w-8 h-2 bg-[#F7A800]"
                     : "w-2 h-2 bg-[#FFFFFF]/40"
                 }`}
               />
@@ -82,7 +82,7 @@ const HeroControls = memo(({
             aria-label={isPaused ? "Play hero slider" : "Pause hero slider"}
             aria-pressed={isPaused}
             style={{ fontFamily: "inherit" }}
-            className="group relative w-11 h-11 sm:w-12 sm:h-12 rounded-lg border border-white/25 bg-[#102A56]/75 backdrop-blur-md flex items-center justify-center text-[#FFFFFF] hover:bg-[#F97316] hover:border-[#F97316] transition-all duration-300 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#102A56]"
+            className="group relative w-11 h-11 sm:w-12 sm:h-12 rounded-lg border border-white/25 bg-[#00488E]/80 backdrop-blur-md flex items-center justify-center text-[#FFFFFF] hover:bg-[#F7A800] hover:text-[#00488E] hover:border-[#F7A800] transition-all duration-300 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#00488E]"
           >
             {isPaused ? (
               <Play className="w-4 h-4 sm:w-5 sm:h-5 relative z-10" aria-hidden="true" />

@@ -10,15 +10,17 @@ function ArrowButton({
 }) {
   const variantStyles = {
     gradient:
-      "bg-[#2563EB] hover:bg-[#102A56] text-[#FFFFFF] shadow-md shadow-[#2563EB]/20",
+      "bg-[#00488E] hover:bg-[#F7A800] text-[#FFFFFF] hover:text-[#00488E] shadow-md shadow-[#00488E]/20",
     default:
-      "bg-[#2563EB] hover:bg-[#102A56] text-[#FFFFFF] shadow-md shadow-[#2563EB]/20",
+      "bg-[#00488E] hover:bg-[#F7A800] text-[#FFFFFF] hover:text-[#00488E] shadow-md shadow-[#00488E]/20",
     hero:
-      "border border-white/30 bg-[#102A56]/65 text-[#FFFFFF] backdrop-blur-md hover:bg-[#FFFFFF] hover:text-[#102A56] hover:border-[#FFFFFF]",
+      "border border-white/30 bg-[#00488E]/80 text-[#FFFFFF] backdrop-blur-md hover:bg-[#FFFFFF] hover:text-[#00488E] hover:border-[#FFFFFF]",
     outline:
-      "border border-[#102A56]/25 bg-[#FFFFFF] text-[#102A56] hover:border-[#2563EB] hover:text-[#2563EB]",
+      "border border-[#00488E]/30 bg-[#FFFFFF] text-[#00488E] hover:border-[#00488E] hover:bg-[#F1F5F9]",
+    yellow:
+      "bg-[#F7A800] hover:bg-[#00488E] text-[#00488E] hover:text-[#FFFFFF] shadow-md shadow-[#F7A800]/25",
     orange:
-      "bg-[#F97316] hover:bg-[#102A56] text-[#FFFFFF] shadow-md shadow-[#F97316]/20",
+      "bg-[#F7A800] hover:bg-[#00488E] text-[#00488E] hover:text-[#FFFFFF] shadow-md shadow-[#F7A800]/25",
   };
 
   const selectedVariant = variantStyles[variant] || variantStyles.gradient;
@@ -43,12 +45,12 @@ function ArrowButton({
         leading-[1.3]
         transition-all
         duration-200
-        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2
+        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E] focus-visible:ring-offset-2
         ${selectedVariant}
         ${className}
       `}>
       {/* SMOOTH HOVER OVERLAY */}
-      {(variant === "gradient" || variant === "orange") && (
+      {(variant === "gradient" || variant === "yellow" || variant === "orange") && (
         <span
           className="
             absolute

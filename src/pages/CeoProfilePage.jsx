@@ -43,18 +43,18 @@ export default function CeoProfilePage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
             <Link
               to="/about"
-              className="inline-flex items-center gap-2 text-[14px] font-medium text-[#102A56] hover:text-[#2563EB] transition-colors duration-200 group w-fit"
+              className="inline-flex items-center gap-2 text-[14px] font-medium text-[#00488E] hover:text-[#0F172A] transition-colors duration-200 group w-fit"
             >
               <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
               <span>Back to About Us</span>
             </Link>
 
             <nav aria-label="Breadcrumb" className="text-[13px] text-[#0F172A]/65 flex flex-wrap items-center gap-1.5">
-              <Link to="/" className="hover:text-[#102A56] transition-colors">Home</Link>
+              <Link to="/" className="hover:text-[#00488E] transition-colors">Home</Link>
               <span>/</span>
-              <Link to="/about" className="hover:text-[#102A56] transition-colors">About Us</Link>
+              <Link to="/about" className="hover:text-[#00488E] transition-colors">About Us</Link>
               <span>/</span>
-              <span className="text-[#102A56] font-medium">Naga Vishnu N.</span>
+              <span className="text-[#00488E] font-medium">Naga Vishnu N.</span>
             </nav>
           </div>
         </div>
@@ -76,11 +76,11 @@ export default function CeoProfilePage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent pointer-events-none" />
                   
                   <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 text-[#FFFFFF]">
-                    <span className="inline-block px-3 py-1 rounded-lg bg-[#F97316] text-[#FFFFFF] text-[11px] font-medium uppercase tracking-[0.04em] mb-1.5 shadow-sm">
+                    <span className="inline-block px-3 py-1 rounded-lg bg-[#F7A800] text-[#00488E] text-[11px] font-semibold uppercase tracking-[0.04em] mb-1.5 shadow-sm">
                       Founder & CEO
                     </span>
                     <p className="text-[12px] sm:text-[13px] text-[#F1F5F9] flex items-center gap-1.5 font-normal">
-                      <MapPin className="w-3.5 h-3.5 text-[#F97316] shrink-0" />
+                      <MapPin className="w-3.5 h-3.5 text-[#F7A800] shrink-0" />
                       <span>Theni, Tamil Nadu • Est. 2021</span>
                     </p>
                   </div>
@@ -89,7 +89,7 @@ export default function CeoProfilePage() {
 
               {/* Profile Intro & Overview */}
               <div className="md:col-span-7 flex flex-col justify-center space-y-4 sm:space-y-5">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#102A56]/10 bg-[#F1F5F9] text-[#102A56] text-[12px] sm:text-[13px] font-medium w-fit">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#00488E]/15 bg-[#F1F5F9] text-[#00488E] text-[12px] sm:text-[13px] font-medium w-fit">
                   <span>Leadership & Strategic Vision</span>
                 </div>
 
@@ -97,7 +97,7 @@ export default function CeoProfilePage() {
                   <h1 className="heading-display text-[#0F172A] break-words">
                     Naga Vishnu N.
                   </h1>
-                  <p className="text-[15px] sm:text-[17px] font-medium text-[#2563EB] leading-[1.4] break-words">
+                  <p className="text-[15px] sm:text-[17px] font-medium text-[#00488E] leading-[1.4] break-words">
                     Founder & CEO | SEO Expert | Digital Marketing & Business Development Strategist
                   </p>
                 </div>
@@ -109,13 +109,13 @@ export default function CeoProfilePage() {
                 <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
                   <Link
                     to="/contact"
-                    className="px-6 py-3.5 rounded-[10px] bg-[#2563EB] hover:bg-[#102A56] text-[#FFFFFF] font-medium text-[14px] sm:text-[15px] shadow-sm transition-colors duration-200 text-center inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
+                    className="px-6 py-3.5 rounded-[10px] bg-[#F7A800] hover:bg-[#00488E] text-[#00488E] hover:text-[#FFFFFF] font-semibold text-[14px] sm:text-[15px] shadow-sm transition-colors duration-200 text-center inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E] focus-visible:ring-offset-2"
                   >
                     Connect with Naga Vishnu
                   </Link>
                   <Link
                     to="/about"
-                    className="px-6 py-3.5 rounded-[10px] bg-[#FFFFFF] border border-[#102A56]/25 hover:border-[#2563EB] hover:text-[#2563EB] text-[#102A56] font-medium text-[14px] sm:text-[15px] transition-colors duration-200 text-center inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
+                    className="px-6 py-3.5 rounded-[10px] bg-[#FFFFFF] border border-[#00488E]/25 hover:border-[#00488E] hover:bg-[#00488E] hover:text-[#FFFFFF] text-[#00488E] font-medium text-[14px] sm:text-[15px] transition-colors duration-200 text-center inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E] focus-visible:ring-offset-2"
                   >
                     View Our Team
                   </Link>
@@ -226,11 +226,11 @@ export default function CeoProfilePage() {
                 Every business has different goals, challenges, and opportunities. Rather than relying on one-size-fits-all solutions, I believe in understanding the business first, identifying the right priorities, and developing strategies that align with its long-term objectives.
               </p>
               
-              <p className="font-semibold text-[#102A56] pt-1">
+              <p className="font-semibold text-[#00488E] pt-1">
                 My approach emphasizes:
               </p>
 
-              <ul className="space-y-2.5 list-disc pl-5 sm:pl-6 text-[#0F172A]/85 marker:text-[#F97316]">
+              <ul className="space-y-2.5 list-disc pl-5 sm:pl-6 text-[#0F172A]/85 marker:text-[#00488E]">
                 <li>Strategic planning aligned with business goals.</li>
                 <li>Data-informed marketing decisions and continuous improvement.</li>
                 <li>Strong brand positioning and consistent digital communication.</li>
@@ -288,8 +288,8 @@ export default function CeoProfilePage() {
             </div>
 
             {/* Closing statement */}
-            <div className="p-6 sm:p-8 rounded-2xl bg-[#FFFFFF] border border-[#0F172A]/10 border-l-4 border-l-[#2563EB] mt-6 shadow-xs">
-              <p className="text-[16px] sm:text-[18px] font-medium italic text-[#102A56] leading-[1.6]">
+            <div className="p-6 sm:p-8 rounded-2xl bg-[#FFFFFF] border border-[#0F172A]/10 border-l-4 border-l-[#F7A800] mt-6 shadow-xs">
+              <p className="text-[16px] sm:text-[18px] font-medium italic text-[#00488E] leading-[1.6]">
                 “I believe that when strategy meets technology and consistent execution, businesses can create lasting growth.”
               </p>
             </div>
@@ -299,7 +299,7 @@ export default function CeoProfilePage() {
           <div className="pt-6 border-t border-[#0F172A]/10 flex justify-center">
             <Link
               to="/about"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[10px] border border-[#102A56]/25 bg-[#FFFFFF] hover:border-[#2563EB] hover:text-[#2563EB] text-[#102A56] text-[14px] font-medium transition-colors duration-200 group w-full sm:w-auto text-center"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[10px] border border-[#00488E]/25 bg-[#FFFFFF] hover:border-[#00488E] hover:bg-[#00488E] hover:text-[#FFFFFF] text-[#00488E] text-[14px] font-medium transition-colors duration-200 group w-full sm:w-auto text-center"
             >
               <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
               <span>Return to Our Team on About Page</span>

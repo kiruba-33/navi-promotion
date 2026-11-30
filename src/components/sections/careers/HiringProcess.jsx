@@ -1,15 +1,22 @@
 import React from "react";
 import { Workflow, CheckCircle2 } from "lucide-react";
 import { hiringProcess } from "../../../data/careersBenefits";
+import { HiringProcessAbstractSvg } from "../../svg/CareersWaveSvgs";
 
 export default function HiringProcess() {
   return (
-    <section className="py-16 sm:py-20 lg:py-24 bg-[#F1F5F9] border-y border-slate-200/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden py-16 sm:py-20 lg:py-24 border-y border-slate-200/80">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 select-none"
+      >
+        <HiringProcessAbstractSvg />
+      </div>
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 bg-white bg-opacity-80 backdrop-blur-sm rounded-lg p-6">
         {/* Section Heading */}
         <div className="max-w-3xl mb-12 lg:mb-14">
-          <span className="inline-flex items-center gap-2 rounded-lg border border-[#2563EB]/20 bg-white px-3.5 py-1.5 text-[12px] font-medium uppercase tracking-[0.14em] text-[#2563EB]">
-            <Workflow className="w-3.5 h-3.5 text-[#F97316]" aria-hidden="true" />
+          <span className="inline-flex items-center gap-2 rounded-lg border border-[#00488E]/20 bg-white px-3.5 py-1.5 text-[12px] font-medium uppercase tracking-[0.14em] text-[#00488E]">
+            <Workflow className="w-3.5 h-3.5 text-[#00488E]" aria-hidden="true" />
             Hiring Process
           </span>
 
@@ -38,7 +45,7 @@ export default function HiringProcess() {
                 bg-white
                 p-6
                 shadow-xs
-                hover:border-[#2563EB]/40
+                hover:border-[#00488E]/40
                 hover:shadow-md
                 transition-all
                 duration-300
@@ -50,16 +57,16 @@ export default function HiringProcess() {
               <div>
                 {/* Step badge */}
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-2xl sm:text-[28px] font-semibold text-[#102A56]/30 group-hover:text-[#2563EB] transition-colors">
+                  <span className="text-2xl sm:text-[28px] font-semibold text-[#00488E]/30 group-hover:text-[#00488E] transition-colors">
                     {item.step}
                   </span>
-                  <span className="text-[11px] font-medium uppercase tracking-wider text-[#102A56] bg-[#F1F5F9] px-2.5 py-0.5 rounded-md">
+                  <span className="text-[11px] font-medium uppercase tracking-wider text-[#00488E] bg-[#F1F5F9] px-2.5 py-0.5 rounded-md">
                     Step {index + 1}
                   </span>
                 </div>
 
                 {/* Title */}
-                <h3 className="heading-card text-[18px] font-semibold leading-[1.3] text-[#0F172A] group-hover:text-[#2563EB] transition-colors mb-2">
+                <h3 className="heading-card text-[18px] font-semibold leading-[1.3] text-[#0F172A] group-hover:text-[#00488E] transition-colors mb-2">
                   {item.title}
                 </h3>
 
@@ -70,7 +77,7 @@ export default function HiringProcess() {
               </div>
 
               {/* Bottom indicator */}
-              <div className="mt-5 pt-3 border-t border-[#F1F5F9] flex items-center gap-1.5 text-[12px] font-medium text-[#0F172A]/55 group-hover:text-[#F97316] transition-colors">
+              <div className="mt-5 pt-3 border-t border-[#F1F5F9] flex items-center gap-1.5 text-[12px] font-medium text-[#0F172A]/55 group-hover:text-[#00488E] transition-colors">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>Stage {index + 1}</span>
               </div>

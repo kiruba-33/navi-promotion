@@ -130,7 +130,7 @@ export default function DocumentPreviewModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 md:p-8 bg-[#102A56]/65 backdrop-blur-sm animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 md:p-8 bg-[#00488E]/65 backdrop-blur-sm animate-in fade-in duration-200"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -146,12 +146,12 @@ export default function DocumentPreviewModal({
         <div className="sticky top-0 z-20 bg-[#FFFFFF] border-b border-[#0F172A]/10 px-5 sm:px-8 py-4 sm:py-5 flex items-center justify-between gap-4">
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[11px] font-medium uppercase tracking-[0.04em] bg-[#F1F5F9] text-[#102A56] border border-[#102A56]/10">
-                <Bookmark className="w-3 h-3 text-[#F97316]" />
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[11px] font-medium uppercase tracking-[0.04em] bg-[#F1F5F9] text-[#00488E] border border-[#00488E]/15">
+                <Bookmark className="w-3 h-3 text-[#00488E]" />
                 {categoryTitle || "Official Document"}
               </span>
 
-              <span className="px-2.5 py-0.5 rounded-lg text-[11px] font-medium uppercase tracking-[0.04em] bg-[#102A56] text-[#FFFFFF]">
+              <span className="px-2.5 py-0.5 rounded-lg text-[11px] font-medium uppercase tracking-[0.04em] bg-[#00488E] text-[#FFFFFF]">
                 {document.status}
               </span>
 
@@ -172,7 +172,7 @@ export default function DocumentPreviewModal({
           <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
             <button
               onClick={handleDownload}
-              className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-[10px] bg-[#2563EB] text-[#FFFFFF] text-[13px] sm:text-[14px] font-medium hover:bg-[#102A56] transition-colors shadow-xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+              className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-[10px] bg-[#00488E] text-[#FFFFFF] text-[13px] sm:text-[14px] font-medium hover:bg-[#F7A800] hover:text-[#00488E] transition-colors shadow-xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E]"
               aria-label={`Download ${document.title}`}
             >
               <Download className="w-4 h-4" />
@@ -183,7 +183,7 @@ export default function DocumentPreviewModal({
             <button
               ref={closeButtonRef}
               onClick={onClose}
-              className="p-2 rounded-lg text-[#102A56]/70 bg-[#F1F5F9] hover:text-[#FFFFFF] hover:bg-[#102A56] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+              className="p-2 rounded-lg text-[#00488E]/75 bg-[#F1F5F9] hover:text-[#FFFFFF] hover:bg-[#00488E] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E]"
               aria-label="Close document preview modal"
             >
               <X className="w-5 h-5" />
@@ -197,7 +197,7 @@ export default function DocumentPreviewModal({
           <div className="bg-[#FFFFFF] rounded-2xl border border-[#0F172A]/10 p-6 sm:p-8 shadow-xs">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#0F172A]/10">
               <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-xl bg-[#F1F5F9] border border-[#102A56]/10 flex items-center justify-center text-[#2563EB] flex-shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-[#F1F5F9] border border-[#00488E]/15 flex items-center justify-center text-[#00488E] flex-shrink-0">
                   <FileText className="w-5 h-5" />
                 </div>
                 <div>
@@ -211,7 +211,7 @@ export default function DocumentPreviewModal({
               </div>
 
               <div className="flex items-center gap-2 text-[12px] font-medium text-[#0F172A]/75 sm:text-right">
-                <Calendar className="w-4 h-4 text-[#F97316]" />
+                <Calendar className="w-4 h-4 text-[#00488E]" />
                 <span>Effective Date: {document.date}</span>
               </div>
             </div>
@@ -225,7 +225,7 @@ export default function DocumentPreviewModal({
 
               <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F1F5F9] text-[#0F172A] font-medium">
                 <span className="text-[#0F172A]/60 font-normal">Status:</span>
-                <span className="text-[#2563EB]">
+                <span className="text-[#00488E]">
                   {document.status}
                 </span>
               </div>
@@ -234,7 +234,7 @@ export default function DocumentPreviewModal({
                 document.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-2.5 py-1 rounded-lg bg-[#F1F5F9] text-[#102A56] border border-[#0F172A]/10 text-[11px] font-medium"
+                    className="px-2.5 py-1 rounded-lg bg-[#F1F5F9] text-[#00488E] border border-[#0F172A]/10 text-[11px] font-medium"
                   >
                     #{tag}
                   </span>
@@ -243,9 +243,9 @@ export default function DocumentPreviewModal({
 
             {/* Summary */}
             {document.summary && (
-              <div className="mt-6 p-4 rounded-xl bg-[#F1F5F9] border border-[#102A56]/10">
-                <p className="text-[12px] font-medium uppercase tracking-[0.04em] text-[#2563EB] mb-1.5 flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-[#F97316]" />
+              <div className="mt-6 p-4 rounded-xl bg-[#F1F5F9] border border-[#00488E]/15">
+                <p className="text-[12px] font-medium uppercase tracking-[0.04em] text-[#00488E] mb-1.5 flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-[#00488E]" />
                   Policy Overview & Scope
                 </p>
                 <p className="body-normal text-[#0F172A]/85">
@@ -264,7 +264,7 @@ export default function DocumentPreviewModal({
                   className="bg-[#FFFFFF] rounded-2xl border border-[#0F172A]/10 p-6 sm:p-7 shadow-xs"
                 >
                   <div className="flex items-start gap-3.5 mb-2.5">
-                    <span className="flex-shrink-0 w-7 h-7 rounded-lg bg-[#102A56] text-[#FFFFFF] text-[12px] font-semibold flex items-center justify-center">
+                    <span className="flex-shrink-0 w-7 h-7 rounded-lg bg-[#00488E] text-[#FFFFFF] text-[12px] font-semibold flex items-center justify-center">
                       {idx + 1}
                     </span>
                     <h4 className="text-[16px] sm:text-[18px] font-semibold text-[#0F172A]">
@@ -278,7 +278,7 @@ export default function DocumentPreviewModal({
               ))
             ) : (
               <div className="bg-[#FFFFFF] rounded-2xl border border-[#0F172A]/10 p-8 text-center">
-                <CheckCircle2 className="w-10 h-10 text-[#2563EB] mx-auto mb-3" />
+                <CheckCircle2 className="w-10 h-10 text-[#00488E] mx-auto mb-3" />
                 <h4 className="heading-card text-[#0F172A] mb-2">
                   Official Record Verified
                 </h4>
@@ -297,8 +297,8 @@ export default function DocumentPreviewModal({
               <p className="text-[11px] font-medium uppercase tracking-[0.04em] text-[#0F172A]/60">
                 Governance Authority
               </p>
-              <p className="text-[14px] font-semibold text-[#102A56] flex items-center gap-1.5">
-                <Building2 className="w-4 h-4 text-[#F97316]" />
+              <p className="text-[14px] font-semibold text-[#00488E] flex items-center gap-1.5">
+                <Building2 className="w-4 h-4 text-[#00488E]" />
                 Navi Promotions Executive Council
               </p>
               <p className="text-[12px] text-[#0F172A]/65">
@@ -306,8 +306,8 @@ export default function DocumentPreviewModal({
               </p>
             </div>
 
-            <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#F1F5F9] border border-[#2563EB]/20 text-[#102A56] text-[12px] font-medium">
-              <CheckCircle2 className="w-4 h-4 text-[#2563EB]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#F1F5F9] border border-[#00488E]/20 text-[#00488E] text-[12px] font-medium">
+              <CheckCircle2 className="w-4 h-4 text-[#00488E]" />
               <span>Verified & Active Record</span>
             </div>
           </div>
@@ -316,20 +316,20 @@ export default function DocumentPreviewModal({
         {/* Sticky Footer */}
         <div className="sticky bottom-0 z-20 bg-[#FFFFFF] border-t border-[#0F172A]/10 px-5 sm:px-8 py-3.5 sm:py-4 flex items-center justify-between gap-4">
           <p className="text-[12px] text-[#0F172A]/65 truncate hidden sm:block">
-            File reference: <span className="font-medium text-[#102A56]">{document.title}</span> ({document.size})
+            File reference: <span className="font-medium text-[#00488E]">{document.title}</span> ({document.size})
           </p>
 
           <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
             <button
               onClick={onClose}
-              className="px-4 py-2 rounded-[10px] border border-[#0F172A]/15 text-[#102A56] text-[13px] sm:text-[14px] font-medium hover:bg-[#F1F5F9] transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-[10px] border border-[#0F172A]/15 text-[#00488E] text-[13px] sm:text-[14px] font-medium hover:bg-[#F1F5F9] transition-colors cursor-pointer"
             >
               Close
             </button>
 
             <button
               onClick={handleDownload}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-[10px] bg-[#2563EB] text-[#FFFFFF] text-[13px] sm:text-[14px] font-medium hover:bg-[#102A56] transition-colors shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-[10px] bg-[#00488E] text-[#FFFFFF] text-[13px] sm:text-[14px] font-medium hover:bg-[#F7A800] hover:text-[#00488E] transition-colors shadow-xs cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span>Download</span>

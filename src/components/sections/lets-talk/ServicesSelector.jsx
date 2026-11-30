@@ -4,6 +4,7 @@ import { Briefcase } from "lucide-react";
 import {
   servicesData,
 } from "../../../data/letsTalk";
+import { ServicesSelectorAbstractSvg } from "../../svg/PortalWaveSvgs";
 
 export default function ServicesSelector() {
   const [selectedService, setSelectedService] =
@@ -12,14 +13,23 @@ export default function ServicesSelector() {
   return (
     <section
       className="
-        bg-[#F1F5F9]
+        relative
+        overflow-hidden
         py-14
         sm:py-16
         lg:py-20
       "
     >
       <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 select-none"
+      >
+        <ServicesSelectorAbstractSvg />
+      </div>
+      <div
         className="
+          relative
+          z-10
           mx-auto
           w-full
           max-w-7xl
@@ -37,8 +47,8 @@ export default function ServicesSelector() {
             text-center
           "
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#102A56]/10 bg-[#FFFFFF] text-[#102A56] text-[12px] sm:text-[13px] font-medium mb-4 shadow-xs select-none">
-            <Briefcase className="w-4 h-4 text-[#F97316]" aria-hidden="true" focusable="false" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#00488E]/15 bg-[#FFFFFF] text-[#00488E] text-[12px] sm:text-[13px] font-medium mb-4 shadow-xs select-none">
+            <Briefcase className="w-4 h-4 text-[#00488E]" aria-hidden="true" focusable="false" />
             <span>Our Services</span>
           </div>
 
@@ -93,13 +103,13 @@ export default function ServicesSelector() {
                 transition-all
                 duration-200
                 cursor-pointer
-                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]
+                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E]
 
                 ${
                   selectedService ===
                   service.id
-                    ? "border-[#102A56] bg-[#102A56] text-[#FFFFFF] shadow-md"
-                    : "border-[#0F172A]/10 bg-[#FFFFFF] text-[#102A56] hover:border-[#2563EB]/40 shadow-xs"
+                    ? "border-[#00488E] bg-[#00488E] text-[#FFFFFF] shadow-md"
+                    : "border-[#0F172A]/10 bg-[#FFFFFF] text-[#00488E] hover:border-[#00488E]/40 shadow-xs"
                 }
               `}
             >
@@ -115,8 +125,8 @@ export default function ServicesSelector() {
                   transition-colors
                   ${
                     selectedService === service.id
-                      ? "bg-[#2563EB] text-[#FFFFFF]"
-                      : "bg-[#F1F5F9] text-[#2563EB]"
+                      ? "bg-[#F7A800] text-[#00488E]"
+                      : "bg-[#F1F5F9] text-[#00488E]"
                   }
                 `}
               >

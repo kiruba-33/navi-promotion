@@ -147,10 +147,10 @@ const showLightNavbar =
               <button
                 type="button"
                 onClick={handleOpenBecomeClientModal}
-                className={`h-11 px-5 rounded-[10px] text-[14px] font-medium inline-flex items-center justify-center transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
+                className={`h-11 px-5 rounded-[10px] text-[14px] font-medium inline-flex items-center justify-center transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E] ${
                   showLightNavbar
-                    ? "border border-[#102A56]/25 text-[#102A56] bg-[#FFFFFF] hover:border-[#2563EB] hover:text-[#2563EB]"
-                    : "border border-white/30 text-[#FFFFFF] bg-[#102A56]/55 backdrop-blur-md hover:bg-[#FFFFFF] hover:text-[#102A56]"
+                    ? "border border-[#00488E]/25 text-[#00488E] bg-[#FFFFFF] hover:border-[#00488E] hover:bg-[#00488E] hover:text-[#FFFFFF]"
+                    : "border border-white/30 text-[#FFFFFF] bg-[#00488E]/60 backdrop-blur-md hover:bg-[#FFFFFF] hover:text-[#00488E]"
                 }`}
               >
                 Become a Client
@@ -158,10 +158,10 @@ const showLightNavbar =
 
               <Link
                 to="/contact"
-                className={`h-11 px-6 rounded-[10px] text-[14px] font-medium inline-flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${
+                className={`h-11 px-6 rounded-[10px] text-[14px] font-semibold inline-flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F7A800] ${
                   showLightNavbar
-                    ? "bg-[#F97316] text-[#FFFFFF] hover:bg-[#102A56]"
-                    : "bg-[#F97316] text-[#FFFFFF] hover:bg-[#2563EB]"
+                    ? "bg-[#F7A800] text-[#00488E] hover:bg-[#00488E] hover:text-[#FFFFFF]"
+                    : "bg-[#F7A800] text-[#00488E] hover:bg-[#FFFFFF] hover:text-[#00488E]"
                 }`}>
                 Let's Talk
               </Link>

@@ -36,7 +36,7 @@ const MobileMenu = ({ isOpen, closeMenu, onOpenBecomeClient }) => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-[#102A56]/50 backdrop-blur-sm z-40 lg:hidden"
+            className="fixed inset-0 bg-[#00488E]/50 backdrop-blur-sm z-40 lg:hidden"
             onClick={closeMenu}
           />
 
@@ -69,7 +69,7 @@ const MobileMenu = ({ isOpen, closeMenu, onOpenBecomeClient }) => {
               <button
                 onClick={closeMenu}
                 aria-label="Close mobile menu"
-                className="w-10 h-10 rounded-lg bg-[#F1F5F9] hover:bg-[#102A56] text-[#102A56] hover:text-[#FFFFFF] transition-colors flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+                className="w-10 h-10 rounded-lg bg-[#F1F5F9] hover:bg-[#00488E] text-[#00488E] hover:text-[#FFFFFF] transition-colors flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E]"
               >
                 <X className="w-5 h-5" aria-hidden="true" focusable="false" />
               </button>
@@ -88,8 +88,8 @@ const MobileMenu = ({ isOpen, closeMenu, onOpenBecomeClient }) => {
                   onClick={closeMenu}
                   className={`block text-[18px] font-semibold transition-colors duration-200 ${
                     isRouteActive("/")
-                      ? "text-[#2563EB]"
-                      : "text-[#102A56] hover:text-[#2563EB]"
+                      ? "text-[#00488E] underline decoration-[#F7A800] decoration-2 underline-offset-4"
+                      : "text-[#0F172A] hover:text-[#00488E]"
                   }`}
                 >
                   Home
@@ -104,8 +104,8 @@ const MobileMenu = ({ isOpen, closeMenu, onOpenBecomeClient }) => {
                       onClick={closeMenu}
                       className={`block text-[18px] font-semibold transition-colors duration-200 ${
                         active
-                          ? "text-[#2563EB]"
-                          : "text-[#102A56] hover:text-[#2563EB]"
+                          ? "text-[#00488E] underline decoration-[#F7A800] decoration-2 underline-offset-4"
+                          : "text-[#0F172A] hover:text-[#00488E]"
                       }`}
                     >
                       {link.name}
@@ -126,9 +126,9 @@ const MobileMenu = ({ isOpen, closeMenu, onOpenBecomeClient }) => {
                     key={item.href}
                     to={item.href}
                     onClick={closeMenu}
-                    className="flex items-start gap-3.5 p-3.5 rounded-xl bg-[#F1F5F9] hover:bg-[#F1F5F9]/80 border border-[#0F172A]/5 hover:border-[#2563EB]/30 transition-all">
-                    <div className="w-10 h-10 rounded-lg bg-[#FFFFFF] flex items-center justify-center border border-[#0F172A]/10 shrink-0">
-                      <item.icon className="w-4 h-4 text-[#F97316]" />
+                    className="group flex items-start gap-3.5 p-3.5 rounded-xl bg-[#F1F5F9] hover:bg-[#F1F5F9]/80 border border-[#0F172A]/5 hover:border-[#00488E]/30 transition-all">
+                    <div className="w-10 h-10 rounded-lg bg-[#FFFFFF] group-hover:bg-[#00488E] flex items-center justify-center border border-[#00488E]/15 shrink-0 transition-colors">
+                      <item.icon className="w-4 h-4 text-[#00488E] group-hover:text-[#F7A800] transition-colors" />
                     </div>
 
                     <div>
@@ -156,9 +156,9 @@ const MobileMenu = ({ isOpen, closeMenu, onOpenBecomeClient }) => {
                     key={item.href}
                     to={item.href}
                     onClick={closeMenu}
-                    className="flex items-start gap-3.5 p-3.5 rounded-xl bg-[#F1F5F9] hover:bg-[#F1F5F9]/80 border border-[#0F172A]/5 hover:border-[#2563EB]/30 transition-all">
-                    <div className="w-10 h-10 rounded-lg bg-[#FFFFFF] flex items-center justify-center border border-[#0F172A]/10 shrink-0">
-                      <item.icon className="w-4 h-4 text-[#F97316]" />
+                    className="group flex items-start gap-3.5 p-3.5 rounded-xl bg-[#F1F5F9] hover:bg-[#F1F5F9]/80 border border-[#0F172A]/5 hover:border-[#00488E]/30 transition-all">
+                    <div className="w-10 h-10 rounded-lg bg-[#FFFFFF] group-hover:bg-[#00488E] flex items-center justify-center border border-[#00488E]/15 shrink-0 transition-colors">
+                      <item.icon className="w-4 h-4 text-[#00488E] group-hover:text-[#F7A800] transition-colors" />
                     </div>
 
                     <div>
@@ -184,7 +184,7 @@ const MobileMenu = ({ isOpen, closeMenu, onOpenBecomeClient }) => {
                   closeMenu();
                   if (onOpenBecomeClient) onOpenBecomeClient();
                 }}
-                className="block w-full py-3 rounded-[10px] border border-[#102A56]/30 text-center text-[14px] font-medium text-[#102A56] hover:bg-[#102A56] hover:text-[#FFFFFF] transition-colors cursor-pointer"
+                className="block w-full py-3 rounded-[10px] border border-[#00488E]/30 text-center text-[14px] font-medium text-[#00488E] hover:bg-[#00488E] hover:text-[#FFFFFF] transition-colors cursor-pointer"
               >
                 Become a Client
               </button>
@@ -192,7 +192,7 @@ const MobileMenu = ({ isOpen, closeMenu, onOpenBecomeClient }) => {
               <Link
                 to="/contact"
                 onClick={closeMenu}
-                className="block w-full py-3 rounded-[10px] bg-[#F97316] text-[#FFFFFF] text-center text-[14px] font-medium hover:bg-[#102A56] transition-colors">
+                className="block w-full py-3 rounded-[10px] bg-[#F7A800] text-[#00488E] text-center text-[14px] font-semibold hover:bg-[#00488E] hover:text-[#FFFFFF] transition-colors">
                 Let's Talk
               </Link>
 

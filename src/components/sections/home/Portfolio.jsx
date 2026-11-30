@@ -114,7 +114,7 @@ export default function Portfolio() {
     <section
       id="portfolio"
       ref={targetRef}
-      className="relative bg-[#102A56]"
+      className="relative bg-[#00488E]"
       style={{
         height: isDesktop ? '300vh' : (scrollRange ? `calc(100vh + ${scrollRange}px)` : '300vh'),
       }}
@@ -131,7 +131,7 @@ export default function Portfolio() {
             decoding="async"
             className="w-full h-full object-cover opacity-20 mix-blend-luminosity"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#102A56]/90 via-[#102A56]/75 to-[#102A56]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#00488E]/90 via-[#00488E]/75 to-[#00488E]" />
         </div>
 
         <div
@@ -156,14 +156,14 @@ export default function Portfolio() {
                 : `w-full max-w-2xl origin-top will-change-transform z-20 text-center flex flex-col items-center mx-auto ${isHeaderHidden ? "pointer-events-none" : ""}`
             }
           >
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-white/20 bg-[#FFFFFF] text-[#102A56] text-[12px] sm:text-[13px] font-medium leading-[1.4] mb-4 shadow-xs select-none">
-              <FolderOpen className="w-4 h-4 text-[#F97316]" aria-hidden="true" focusable="false" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-white/20 bg-[#FFFFFF] text-[#00488E] text-[12px] sm:text-[13px] font-medium leading-[1.4] mb-4 shadow-xs select-none">
+              <FolderOpen className="w-4 h-4 text-[#00488E]" aria-hidden="true" focusable="false" />
               <span>Selected Works</span>
             </div>
 
             <h2 className="text-center text-[clamp(1.75rem,2.8vw,2.375rem)] text-[#FFFFFF] leading-[1.16] tracking-[-0.015em] font-semibold">
               Work that drives <br />
-              <span className="text-[#F97316]">
+              <span className="text-[#F7A800]">
                 Real Results
               </span>
             </h2>
@@ -179,7 +179,7 @@ export default function Portfolio() {
               {projects.map((project, index) => (
                 <React.Fragment key={project.id || index}>
                   <div
-                    className="group relative w-[86vw] sm:w-[460px] md:w-[520px] lg:w-[480px] h-[45vh] sm:h-[48vh] md:h-[460px] lg:h-[420px] rounded-2xl overflow-hidden flex-shrink-0 cursor-pointer border border-white/15 bg-[#102A56] shadow-xl shadow-black/25 will-change-transform"
+                    className="group relative w-[86vw] sm:w-[460px] md:w-[520px] lg:w-[480px] h-[45vh] sm:h-[48vh] md:h-[460px] lg:h-[420px] rounded-2xl overflow-hidden flex-shrink-0 cursor-pointer border border-white/15 bg-[#0F172A] shadow-xl shadow-black/25 will-change-transform"
                   >
                     {/* Scalable Card Media Cover */}
                     <img
@@ -187,14 +187,14 @@ export default function Portfolio() {
                       alt={project.title}
                       className="absolute inset-0 w-full h-full object-cover"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#102A56] via-[#102A56]/35 to-transparent opacity-90 group-hover:opacity-95 transition-opacity duration-500" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent opacity-85 group-hover:opacity-90 transition-opacity duration-500" />
 
                     {/* Card Content Inlay */}
                     <div className="absolute inset-0 p-6 sm:p-8 md:p-10 flex flex-col justify-end z-10">
                       <div>
 
                         {/* Category Label */}
-                        <p className="text-[#F97316] mb-2 tracking-[0.04em] uppercase text-[12px] font-medium leading-[1.4]">
+                        <p className="text-[#F7A800] mb-2 tracking-[0.04em] uppercase text-[12px] font-medium leading-[1.4]">
                           {project.category}
                         </p>
 
@@ -205,7 +205,7 @@ export default function Portfolio() {
                           </h3>
 
                           {/* Action Button */}
-                          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-[#2563EB] border border-white/15 flex items-center justify-center text-[#FFFFFF] group-hover:bg-[#F97316] group-hover:border-[#F97316] transition-all duration-300 shrink-0">
+                          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-[#00488E] border border-white/20 flex items-center justify-center text-[#FFFFFF] group-hover:bg-[#F7A800] group-hover:border-[#F7A800] group-hover:text-[#00488E] transition-all duration-300 shrink-0">
                             <ArrowUpRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" focusable="false" />
                           </div>
                         </div>

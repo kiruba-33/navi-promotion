@@ -18,7 +18,7 @@ import {
 import { budgetOptions, serviceOptions, timelineOptions } from "../../data/letsTalk";
 
 const inputBase =
-  "w-full rounded-[10px] border border-[#0F172A]/15 bg-[#F1F5F9] px-3.5 py-2.5 text-[14px] font-normal text-[#0F172A] outline-none transition-all placeholder:text-[#0F172A]/40 focus:border-[#2563EB] focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#2563EB]/15";
+  "w-full rounded-[10px] border border-[#0F172A]/15 bg-[#F1F5F9] px-3.5 py-2.5 text-[14px] font-normal text-[#0F172A] outline-none transition-all placeholder:text-[#0F172A]/40 focus:border-[#00488E] focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#00488E]/15";
 
 const inputError =
   "border-red-400 bg-red-50 focus:border-red-400 focus:ring-red-400/10";
@@ -28,9 +28,9 @@ function Field({ label, htmlFor, required, error, children }) {
 
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={htmlFor} className="text-[12px] font-medium uppercase tracking-[0.04em] text-[#102A56]">
+      <label htmlFor={htmlFor} className="text-[12px] font-medium uppercase tracking-[0.04em] text-[#00488E]">
         {label}
-        {required && <span className="ml-1 text-[#F97316]" aria-hidden="true">*</span>}
+        {required && <span className="ml-1 text-[#00488E]" aria-hidden="true">*</span>}
       </label>
       {children}
       {error && (
@@ -147,7 +147,7 @@ export default function BecomeClientModal({ isOpen, onClose }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={handleResetAndClose}
-            className="absolute inset-0 bg-[#102A56]/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#00488E]/60 backdrop-blur-sm"
           />
 
           {/* Modal Panel */}
@@ -174,8 +174,8 @@ export default function BecomeClientModal({ isOpen, onClose }) {
             {/* Header */}
             <div className="flex shrink-0 items-start justify-between border-b border-[#0F172A]/10 bg-[#FFFFFF] px-5 sm:px-7 py-4 z-20">
               <div className="flex-1 min-w-0 pr-3 space-y-1">
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#102A56]/10 bg-[#F1F5F9] px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-[0.04em] text-[#102A56]">
-                  <Handshake className="w-3 h-3 text-[#F97316]" />
+                <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#00488E]/15 bg-[#F1F5F9] px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-[0.04em] text-[#00488E]">
+                  <Handshake className="w-3 h-3 text-[#00488E]" />
                   Partnership Inquiry
                 </span>
 
@@ -192,7 +192,7 @@ export default function BecomeClientModal({ isOpen, onClose }) {
               <button
                 type="button"
                 onClick={handleResetAndClose}
-                className="h-9 w-9 flex items-center justify-center rounded-lg bg-[#F1F5F9] hover:bg-[#102A56] text-[#102A56] hover:text-[#FFFFFF] transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] cursor-pointer"
+                className="h-9 w-9 flex items-center justify-center rounded-lg bg-[#F1F5F9] hover:bg-[#00488E] text-[#00488E] hover:text-[#FFFFFF] transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E] cursor-pointer"
                 aria-label="Close modal"
               >
                 <X size={16} strokeWidth={2.2} aria-hidden="true" />
@@ -207,7 +207,7 @@ export default function BecomeClientModal({ isOpen, onClose }) {
                   animate={{ opacity: 1, scale: 1 }}
                   className="flex flex-col items-center py-10 text-center"
                 >
-                  <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-[#F1F5F9] text-[#2563EB] border border-[#2563EB]/20">
+                  <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-[#F1F5F9] text-[#00488E] border border-[#00488E]/20">
                     <CheckCircle2 size={28} aria-hidden="true" />
                   </div>
                   <h3 className="heading-card mb-2 text-xl text-[#0F172A]">
@@ -219,7 +219,7 @@ export default function BecomeClientModal({ isOpen, onClose }) {
                   <button
                     type="button"
                     onClick={handleResetAndClose}
-                    className="mt-6 inline-flex items-center justify-center rounded-[10px] bg-[#2563EB] hover:bg-[#102A56] text-[#FFFFFF] px-6 py-2.5 text-[14px] font-medium transition-colors cursor-pointer"
+                    className="mt-6 inline-flex items-center justify-center rounded-[10px] bg-[#00488E] hover:bg-[#F7A800] hover:text-[#00488E] text-[#FFFFFF] px-6 py-2.5 text-[14px] font-medium transition-colors cursor-pointer"
                   >
                     Close Window
                   </button>
@@ -389,14 +389,15 @@ export default function BecomeClientModal({ isOpen, onClose }) {
                       justify-center
                       gap-2
                       rounded-[10px]
-                      bg-[#F97316]
-                      hover:bg-[#102A56]
+                      bg-[#F7A800]
+                      hover:bg-[#00488E]
                       px-5
                       py-3.5
                       text-[14px]
                       sm:text-[15px]
-                      font-medium
-                      text-[#FFFFFF]
+                      font-semibold
+                      text-[#00488E]
+                      hover:text-[#FFFFFF]
                       transition-colors
                       disabled:cursor-not-allowed
                       disabled:opacity-60

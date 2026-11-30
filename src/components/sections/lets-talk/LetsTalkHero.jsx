@@ -73,7 +73,7 @@ export default function LetsTalkHero({
         <motion.div style={{ y: yText, opacity: opacityHero }}>
           {/* Badge */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-white/25 bg-black/35 text-[#F1F5F9] text-[12px] sm:text-[13px] font-medium uppercase tracking-[0.04em] mb-5 shadow-xs select-none backdrop-blur-md">
-            <MessageCircle className="w-4 h-4 text-[#F97316]" aria-hidden="true" />
+            <MessageCircle className="w-4 h-4 text-[#F7A800]" aria-hidden="true" />
             <span>{badge}</span>
           </div>
 

@@ -72,7 +72,7 @@ export default function DigitalMarketingHero() {
               mb-6
             "
           >
-            <Megaphone className="w-4 h-4 text-[#F97316]" />
+            <Megaphone className="w-4 h-4 text-[#F7A800]" />
 
             <span
               className="

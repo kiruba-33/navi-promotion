@@ -203,7 +203,7 @@ export default function PortfolioModal({ project, onClose }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-[#102A56]/75 backdrop-blur-md"
+            className="absolute inset-0 bg-[#00488E]/75 backdrop-blur-md"
           />
 
           {/* Modal Container */}
@@ -246,8 +246,8 @@ export default function PortfolioModal({ project, onClose }) {
                 justify-center
                 rounded-lg
                 bg-[#FFFFFF]/90
-                hover:bg-[#102A56]
-                text-[#102A56]
+                hover:bg-[#00488E]
+                text-[#00488E]
                 hover:text-[#FFFFFF]
                 shadow-md
                 backdrop-blur-md
@@ -262,17 +262,17 @@ export default function PortfolioModal({ project, onClose }) {
             </button>
 
             {/* 1. HERO SECTION */}
-            <div className="relative w-full overflow-hidden bg-[#102A56] text-[#FFFFFF] shrink-0">
-              {/* Background Cover Image with Gradient */}
+            <div className="relative w-full overflow-hidden bg-[#0F172A] text-[#FFFFFF] shrink-0">
+              {/* Background Cover Image with Neutral Contrast Scrim */}
               <div className="absolute inset-0 z-0">
                 {(displayImages[0] || project.coverImage || project.image) && (
                   <img
                     src={displayImages[0] || project.coverImage || project.image}
                     alt={project.title}
-                    className="h-full w-full object-cover opacity-20"
+                    className="h-full w-full object-cover opacity-45"
                   />
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#102A56] via-[#102A56]/85 to-[#102A56]/60" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/35" />
               </div>
 
               <div className="relative z-10 px-6 sm:px-10 py-10 sm:py-12 max-w-4xl">
@@ -284,9 +284,9 @@ export default function PortfolioModal({ project, onClose }) {
                       items-center
                       gap-1.5
                       rounded-lg
-                      bg-[#2563EB]/25
+                      bg-white/10
                       border
-                      border-[#2563EB]/40
+                      border-white/20
                       px-3
                       py-1
                       text-[12px]
@@ -296,7 +296,7 @@ export default function PortfolioModal({ project, onClose }) {
                       text-[#F1F5F9]
                     "
                   >
-                    <FolderKanban size={13} className="text-[#F97316]" />
+                    <FolderKanban size={13} className="text-[#F7A800]" />
                     {project.service || project.category}
                   </span>
 
@@ -333,10 +333,10 @@ export default function PortfolioModal({ project, onClose }) {
                         py-1
                         text-[12px]
                         font-medium
-                        text-[#F97316]
+                        text-[#F7A800]
                       "
                     >
-                      <span className="w-2 h-2 rounded-full bg-[#F97316] animate-pulse" />
+                      <span className="w-2 h-2 rounded-full bg-[#F7A800] animate-pulse" />
                       Live Project
                     </span>
                   )}
@@ -380,7 +380,7 @@ export default function PortfolioModal({ project, onClose }) {
                     <span className="text-[11px] font-medium uppercase tracking-[0.04em] text-[#F1F5F9]/65 block mb-0.5">
                       Key Result
                     </span>
-                    <p className="text-[14px] sm:text-[15px] font-semibold text-[#F97316] whitespace-nowrap">
+                    <p className="text-[14px] sm:text-[15px] font-semibold text-[#F7A800] whitespace-nowrap">
                       {primaryMetric}
                     </p>
                   </div>
@@ -397,13 +397,13 @@ export default function PortfolioModal({ project, onClose }) {
                         items-center
                         gap-2
                         rounded-[10px]
-                        bg-[#F97316]
-                        hover:bg-[#2563EB]
-                        text-[#FFFFFF]
+                        bg-[#F7A800]
+                        hover:bg-[#FFFFFF]
+                        text-[#00488E]
                         px-5
                         py-2.5
                         text-[14px]
-                        font-medium
+                        font-semibold
                         shadow-sm
                         transition-colors
                         cursor-pointer
@@ -423,7 +423,7 @@ export default function PortfolioModal({ project, onClose }) {
                         rounded-[10px]
                         bg-white/10
                         hover:bg-[#FFFFFF]
-                        hover:text-[#102A56]
+                        hover:text-[#00488E]
                         border
                         border-white/25
                         text-[#FFFFFF]
@@ -449,7 +449,7 @@ export default function PortfolioModal({ project, onClose }) {
             <div className="p-6 sm:p-10 space-y-10">
               <section className="space-y-4">
                 <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-brand-orange" />
+                  <span className="h-2 w-2 rounded-full bg-[#F7A800]" />
                   <span className="text-xs font-bold uppercase tracking-widest text-slate-500">
                     Project Overview
                   </span>
@@ -462,7 +462,7 @@ export default function PortfolioModal({ project, onClose }) {
                 {challengeText && (
                   <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-5 sm:p-6 mt-6">
                     <div className="flex items-center gap-2 mb-2 text-slate-900 font-bold text-sm uppercase tracking-wider">
-                      <Target size={18} className="text-brand-orange" />
+                      <Target size={18} className="text-[#00488E]" />
                       <span>The Business Challenge</span>
                     </div>
                     <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -479,7 +479,7 @@ export default function PortfolioModal({ project, onClose }) {
               {isDevelopment && (
                 <section className="space-y-6 pt-6 border-t border-slate-100">
                   <div className="flex items-center gap-2">
-                    <Code2 size={18} className="text-brand-orange" />
+                    <Code2 size={18} className="text-[#00488E]" />
                     <h3 className="text-[17px] font-semibold text-[#0F172A] tracking-tight">
                       Engineering & Technical Architecture
                     </h3>
@@ -529,7 +529,7 @@ export default function PortfolioModal({ project, onClose }) {
                             key={i}
                             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-xs"
                           >
-                            <span className="w-1.5 h-1.5 rounded-full bg-brand-orange" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#F7A800]" />
                             {tech}
                           </span>
                         ))}
@@ -581,7 +581,7 @@ export default function PortfolioModal({ project, onClose }) {
               {isDigitalMarketing && (
                 <section className="space-y-6 pt-6 border-t border-slate-100">
                   <div className="flex items-center gap-2">
-                    <TrendingUp size={18} className="text-brand-orange" />
+                    <TrendingUp size={18} className="text-[#00488E]" />
                     <h3 className="text-[17px] font-semibold text-[#0F172A] tracking-tight">
                       Strategic Marketing Execution
                     </h3>
@@ -598,7 +598,7 @@ export default function PortfolioModal({ project, onClose }) {
                             key={i}
                             className="rounded-xl border border-slate-100 bg-slate-50 p-4 text-sm text-slate-700"
                           >
-                            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-orange/10 text-brand-orange font-bold text-xs mb-2">
+                            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F7A800]/20 text-[#00488E] font-bold text-xs mb-2">
                               0{i + 1}
                             </span>
                             <p>{pillar}</p>
@@ -632,7 +632,7 @@ export default function PortfolioModal({ project, onClose }) {
                         <span className="text-[11px] font-semibold text-slate-500 uppercase block mb-1">
                           Primary Outcome
                         </span>
-                        <p className="text-base sm:text-lg font-bold text-brand-orange">
+                        <p className="text-base sm:text-lg font-bold text-[#00488E]">
                           {campaignResults.primaryMetric}
                         </p>
                       </div>
@@ -669,7 +669,7 @@ export default function PortfolioModal({ project, onClose }) {
               {isBrandingKit && !isVideoOrReel && (
                 <section className="space-y-6 pt-6 border-t border-slate-100">
                   <div className="flex items-center gap-2">
-                    <Palette size={18} className="text-brand-orange" />
+                    <Palette size={18} className="text-[#00488E]" />
                     <h3 className="text-[17px] font-semibold text-[#0F172A] tracking-tight">
                       Brand System & Identity Design
                     </h3>
@@ -733,9 +733,9 @@ export default function PortfolioModal({ project, onClose }) {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     {isVideoOrReel ? (
-                      <Play size={18} className="text-brand-orange" />
+                      <Play size={18} className="text-[#00488E]" />
                     ) : (
-                      <Laptop size={18} className="text-brand-orange" />
+                      <Laptop size={18} className="text-[#00488E]" />
                     )}
                     <h3 className="text-[17px] font-semibold text-[#0F172A] tracking-tight">
                       {isVideoOrReel
@@ -776,7 +776,7 @@ export default function PortfolioModal({ project, onClose }) {
                         />
                       ) : (
                         <div className="flex h-full flex-col items-center justify-center p-6 text-center text-white space-y-4">
-                          <Play size={32} className="text-[#F97316]" />
+                          <Play size={32} className="text-[#F7A800]" />
                           <p className="text-sm text-[#F1F5F9]/85">
                             Due to platform security restrictions, this reel can be viewed directly on {project.platform || "Instagram"}.
                           </p>
@@ -785,7 +785,7 @@ export default function PortfolioModal({ project, onClose }) {
                             onClick={() =>
                               window.open(videoUrl, "_blank", "noopener,noreferrer")
                             }
-                            className="inline-flex items-center gap-2 rounded-[10px] bg-[#2563EB] px-4 py-2 text-[13px] font-medium text-white hover:bg-[#F97316] transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-2 rounded-[10px] bg-[#00488E] px-4 py-2 text-[13px] font-medium text-white hover:bg-[#F7A800] hover:text-[#00488E] transition-colors cursor-pointer"
                           >
                             <span>Open on {project.platform || "Instagram"}</span>
                             <ExternalLink size={14} />
@@ -817,13 +817,13 @@ export default function PortfolioModal({ project, onClose }) {
                   /* Case 4B: WEBSITE PROJECTS (Browser Mockup Frame) */
                   <div className="space-y-4">
                     {/* Browser Mockup Window */}
-                    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-[#102A56] shadow-xl">
+                    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-[#00488E] shadow-xl">
                       {/* Browser Header Bar */}
-                      <div className="flex items-center justify-between border-b border-white/10 bg-[#102A56] px-4 py-3">
+                      <div className="flex items-center justify-between border-b border-white/10 bg-[#00488E] px-4 py-3">
                         {/* macOS Window Controls */}
                         <div className="flex items-center gap-1.5">
                           <span className="h-3 w-3 rounded-full bg-rose-500/80" />
-                          <span className="h-3 w-3 rounded-full bg-[#F97316]/85" />
+                          <span className="h-3 w-3 rounded-full bg-[#F7A800]" />
                           <span className="h-3 w-3 rounded-full bg-emerald-500/80" />
                         </div>
 
@@ -842,7 +842,7 @@ export default function PortfolioModal({ project, onClose }) {
                           <button
                             type="button"
                             onClick={handleLivePreviewClick}
-                            className="flex items-center gap-1 text-xs font-medium text-[#F97316] hover:text-white transition-colors cursor-pointer"
+                            className="flex items-center gap-1 text-xs font-medium text-[#F7A800] hover:text-white transition-colors cursor-pointer"
                             title="Open live preview in new tab"
                           >
                             <span className="hidden sm:inline">Preview</span>
@@ -854,7 +854,7 @@ export default function PortfolioModal({ project, onClose }) {
                       </div>
 
                       {/* Browser Screenshot Viewport */}
-                      <div className="relative aspect-video max-h-[460px] w-full overflow-hidden bg-[#102A56] flex items-center justify-center">
+                      <div className="relative aspect-video max-h-[460px] w-full overflow-hidden bg-[#00488E] flex items-center justify-center">
                         {(displayImages[currentImageIndex] || project.coverImage) ? (
                           <img
                             src={displayImages[currentImageIndex] || project.coverImage}
@@ -862,9 +862,9 @@ export default function PortfolioModal({ project, onClose }) {
                             className="h-full w-full object-cover transition-all duration-300"
                           />
                         ) : (
-                          <div className="h-full w-full flex flex-col items-center justify-center bg-[#102A56] text-[#F1F5F9]/80 p-8 text-center select-none">
+                          <div className="h-full w-full flex flex-col items-center justify-center bg-[#00488E] text-[#F1F5F9]/80 p-8 text-center select-none">
                             <div className="w-16 h-16 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center mb-4">
-                              <Globe className="w-8 h-8 text-[#F97316]" />
+                              <Globe className="w-8 h-8 text-[#F7A800]" />
                             </div>
                             <span className="text-lg font-semibold text-white mb-1">
                               {project.title}
@@ -876,7 +876,7 @@ export default function PortfolioModal({ project, onClose }) {
                               <button
                                 type="button"
                                 onClick={handleLivePreviewClick}
-                                className="inline-flex items-center gap-2 rounded-[10px] bg-[#2563EB] hover:bg-[#F97316] text-white px-4 py-2 text-[13px] font-medium transition-all shadow-md cursor-pointer"
+                                className="inline-flex items-center gap-2 rounded-[10px] bg-[#F7A800] hover:bg-[#FFFFFF] text-[#00488E] px-4 py-2 text-[13px] font-semibold transition-all shadow-md cursor-pointer"
                               >
                                 <span>Launch Live Website</span>
                                 <ExternalLink size={14} />
@@ -902,8 +902,9 @@ export default function PortfolioModal({ project, onClose }) {
                                 items-center
                                 justify-center
                                 rounded-lg
-                                bg-[#102A56]/80
-                                hover:bg-[#2563EB]
+                                bg-[#00488E]/80
+                                hover:bg-[#F7A800]
+                                hover:text-[#00488E]
                                 border border-white/20
                                 text-[#FFFFFF]
                                 backdrop-blur-md
@@ -929,8 +930,9 @@ export default function PortfolioModal({ project, onClose }) {
                                 items-center
                                 justify-center
                                 rounded-lg
-                                bg-[#102A56]/80
-                                hover:bg-[#2563EB]
+                                bg-[#00488E]/80
+                                hover:bg-[#F7A800]
+                                hover:text-[#00488E]
                                 border border-white/20
                                 text-[#FFFFFF]
                                 backdrop-blur-md
@@ -975,7 +977,7 @@ export default function PortfolioModal({ project, onClose }) {
                                 cursor-pointer
                                 ${
                                   currentImageIndex === idx
-                                    ? "border-[#2563EB] scale-105 shadow-md"
+                                    ? "border-[#00488E] scale-105 shadow-md"
                                     : "border-slate-200 opacity-60 hover:opacity-100"
                                 }
                               `}
@@ -1000,9 +1002,10 @@ export default function PortfolioModal({ project, onClose }) {
                             items-center
                             gap-2
                             rounded-[10px]
-                            bg-[#102A56]
-                            hover:bg-[#2563EB]
+                            bg-[#00488E]
+                            hover:bg-[#F7A800]
                             text-[#FFFFFF]
+                            hover:text-[#00488E]
                             px-4
                             py-2.5
                             text-[13px]
@@ -1021,11 +1024,11 @@ export default function PortfolioModal({ project, onClose }) {
                 ) : (
                   /* Case 4C: STANDARD LIGHTBOX GALLERY (Posters, Logos, Ads) */
                   <div className="space-y-4">
-                    <div className="relative aspect-video max-h-[460px] w-full overflow-hidden rounded-2xl bg-[#F1F5F9] border border-[#0F172A]/10">
+                    <div className="relative aspect-video max-h-[460px] w-full overflow-hidden rounded-[20px] bg-[#F1F5F9] border border-[#0F172A]/10">
                       <img
                         src={displayImages[currentImageIndex] || project.image}
                         alt={project.title}
-                        className="h-full w-full object-cover"
+                        className="h-full w-full rounded-[20px] object-cover"
                       />
 
                       {displayImages.length > 1 && (
@@ -1045,8 +1048,8 @@ export default function PortfolioModal({ project, onClose }) {
                               justify-center
                               rounded-lg
                               bg-[#FFFFFF]/90
-                              hover:bg-[#2563EB]
-                              text-[#102A56]
+                              hover:bg-[#00488E]
+                              text-[#00488E]
                               hover:text-[#FFFFFF]
                               backdrop-blur-md
                               shadow-md
@@ -1073,8 +1076,8 @@ export default function PortfolioModal({ project, onClose }) {
                               justify-center
                               rounded-lg
                               bg-[#FFFFFF]/90
-                              hover:bg-[#2563EB]
-                              text-[#102A56]
+                              hover:bg-[#00488E]
+                              text-[#00488E]
                               hover:text-[#FFFFFF]
                               backdrop-blur-md
                               shadow-md
@@ -1105,7 +1108,7 @@ export default function PortfolioModal({ project, onClose }) {
                               cursor-pointer
                               ${
                                 currentImageIndex === idx
-                                  ? "border-[#2563EB] shadow-sm"
+                                  ? "border-[#00488E] shadow-sm"
                                   : "border-[#0F172A]/15 opacity-60 hover:opacity-100"
                               }
                             `}
@@ -1124,9 +1127,9 @@ export default function PortfolioModal({ project, onClose }) {
               </section>
 
               {/* 5. CTA SECTION */}
-              <section className="rounded-2xl bg-[#102A56] text-[#FFFFFF] p-6 sm:p-10 relative overflow-hidden">
+              <section className="rounded-2xl bg-[#00488E] text-[#FFFFFF] p-6 sm:p-10 relative overflow-hidden">
                 <div className="relative z-10 max-w-2xl space-y-4">
-                  <span className="inline-block rounded-lg bg-white/10 border border-white/15 px-3 py-1 text-[12px] font-medium uppercase tracking-[0.04em] text-[#F97316]">
+                  <span className="inline-block rounded-lg bg-white/10 border border-white/15 px-3 py-1 text-[12px] font-medium uppercase tracking-[0.04em] text-[#F7A800]">
                     Next Steps
                   </span>
 
@@ -1151,14 +1154,14 @@ export default function PortfolioModal({ project, onClose }) {
                         items-center
                         gap-2
                         rounded-[10px]
-                        bg-[#F97316]
-                        hover:bg-[#2563EB]
-                        text-[#FFFFFF]
+                        bg-[#F7A800]
+                        hover:bg-[#FFFFFF]
+                        text-[#00488E]
                         px-6
                         py-3
                         text-[14px]
                         sm:text-[15px]
-                        font-medium
+                        font-semibold
                         shadow-sm
                         transition-colors
                         cursor-pointer
@@ -1179,7 +1182,7 @@ export default function PortfolioModal({ project, onClose }) {
                           rounded-[10px]
                           bg-white/10
                           hover:bg-[#FFFFFF]
-                          hover:text-[#102A56]
+                          hover:text-[#00488E]
                           border
                           border-white/25
                           text-[#FFFFFF]

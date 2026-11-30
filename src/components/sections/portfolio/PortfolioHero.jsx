@@ -89,7 +89,7 @@ export default function PortfolioHero() {
               className="
                 h-4
                 w-4
-                text-[#F97316]
+                text-[#F7A800]
               "
               aria-hidden="true"
             />

@@ -10,12 +10,10 @@ export default {
   theme: {
     extend: {
       colors: {
-        'navi-navy': '#102A56',
-        'navi-blue': '#2563EB',
+        'navi-blue': '#00488E',
+        'navi-yellow': '#F7A800',
         'navi-surface': '#F1F5F9',
-        'navi-orange': '#F97316',
         'navi-charcoal': '#0F172A',
-        'brand-orange': '#F97316',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],

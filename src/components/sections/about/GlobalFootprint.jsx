@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Globe, MapPin, Building2, Users, Briefcase, Zap, Compass } from "lucide-react";
 import { locationsData } from "../../../data/about";
+import { GlobalFootprintAbstractSvg } from "../../svg/AboutWaveSvgs";
 
 export default function GlobalFootprint() {
   const [selectedLoc, setSelectedLoc] = useState(locationsData[0]);
@@ -9,15 +10,21 @@ export default function GlobalFootprint() {
   return (
     <section
       id="global-footprint"
-      className="relative overflow-hidden border-y border-[#0F172A]/10 py-14 sm:py-16 lg:py-20 bg-[#F1F5F9]"
+      className="relative overflow-hidden border-y border-[#0F172A]/10 py-14 sm:py-16 lg:py-20"
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 select-none"
+      >
+        <GlobalFootprintAbstractSvg />
+      </div>
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           
           {/* Left Column (5 cols) */}
           <div className="lg:col-span-5">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#102A56]/10 bg-[#FFFFFF] text-[#102A56] text-[12px] sm:text-[13px] font-medium mb-4 shadow-xs select-none">
-              <Globe className="w-4 h-4 text-[#F97316]" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#00488E]/15 bg-[#FFFFFF] text-[#00488E] text-[12px] sm:text-[13px] font-medium mb-4 shadow-xs select-none">
+              <Globe className="w-4 h-4 text-[#00488E]" aria-hidden="true" />
               <span>Global Presence</span>
             </div>
 
@@ -37,10 +44,10 @@ export default function GlobalFootprint() {
                   <button
                     key={loc.id}
                     onClick={() => setSelectedLoc(loc)}
-                    className={`w-full rounded-2xl border p-5 text-left transition-all duration-200 cursor-pointer shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
+                    className={`w-full rounded-2xl border p-5 text-left transition-all duration-200 cursor-pointer shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E] ${
                       isSelected
-                        ? "bg-[#102A56] border-[#102A56] shadow-md text-[#FFFFFF]"
-                        : "bg-[#FFFFFF] border-[#0F172A]/10 hover:border-[#2563EB]/40 text-[#102A56]"
+                        ? "bg-[#00488E] border-[#00488E] shadow-md text-[#FFFFFF]"
+                        : "bg-[#FFFFFF] border-[#0F172A]/10 hover:border-[#00488E]/40 text-[#00488E]"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-3">
@@ -48,8 +55,8 @@ export default function GlobalFootprint() {
                         <div
                           className={`flex h-10 w-10 items-center justify-center rounded-xl transition-colors shrink-0 ${
                             isSelected
-                              ? "bg-[#2563EB] text-[#FFFFFF]"
-                              : "bg-[#F1F5F9] text-[#2563EB]"
+                              ? "bg-[#F7A800] text-[#00488E]"
+                              : "bg-[#F1F5F9] text-[#00488E]"
                           }`}
                         >
                           <MapPin className="h-5 w-5" aria-hidden="true" focusable="false" />
@@ -67,7 +74,7 @@ export default function GlobalFootprint() {
                             <span
                               className={`text-[11px] font-medium uppercase tracking-[0.04em] px-2 py-0.5 rounded-md ${
                                 isSelected
-                                  ? "bg-white/10 text-[#F97316]"
+                                  ? "bg-white/10 text-[#F7A800]"
                                   : "bg-[#F1F5F9] text-[#0F172A]/75"
                               }`}
                             >
@@ -85,7 +92,7 @@ export default function GlobalFootprint() {
                       </div>
 
                       <div className="flex items-center shrink-0">
-                        <span className={`text-[12px] font-medium ${isSelected ? "text-[#F97316]" : "text-[#2563EB]"}`}>
+                        <span className={`text-[12px] font-medium ${isSelected ? "text-[#F7A800]" : "text-[#00488E]"}`}>
                           {loc.stats.clients} Clients
                         </span>
                       </div>
@@ -108,12 +115,12 @@ export default function GlobalFootprint() {
               
               {/* Map Title Bar */}
               <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#0F172A]/10">
-                <div className="flex items-center gap-2 text-[12px] font-medium text-[#102A56] tracking-[0.04em] uppercase">
-                  <Compass className="w-4 h-4 text-[#F97316]" aria-hidden="true" />
+                <div className="flex items-center gap-2 text-[12px] font-medium text-[#00488E] tracking-[0.04em] uppercase">
+                  <Compass className="w-4 h-4 text-[#00488E]" aria-hidden="true" />
                   <span>Strategic Corridors · India to Singapore</span>
                 </div>
                 <div className="flex items-center gap-2 text-[12px] font-medium text-[#0F172A]/65">
-                  <span className="w-2 h-2 rounded-full bg-[#2563EB] animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-[#F7A800] animate-pulse" />
                   <span>Active Hubs</span>
                 </div>
               </div>
@@ -211,16 +218,16 @@ export default function GlobalFootprint() {
                 {/* Overlaid Prominent Badges */}
                 {/* Theni Label */}
                 <div className="absolute top-[62%] left-[53%] -translate-x-1/2 -translate-y-full pointer-events-none">
-                  <div className="px-2.5 py-1 rounded-lg bg-[#102A56] text-[#FFFFFF] text-[11px] font-medium shadow-md border border-[#F97316]/50 flex items-center gap-1.5 whitespace-nowrap">
-                    <span className="w-2 h-2 rounded-full bg-[#F97316]" />
+                  <div className="px-2.5 py-1 rounded-lg bg-[#00488E] text-[#FFFFFF] text-[11px] font-medium shadow-md border border-[#F7A800]/60 flex items-center gap-1.5 whitespace-nowrap">
+                    <span className="w-2 h-2 rounded-full bg-[#F7A800]" />
                     <span>Theni, India (HQ)</span>
                   </div>
                 </div>
 
                 {/* Singapore Label */}
                 <div className="absolute top-[78%] left-[72%] -translate-x-1/2 -translate-y-full pointer-events-none">
-                  <div className="px-2.5 py-1 rounded-lg bg-[#102A56] text-[#FFFFFF] text-[11px] font-medium shadow-md border border-[#2563EB]/50 flex items-center gap-1.5 whitespace-nowrap">
-                    <span className="w-2 h-2 rounded-full bg-[#2563EB]" />
+                  <div className="px-2.5 py-1 rounded-lg bg-[#00488E] text-[#FFFFFF] text-[11px] font-medium shadow-md border border-white/25 flex items-center gap-1.5 whitespace-nowrap">
+                    <span className="w-2 h-2 rounded-full bg-[#F7A800]" />
                     <span>Singapore (Global Ops)</span>
                   </div>
                 </div>
@@ -230,11 +237,11 @@ export default function GlobalFootprint() {
               <div className="mt-4 pt-3 border-t border-[#0F172A]/10 grid grid-cols-2 gap-4 text-center">
                 <div className="p-3 rounded-xl bg-[#F1F5F9] border border-[#0F172A]/10">
                   <p className="text-[11px] font-medium uppercase tracking-[0.04em] text-[#0F172A]/65">Primary Engineering</p>
-                  <p className="text-[13px] sm:text-[14px] font-semibold text-[#102A56] mt-0.5">Theni, Tamil Nadu · 80+ Clients</p>
+                  <p className="text-[13px] sm:text-[14px] font-semibold text-[#00488E] mt-0.5">Theni, Tamil Nadu · 80+ Clients</p>
                 </div>
                 <div className="p-3 rounded-xl bg-[#F1F5F9] border border-[#0F172A]/10">
                   <p className="text-[11px] font-medium uppercase tracking-[0.04em] text-[#0F172A]/65">APAC Enterprise</p>
-                  <p className="text-[13px] sm:text-[14px] font-semibold text-[#102A56] mt-0.5">Singapore Hub · 25+ Clients</p>
+                  <p className="text-[13px] sm:text-[14px] font-semibold text-[#00488E] mt-0.5">Singapore Hub · 25+ Clients</p>
                 </div>
               </div>
 

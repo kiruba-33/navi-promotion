@@ -8,10 +8,10 @@ const HamburgerButton = ({
   return (
     <button
       aria-label={isOpen ? "Close menu" : "Open menu"}
-      className={`lg:hidden p-2.5 rounded-lg border transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
+      className={`lg:hidden p-2.5 rounded-lg border transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E] ${
         isScrolled
-          ? "bg-[#FFFFFF] border-[#0F172A]/15 text-[#102A56]"
-          : "bg-[#102A56]/70 backdrop-blur-md border-white/25 text-[#FFFFFF]"
+          ? "bg-[#FFFFFF] border-[#0F172A]/15 text-[#00488E]"
+          : "bg-[#00488E]/75 backdrop-blur-md border-white/25 text-[#FFFFFF]"
       }`}
       onClick={toggleMenu}
     >

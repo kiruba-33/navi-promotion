@@ -31,9 +31,9 @@ export default function Deliverables({
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl mb-12 sm:mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#F1F5F9] border border-[#2563EB]/20 shadow-2xs mb-5 select-none">
-            <PackageCheck className="w-4 h-4 text-[#F97316]" />
-            <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-[#2563EB]">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#F1F5F9] border border-[#00488E]/20 shadow-2xs mb-5 select-none">
+            <PackageCheck className="w-4 h-4 text-[#00488E]" />
+            <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-[#00488E]">
               Verified Deliverables
             </span>
           </div>
@@ -55,10 +55,10 @@ export default function Deliverables({
             return (
               <div
                 key={index}
-                className="group relative flex items-center justify-between gap-3.5 rounded-xl border border-slate-200/90 bg-[#F1F5F9]/60 hover:bg-white p-4.5 sm:p-5 shadow-xs hover:border-[#2563EB]/40 transition-all duration-300"
+                className="group relative flex items-center justify-between gap-3.5 rounded-xl border border-slate-200/90 bg-[#F1F5F9]/60 hover:bg-white p-4.5 sm:p-5 shadow-xs hover:border-[#00488E]/40 transition-all duration-300"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-white border border-[#2563EB]/20 text-[#2563EB] flex-shrink-0">
+                  <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-white border border-[#00488E]/20 text-[#00488E] flex-shrink-0">
                     <Icon className="w-5 h-5" />
                   </div>
 
@@ -67,7 +67,7 @@ export default function Deliverables({
                   </h3>
                 </div>
 
-                <CheckCircle2 className="w-4 h-4 text-[#F97316] flex-shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#00488E] flex-shrink-0" />
               </div>
             );
           })}

@@ -22,7 +22,7 @@ export default function LazySection({
     if (!element) return;
 
     if (typeof IntersectionObserver === "undefined") {
-      setHasLoaded(true);
+      setTimeout(() => setHasLoaded(true), 0);
       return;
     }
 
@@ -30,7 +30,7 @@ export default function LazySection({
       (entries) => {
         const [entry] = entries;
         if (entry && entry.isIntersecting) {
-          setHasLoaded(true);
+          setTimeout(() => setHasLoaded(true), 0);
           observer.disconnect();
         }
       },

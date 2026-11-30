@@ -9,7 +9,7 @@ export default function RegulationsCTA({
       className="
         relative
         overflow-hidden
-        bg-[#102A56]
+        bg-[#00488E]
         py-16
         sm:py-20
         lg:py-24
@@ -81,15 +81,16 @@ export default function RegulationsCTA({
                   items-center
                   gap-2.5
                   rounded-[10px]
-                  bg-[#F97316]
+                  bg-[#F7A800]
                   px-6
                   py-3.5
                   text-[14px]
                   sm:text-[15px]
-                  font-medium
-                  text-[#FFFFFF]
+                  font-semibold
+                  text-[#00488E]
                   transition-colors
-                  hover:bg-[#2563EB]
+                  hover:bg-[#FFFFFF]
+                  hover:text-[#00488E]
                   cursor-pointer
                   focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]
                 "

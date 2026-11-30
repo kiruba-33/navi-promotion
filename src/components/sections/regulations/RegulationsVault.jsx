@@ -9,6 +9,7 @@ import {
   Filter,
 } from "lucide-react";
 import DocumentPreviewModal from "./DocumentPreviewModal";
+import { RegulationsVaultAbstractSvg } from "../../svg/PortalWaveSvgs";
 
 export default function RegulationsVault({
   categories,
@@ -95,14 +96,24 @@ export default function RegulationsVault({
   return (
     <section
       className="
-        bg-[#F1F5F9]
+        relative
+        overflow-hidden
         py-14
         sm:py-16
         lg:py-20
       "
     >
       <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 select-none"
+      >
+        <RegulationsVaultAbstractSvg />
+      </div>
+
+      <div
         className="
+          relative
+          z-10
           mx-auto
           w-full
           max-w-7xl
@@ -126,6 +137,12 @@ export default function RegulationsVault({
                     flex
                     flex-col
                     gap-6
+                    rounded-2xl
+                    border
+                    border-[#0F172A]/10
+                    bg-[#FFFFFF]/95
+                    p-6
+                    shadow-xs
                     md:mb-12
                     md:flex-row
                     md:items-end
@@ -150,12 +167,12 @@ export default function RegulationsVault({
                           justify-center
                           rounded-xl
                           border
-                          border-[#102A56]/10
+                          border-[#00488E]/15
                           bg-[#FFFFFF]
                           shadow-xs
                         "
                       >
-                        <Icon className="h-5 w-5 text-[#2563EB]" aria-hidden="true" />
+                        <Icon className="h-5 w-5 text-[#00488E]" aria-hidden="true" />
                       </div>
 
                       <div
@@ -209,7 +226,7 @@ export default function RegulationsVault({
                       {category.items.length} Documents
                     </span>
 
-                    <Filter className="h-4 w-4 text-[#F97316]" aria-hidden="true" />
+                    <Filter className="h-4 w-4 text-[#00488E]" aria-hidden="true" />
                   </div>
                 </div>
 
@@ -241,7 +258,7 @@ export default function RegulationsVault({
                           shadow-xs
                           transition-all
                           duration-300
-                          hover:border-[#2563EB]/40
+                          hover:border-[#00488E]/40
                           hover:shadow-md
                         "
                       >
@@ -264,20 +281,20 @@ export default function RegulationsVault({
                                 justify-center
                                 rounded-xl
                                 bg-[#F1F5F9]
-                                border border-[#102A56]/10
+                                border border-[#00488E]/15
                                 transition-colors
                                 duration-200
-                                group-hover:bg-[#2563EB]
-                                group-hover:border-[#2563EB]
+                                group-hover:bg-[#00488E]
+                                group-hover:border-[#00488E]
                               "
                             >
-                              <Bookmark className="h-5 w-5 text-[#2563EB] group-hover:text-[#FFFFFF] transition-colors" />
+                              <Bookmark className="h-5 w-5 text-[#00488E] group-hover:text-[#F7A800] transition-colors" />
                             </div>
 
                             <span
                               className="
                                 rounded-lg
-                                bg-[#102A56]
+                                bg-[#00488E]
                                 px-3
                                 py-1
                                 text-[11px]
@@ -299,7 +316,7 @@ export default function RegulationsVault({
                               text-[#0F172A]
                               transition-colors
                               duration-200
-                              group-hover:text-[#2563EB]
+                              group-hover:text-[#00488E]
                               cursor-pointer
                             "
                           >
@@ -323,7 +340,7 @@ export default function RegulationsVault({
                                 gap-1.5
                               "
                             >
-                              <Calendar className="h-4 w-4 text-[#F97316]" aria-hidden="true" focusable="false" />
+                              <Calendar className="h-4 w-4 text-[#00488E]" aria-hidden="true" focusable="false" />
 
                               <span
                                 className="
@@ -351,7 +368,7 @@ export default function RegulationsVault({
                                 gap-1.5
                               "
                             >
-                              <FileText className="h-4 w-4 text-[#2563EB]" aria-hidden="true" focusable="false" />
+                              <FileText className="h-4 w-4 text-[#00488E]" aria-hidden="true" focusable="false" />
 
                               <span
                                 className="
@@ -413,17 +430,17 @@ export default function RegulationsVault({
                               gap-1.5
                               text-[13px]
                               font-medium
-                              text-[#2563EB]
+                              text-[#00488E]
                               transition-colors
-                              hover:text-[#102A56]
+                              hover:text-[#0F172A]
                               cursor-pointer
-                              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-md
+                              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E] rounded-md
                             "
                             aria-label={`Preview ${item.title}`}
                           >
                             Preview Document
 
-                            <ChevronRight className="h-4 w-4 text-[#F97316]" aria-hidden="true" focusable="false" />
+                            <ChevronRight className="h-4 w-4 text-[#00488E]" aria-hidden="true" focusable="false" />
                           </button>
 
                           <button
@@ -445,16 +462,16 @@ export default function RegulationsVault({
                               transition-all
                               duration-200
                               lg:group-hover:opacity-100
-                              hover:bg-[#2563EB]
-                              hover:border-[#2563EB]
+                              hover:bg-[#00488E]
+                              hover:border-[#00488E]
                               focus:opacity-100
                               focus-visible:outline-none
                               focus-visible:ring-2
-                              focus-visible:ring-[#2563EB]
+                              focus-visible:ring-[#00488E]
                               cursor-pointer
                             "
                           >
-                            <Download className="h-4 w-4 text-[#102A56] transition-colors duration-200 group-hover/dl:text-[#FFFFFF]" />
+                            <Download className="h-4 w-4 text-[#00488E] transition-colors duration-200 group-hover/dl:text-[#FFFFFF]" />
                           </button>
                         </div>
                       </div>

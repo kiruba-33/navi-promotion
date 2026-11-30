@@ -45,12 +45,14 @@ const developmentTools = [
 ];
 
 function MarqueeRow({ items, direction, ariaLabel }) {
-  const sets = [items, items];
+  // Ensure each 50% track half exceeds desktop viewport width for a gap-free loop
+  const trackGroup = items.length < 10 ? [...items, ...items] : items;
+  const sets = [trackGroup, trackGroup];
   const animationClass = direction === 'left' ? 'marquee-left' : 'marquee-right';
 
   return (
     <div className="relative w-full overflow-hidden py-3 sm:py-4">
-      <div className="marquee-mask overflow-hidden">
+      <div className="w-full overflow-hidden">
         <div
           className={`marquee-track ${animationClass} flex w-max items-center whitespace-nowrap will-change-transform backface-hidden`}
           role="list"
@@ -63,10 +65,10 @@ function MarqueeRow({ items, direction, ariaLabel }) {
               role="presentation"
               aria-hidden={setIndex === 1}
             >
-              {set.map((item) => (
+              {set.map((item, itemIndex) => (
                 <div
-                  key={`${item.name}-${setIndex}`}
-                  className="flex shrink-0 items-center gap-3 sm:gap-4 px-4 sm:px-5 py-2.5 sm:py-3.5 rounded-xl bg-[#F1F5F9]/70 border border-[#0F172A]/10 text-[#0F172A] shadow-xs hover:bg-[#FFFFFF] hover:border-[#2563EB]/40 hover:shadow-sm transition-all duration-300"
+                  key={`${item.name}-${setIndex}-${itemIndex}`}
+                  className="flex shrink-0 items-center gap-3 sm:gap-4 px-4 sm:px-5 py-2.5 sm:py-3.5 rounded-xl bg-[#F1F5F9]/70 border border-[#0F172A]/10 text-[#0F172A] shadow-xs hover:bg-[#FFFFFF] hover:border-[#00488E]/40 hover:shadow-sm transition-all duration-300"
                   role="listitem"
                 >
                   <img
@@ -74,7 +76,7 @@ function MarqueeRow({ items, direction, ariaLabel }) {
                     alt={`${item.name} icon`}
                     className="h-9 w-9 sm:h-11 sm:w-11 lg:h-12 lg:w-12 flex-shrink-0 object-contain transition-transform duration-300"
                   />
-                  <span className="whitespace-nowrap text-[14px] sm:text-[15px] font-medium leading-[1.3] text-[#102A56]">
+                  <span className="whitespace-nowrap text-[14px] sm:text-[15px] font-medium leading-[1.3] text-[#00488E]">
                     {item.name}
                   </span>
                 </div>
@@ -90,12 +92,12 @@ function MarqueeRow({ items, direction, ariaLabel }) {
 export default function ToolsPartners() {
   return (
     <section
-      className="relative w-full overflow-x-hidden py-12 sm:py-16 lg:py-20 bg-[#FFFFFF]"
+      className="relative w-full overflow-hidden py-12 sm:py-16 lg:py-20 bg-[#FFFFFF]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto mb-8 max-w-3xl text-center sm:mb-10 lg:mb-12 flex flex-col items-center">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-lg border border-[#102A56]/10 bg-[#F1F5F9] px-3.5 py-1.5 text-[12px] sm:text-[13px] font-medium leading-[1.4] text-[#102A56] shadow-xs select-none">
-            <Handshake className="w-4 h-4 text-[#F97316]" aria-hidden="true" focusable="false" />
+          <div className="mb-4 inline-flex items-center gap-2 rounded-lg border border-[#00488E]/15 bg-[#F1F5F9] px-3.5 py-1.5 text-[12px] sm:text-[13px] font-medium leading-[1.4] text-[#00488E] shadow-xs select-none">
+            <Handshake className="w-4 h-4 text-[#00488E]" aria-hidden="true" focusable="false" />
             <span>Our Tech Stack</span>
           </div>
 
@@ -107,11 +109,11 @@ export default function ToolsPartners() {
             We blend creative precision with modern engineering to deliver experiences that are polished, reliable, and future-ready.
           </p>
         </div>
+      </div>
 
-        <div className="space-y-4 sm:space-y-6">
-          <MarqueeRow items={creativeTools} direction="left" ariaLabel="Creative and Marketing tools" />
-          <MarqueeRow items={developmentTools} direction="right" ariaLabel="Development tools" />
-        </div>
+      <div className="w-full space-y-4 sm:space-y-6">
+        <MarqueeRow items={creativeTools} direction="left" ariaLabel="Creative and Marketing tools" />
+        <MarqueeRow items={developmentTools} direction="right" ariaLabel="Development tools" />
       </div>
 
       <style>{`
@@ -139,11 +141,6 @@ export default function ToolsPartners() {
 
         .marquee-right {
           animation-name: marquee-right;
-        }
-
-        .marquee-mask {
-          mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
-          -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
         }
 
         .backface-hidden {

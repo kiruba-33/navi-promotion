@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { ChevronDown, MessageCircleQuestion } from "lucide-react";
+import { ServiceFAQAbstractSvg } from "../../../svg/ServiceDetailWaveSvgs";
 
 export default function ServiceFAQ({
   faqs = [],
@@ -11,13 +12,19 @@ export default function ServiceFAQ({
   };
 
   return (
-    <section className="py-12 sm:py-16 lg:py-20 bg-[#F1F5F9] border-b border-slate-200/80">
-      <div className="max-w-4xl mx-auto px-5 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden py-12 sm:py-16 lg:py-20 border-b border-slate-200/80">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 select-none"
+      >
+        <ServiceFAQAbstractSvg />
+      </div>
+      <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mb-12 sm:mb-14 text-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-white border border-[#2563EB]/20 shadow-2xs mb-5 select-none">
-            <MessageCircleQuestion className="w-4 h-4 text-[#F97316]" />
-            <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-[#2563EB]">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-white border border-[#00488E]/20 shadow-2xs mb-5 select-none">
+            <MessageCircleQuestion className="w-4 h-4 text-[#00488E]" />
+            <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-[#00488E]">
               Clear Answers
             </span>
           </div>
@@ -43,8 +50,8 @@ export default function ServiceFAQ({
                 key={index}
                 className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
                   isOpen
-                    ? "bg-white border-[#2563EB]/40 shadow-md shadow-[#102A56]/5"
-                    : "bg-white border-slate-200 hover:border-[#2563EB]/30"
+                    ? "bg-white border-[#00488E]/40 shadow-md shadow-[#00488E]/5"
+                    : "bg-white border-slate-200 hover:border-[#00488E]/30"
                 }`}
               >
                 <button
@@ -54,7 +61,7 @@ export default function ServiceFAQ({
                 >
                   <h3
                     className={`text-[16px] sm:text-[18px] font-semibold leading-[1.35] transition-colors ${
-                      isOpen ? "text-[#2563EB]" : "text-[#0F172A]"
+                      isOpen ? "text-[#00488E]" : "text-[#0F172A]"
                     }`}
                   >
                     {question}
@@ -63,8 +70,8 @@ export default function ServiceFAQ({
                   <div
                     className={`flex items-center justify-center w-8 h-8 rounded-lg transition-all flex-shrink-0 ${
                       isOpen
-                        ? "bg-[#F97316] text-white rotate-180"
-                        : "bg-[#F1F5F9] text-[#102A56]"
+                        ? "bg-[#F7A800] text-[#00488E] rotate-180"
+                        : "bg-[#F1F5F9] text-[#00488E]"
                     }`}
                   >
                     <ChevronDown className="w-4 h-4" />

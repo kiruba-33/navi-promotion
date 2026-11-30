@@ -10,9 +10,9 @@ export default function WhoIsItFor({
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl mb-12 sm:mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#F1F5F9] border border-[#2563EB]/20 shadow-2xs mb-5 select-none">
-            <Users className="w-4 h-4 text-[#F97316]" />
-            <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-[#2563EB]">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#F1F5F9] border border-[#00488E]/20 shadow-2xs mb-5 select-none">
+            <Users className="w-4 h-4 text-[#00488E]" />
+            <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-[#00488E]">
               Clients We Serve
             </span>
           </div>
@@ -34,11 +34,11 @@ export default function WhoIsItFor({
             return (
               <div
                 key={index}
-                className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-[#F1F5F9]/60 hover:bg-white p-6 sm:p-7 shadow-xs hover:border-[#2563EB]/40 hover:shadow-md transition-all duration-300"
+                className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-[#F1F5F9]/60 hover:bg-white p-6 sm:p-7 shadow-xs hover:border-[#00488E]/40 hover:shadow-md transition-all duration-300"
               >
                 <div>
                   {/* Icon */}
-                  <div className="w-11 h-11 rounded-xl bg-[#F97316]/10 border border-[#F97316]/25 flex items-center justify-center text-[#F97316] group-hover:bg-[#F97316] group-hover:text-white transition-colors mb-5">
+                  <div className="w-11 h-11 rounded-xl bg-[#F7A800]/15 border border-[#F7A800]/45 flex items-center justify-center text-[#00488E] group-hover:bg-[#00488E] group-hover:text-[#F7A800] transition-colors mb-5">
                     {Icon ? (
                       <Icon className="w-5 h-5" />
                     ) : (
@@ -57,7 +57,7 @@ export default function WhoIsItFor({
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-slate-200/70 flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-[#F97316]">
+                <div className="mt-6 pt-4 border-t border-slate-200/70 flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-[#00488E]">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Tailored Strategy</span>
                 </div>

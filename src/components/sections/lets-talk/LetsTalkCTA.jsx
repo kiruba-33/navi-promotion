@@ -12,7 +12,7 @@ export default function LetsTalkCTA() {
         className="
           relative
           overflow-hidden
-          bg-[#102A56]
+          bg-[#00488E]
           py-16
           sm:py-20
           lg:py-24
@@ -38,14 +38,14 @@ export default function LetsTalkCTA() {
             <div className="max-w-2xl mx-auto flex flex-col items-center">
               {/* Tag */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-white/20 bg-white/10 text-[#F1F5F9] text-[12px] sm:text-[13px] font-medium mb-5 shadow-xs select-none">
-                <TrendingUp className="w-4 h-4 text-[#F97316]" aria-hidden="true" />
+                <TrendingUp className="w-4 h-4 text-[#F7A800]" aria-hidden="true" />
                 <span>Ready To Start</span>
               </div>
 
               {/* Heading */}
               <h2 className="heading-section mb-4 text-[#FFFFFF]">
                 Ready To Grow{" "}
-                <span className="text-[#F97316]">Your Business?</span>
+                <span className="text-[#F7A800]">Your Business?</span>
               </h2>
 
               {/* Description */}
@@ -65,14 +65,14 @@ export default function LetsTalkCTA() {
                     justify-center
                     gap-2.5
                     rounded-[10px]
-                    bg-[#F97316]
-                    hover:bg-[#2563EB]
+                    bg-[#F7A800]
+                    hover:bg-[#FFFFFF]
                     px-6
                     py-3.5
                     text-[14px]
                     sm:text-[15px]
-                    font-medium
-                    text-[#FFFFFF]
+                    font-semibold
+                    text-[#00488E]
                     transition-colors
                     duration-200
                     cursor-pointer
@@ -81,12 +81,12 @@ export default function LetsTalkCTA() {
                     focus-visible:ring-2
                     focus-visible:ring-[#FFFFFF]
                     focus-visible:ring-offset-2
-                    focus-visible:ring-offset-[#102A56]
+                    focus-visible:ring-offset-[#00488E]
                   "
                 >
-                  <Calendar className="w-4 h-4 text-[#FFFFFF] shrink-0" />
+                  <Calendar className="w-4 h-4 text-[#00488E] shrink-0" />
                   <span>Appointment Booking Form</span>
-                  <ArrowRight className="w-4 h-4 text-[#FFFFFF] shrink-0" />
+                  <ArrowRight className="w-4 h-4 text-[#00488E] shrink-0" />
                 </button>
               </div>
             </div>

@@ -11,12 +11,12 @@ export default function TrustedClients() {
   return (
     <section
       id="trusted-clients"
-      className="relative w-full overflow-hidden py-12 sm:py-16 lg:py-20 bg-[#F1F5F9]"
+      className="relative w-full overflow-hidden py-12 sm:py-16 lg:py-20"
     >
-      <div className="mx-auto flex max-w-7xl flex-col items-center px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center mb-8 sm:mb-10 lg:mb-12 flex flex-col items-center">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-lg border border-[#102A56]/10 bg-[#FFFFFF] px-3.5 py-1.5 text-[12px] sm:text-[13px] font-medium leading-[1.4] text-[#102A56] shadow-xs select-none">
-            <Handshake className="w-4 h-4 text-[#F97316]" aria-hidden="true" focusable="false" />
+          <div className="mb-4 inline-flex items-center gap-2 rounded-lg border border-[#00488E]/15 bg-[#FFFFFF] px-3.5 py-1.5 text-[12px] sm:text-[13px] font-medium leading-[1.4] text-[#00488E] shadow-xs select-none">
+            <Handshake className="w-4 h-4 text-[#00488E]" aria-hidden="true" focusable="false" />
             <span>Trusted By Leading Brands</span>
           </div>
 
@@ -31,12 +31,8 @@ export default function TrustedClients() {
       </div>
 
       {/* Subtle, Smooth Continuous Logo Animation Track */}
-      <div className="relative w-full overflow-hidden py-1 sm:py-2">
-        {/* Soft Side Fade Masks */}
-        <div className="absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-[#F1F5F9] to-transparent z-10 pointer-events-none" />
-        <div className="absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-[#F1F5F9] to-transparent z-10 pointer-events-none" />
-
-        <div className="client-marquee-mask overflow-hidden py-3 sm:py-4">
+      <div className="relative z-10 w-full overflow-hidden py-1 sm:py-2">
+        <div className="overflow-hidden py-3 sm:py-4">
           <div
             className="client-marquee-track flex w-max items-center whitespace-nowrap will-change-transform"
             role="list"
@@ -45,7 +41,7 @@ export default function TrustedClients() {
             {sets.map((set, setIndex) => (
               <div
                 key={`client-set-${setIndex}`}
-                className="flex shrink-0 items-center gap-6 sm:gap-10 lg:gap-12 pr-6 sm:pr-10 lg:pr-12"
+                className="flex shrink-0 items-center gap-10 sm:gap-14 lg:gap-16 pr-10 sm:pr-14 lg:pr-16"
                 role="presentation"
                 aria-hidden={setIndex === 1}
               >
@@ -56,19 +52,19 @@ export default function TrustedClients() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={`Visit ${client.name} website`}
-                    className="group flex shrink-0 flex-col items-center justify-center p-3.5 sm:p-4 rounded-xl bg-[#FFFFFF] border border-[#0F172A]/10 hover:border-[#2563EB]/40 shadow-xs hover:shadow-sm transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+                    className="group flex shrink-0 flex-col items-center justify-center px-2 py-1 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E] focus-visible:rounded-lg"
                     role="listitem"
                   >
-                    <div className="flex shrink-0 h-[55px] w-[120px] sm:h-[65px] sm:w-[140px] lg:h-[75px] lg:w-[160px] items-center justify-center px-2">
+                    <div className="flex shrink-0 h-[92px] sm:h-[118px] lg:h-[140px] w-auto max-w-[210px] sm:max-w-[262px] lg:max-w-[315px] items-center justify-center">
                       <img
                         src={client.logo}
                         alt={`${client.name} logo`}
                         loading="lazy"
                         decoding="async"
-                        className="block h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                        className="block h-full w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-[1.04]"
                       />
                     </div>
-                    <span className="mt-2 shrink-0 whitespace-nowrap text-[12px] sm:text-[13px] font-medium leading-[1.4] tracking-[0.01em] text-[#0F172A]/75 group-hover:text-[#102A56] transition-colors duration-200 select-none">
+                    <span className="mt-3 shrink-0 whitespace-nowrap text-[14px] sm:text-[15px] font-medium leading-[1.4] tracking-[0.01em] text-[#0F172A]/75 group-hover:text-[#00488E] transition-colors duration-200 select-none">
                       {client.name}
                     </span>
                   </a>
@@ -97,11 +93,6 @@ export default function TrustedClients() {
           .client-marquee-track:hover {
             animation-play-state: paused;
           }
-        }
-
-        .client-marquee-mask {
-          mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
-          -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
         }
       `}</style>
     </section>

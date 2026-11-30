@@ -36,7 +36,7 @@ export default function OpenPositions() {
       >
         {/* Subtle background glow */}
         <div
-          className="pointer-events-none absolute -top-40 right-1/4 h-96 w-96 rounded-full bg-[#2563EB]/5 blur-3xl"
+          className="pointer-events-none absolute -top-40 right-1/4 h-96 w-96 rounded-full bg-[#00488E]/5 blur-3xl"
           aria-hidden="true"
         />
 
@@ -48,8 +48,8 @@ export default function OpenPositions() {
               className="flex flex-col md:flex-row md:items-end md:justify-between gap-6"
             >
             <div className="max-w-3xl">
-              <span className="inline-flex items-center gap-2 rounded-lg border border-[#2563EB]/20 bg-[#F1F5F9] px-3.5 py-1.5 text-[12px] font-medium uppercase tracking-[0.14em] text-[#2563EB]">
-                <Briefcase className="w-3.5 h-3.5 text-[#F97316]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-2 rounded-lg border border-[#00488E]/20 bg-[#F1F5F9] px-3.5 py-1.5 text-[12px] font-medium uppercase tracking-[0.14em] text-[#00488E]">
+                <Briefcase className="w-3.5 h-3.5 text-[#00488E]" aria-hidden="true" />
                 Careers at Navi
               </span>
 
@@ -70,8 +70,8 @@ export default function OpenPositions() {
                 onClick={() => setActiveFilter("all")}
                 className={`px-4 py-2 rounded-[10px] text-[13px] font-medium transition-all cursor-pointer ${
                   activeFilter === "all"
-                    ? "bg-[#2563EB] text-white shadow-sm"
-                    : "bg-[#F1F5F9] hover:bg-slate-200/80 text-[#102A56]"
+                    ? "bg-[#00488E] text-white shadow-sm"
+                    : "bg-[#F1F5F9] hover:bg-slate-200/80 text-[#00488E]"
                 }`}
               >
                 All Roles ({careersJobsData.length})
@@ -81,8 +81,8 @@ export default function OpenPositions() {
                 onClick={() => setActiveFilter("full-time")}
                 className={`px-4 py-2 rounded-[10px] text-[13px] font-medium transition-all cursor-pointer ${
                   activeFilter === "full-time"
-                    ? "bg-[#2563EB] text-white shadow-sm"
-                    : "bg-[#F1F5F9] hover:bg-slate-200/80 text-[#102A56]"
+                    ? "bg-[#00488E] text-white shadow-sm"
+                    : "bg-[#F1F5F9] hover:bg-slate-200/80 text-[#00488E]"
                 }`}
               >
                 Full Time ({fullTimeCount})
@@ -92,8 +92,8 @@ export default function OpenPositions() {
                 onClick={() => setActiveFilter("internship")}
                 className={`px-4 py-2 rounded-[10px] text-[13px] font-medium transition-all cursor-pointer ${
                   activeFilter === "internship"
-                    ? "bg-[#2563EB] text-white shadow-sm"
-                    : "bg-[#F1F5F9] hover:bg-slate-200/80 text-[#102A56]"
+                    ? "bg-[#00488E] text-white shadow-sm"
+                    : "bg-[#F1F5F9] hover:bg-slate-200/80 text-[#00488E]"
                 }`}
               >
                 Internships ({internshipCount})
@@ -120,7 +120,7 @@ export default function OpenPositions() {
                     p-6
                     sm:p-7
                     shadow-xs
-                    hover:border-[#2563EB]/40
+                    hover:border-[#00488E]/40
                     hover:shadow-md
                     transition-all
                     duration-300
@@ -134,46 +134,46 @@ export default function OpenPositions() {
                     <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                       <div className="flex flex-wrap items-center gap-2">
                         {isInternship ? (
-                          <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#F97316]/30 bg-[#F97316]/10 px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-[#F97316]">
+                          <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#F7A800]/50 bg-[#F7A800]/20 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#00488E]">
                             <Clock3 className="w-3.5 h-3.5" />
                             Internship
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#2563EB]/20 bg-[#F1F5F9] px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-[#102A56]">
-                            <Clock3 className="w-3.5 h-3.5 text-[#2563EB]" />
+                          <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#00488E]/20 bg-[#F1F5F9] px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-[#00488E]">
+                            <Clock3 className="w-3.5 h-3.5 text-[#00488E]" />
                             Full Time
                           </span>
                         )}
 
                         <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#F1F5F9] px-3 py-1 text-xs font-medium text-[#0F172A]/75">
-                          <Briefcase className="w-3.5 h-3.5 text-[#2563EB]" />
+                          <Briefcase className="w-3.5 h-3.5 text-[#00488E]" />
                           {job.experience}
                         </span>
                       </div>
 
                       <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0F172A]/65">
-                        <MapPin className="w-3.5 h-3.5 text-[#F97316]" />
+                        <MapPin className="w-3.5 h-3.5 text-[#00488E]" />
                         {job.location}
                       </span>
                     </div>
 
                     {/* Job Title */}
-                    <h2 className="heading-card text-[20px] sm:text-[22px] font-semibold leading-[1.25] text-[#0F172A] group-hover:text-[#2563EB] transition-colors duration-200 mb-3">
+                    <h2 className="heading-card text-[20px] sm:text-[22px] font-semibold leading-[1.25] text-[#0F172A] group-hover:text-[#00488E] transition-colors duration-200 mb-3">
                       {job.title}
                     </h2>
 
                     {/* Salary & Payment Details Badge */}
                     <div className="mb-4">
                       {isInternship ? (
-                        <div className="inline-flex items-center gap-1.5 rounded-lg bg-[#F97316]/10 border border-[#F97316]/25 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-[#102A56]">
-                          <IndianRupee className="w-3.5 h-3.5 text-[#F97316]" />
+                        <div className="inline-flex items-center gap-1.5 rounded-lg bg-[#F7A800]/20 border border-[#F7A800]/45 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-[#00488E]">
+                          <IndianRupee className="w-3.5 h-3.5 text-[#00488E]" />
                           <span>
                             {job.internshipPayment}: ₹{job.salary} / month
                           </span>
                         </div>
                       ) : (
-                        <div className="inline-flex items-center gap-1.5 rounded-lg bg-[#F1F5F9] border border-[#2563EB]/20 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-[#102A56]">
-                          <IndianRupee className="w-3.5 h-3.5 text-[#2563EB]" />
+                        <div className="inline-flex items-center gap-1.5 rounded-lg bg-[#F1F5F9] border border-[#00488E]/20 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-[#00488E]">
+                          <IndianRupee className="w-3.5 h-3.5 text-[#00488E]" />
                           <span>
                             Salary: ₹{job.salary} / month
                           </span>
@@ -211,9 +211,10 @@ export default function OpenPositions() {
                         items-center
                         gap-2
                         rounded-[10px]
-                        bg-[#2563EB]
-                        hover:bg-[#102A56]
+                        bg-[#00488E]
+                        hover:bg-[#F7A800]
                         text-white
+                        hover:text-[#00488E]
                         px-5
                         py-2.5
                         text-[14px]

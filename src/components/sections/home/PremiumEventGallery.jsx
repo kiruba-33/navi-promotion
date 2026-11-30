@@ -76,8 +76,8 @@ export default function PremiumEventGallery() {
         <div className="flex flex-col md:flex-row items-start md:items-end justify-between mb-12 sm:mb-14 gap-8">
           <div className="max-w-2xl">
             {/* Small Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#102A56]/10 bg-[#F1F5F9] text-[#102A56] text-[12px] sm:text-[13px] font-medium leading-[1.4] mb-4 shadow-xs select-none">
-              <Camera className="w-4 h-4 text-[#F97316]" aria-hidden="true" focusable="false" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#00488E]/15 bg-[#F1F5F9] text-[#00488E] text-[12px] sm:text-[13px] font-medium leading-[1.4] mb-4 shadow-xs select-none">
+              <Camera className="w-4 h-4 text-[#00488E]" aria-hidden="true" focusable="false" />
               <span>Latest Events</span>
             </div>
 
@@ -97,7 +97,7 @@ export default function PremiumEventGallery() {
               <ArrowButton
                 text="Explore Gallery"
                 to="/gallery"
-                className="!text-[14px] sm:!text-[15px] !font-medium !py-3.5 !px-6 !rounded-[10px] !bg-[#2563EB] hover:!bg-[#102A56] !shadow-md !shadow-[#2563EB]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
+                className="!text-[14px] sm:!text-[15px] !font-medium !py-3.5 !px-6 !rounded-[10px] !bg-[#00488E] hover:!bg-[#F7A800] hover:!text-[#00488E] !shadow-md !shadow-[#00488E]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E] focus-visible:ring-offset-2"
               />
           </div>
         </div>
@@ -140,14 +140,14 @@ export default function PremiumEventGallery() {
                     loading="lazy"
                   />
 
-                  {/* Subtle Deep Navy Gradient Overlay (Reveals on Hover) */}
+                  {/* Neutral Bottom Contrast Scrim (Reveals on Hover) */}
                   <div 
                     className="
                       absolute 
                       inset-0 
                       bg-gradient-to-t 
-                      from-[#102A56]/85 
-                      via-[#102A56]/25 
+                      from-black/65 
+                      via-black/15 
                       to-transparent 
                       opacity-0 
                       group-hover:opacity-100 
@@ -170,7 +170,7 @@ export default function PremiumEventGallery() {
                     >
                       <span className="inline-flex items-center gap-2 font-medium text-[14px] sm:text-[15px] leading-[1.4] tracking-[0.01em] text-[#FFFFFF]">
                         View Event
-                        <ArrowRight className="w-4 h-4 stroke-[2] text-[#F97316] group-hover:translate-x-1 transition-transform duration-300" aria-hidden="true" focusable="false" />
+                        <ArrowRight className="w-4 h-4 stroke-[2] text-[#F7A800] group-hover:translate-x-1 transition-transform duration-300" aria-hidden="true" focusable="false" />
                       </span>
                     </div>
 

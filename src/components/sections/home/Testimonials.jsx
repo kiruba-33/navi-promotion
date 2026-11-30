@@ -186,10 +186,10 @@ function TestimonialCard({ item, onSelectCard }) {
       role="button"
       tabIndex={0}
       aria-label={`Watch testimonial from ${item.author}, ${item.company}`}
-      className="w-[280px] sm:w-[320px] md:w-[360px] shrink-0 bg-[#F1F5F9]/60 hover:bg-[#FFFFFF] rounded-2xl p-3.5 sm:p-4 border border-[#0F172A]/10 hover:border-[#2563EB]/40 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between gap-3.5 cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+      className="w-[280px] sm:w-[320px] md:w-[360px] shrink-0 bg-[#F1F5F9]/60 hover:bg-[#FFFFFF] rounded-2xl p-3.5 sm:p-4 border border-[#0F172A]/10 hover:border-[#00488E]/40 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between gap-3.5 cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E]"
     >
       {/* Video with Viewport Autoplay */}
-      <div className="relative aspect-[16/10] rounded-xl overflow-hidden group/thumb cursor-pointer bg-[#102A56] border border-[#0F172A]/10">
+      <div className="relative aspect-[16/10] rounded-xl overflow-hidden group/thumb cursor-pointer bg-[#0F172A] border border-[#0F172A]/10">
         <video
           ref={videoRef}
           src={item.videoUrl}
@@ -201,12 +201,12 @@ function TestimonialCard({ item, onSelectCard }) {
           className="w-full h-full object-cover"
         />
 
-        {/* Dark Overlay Gradient */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#102A56]/90 via-[#102A56]/25 to-transparent pointer-events-none" />
+        {/* Neutral Contrast Gradient */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent pointer-events-none" />
 
         {/* Center Play Button Overlay */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div className="w-11 h-11 rounded-lg bg-[#2563EB] group-hover:bg-[#F97316] text-[#FFFFFF] flex items-center justify-center shadow-lg transition-colors duration-300 relative">
+          <div className="w-11 h-11 rounded-lg bg-[#00488E] group-hover:bg-[#F7A800] text-[#FFFFFF] group-hover:text-[#00488E] flex items-center justify-center shadow-lg transition-colors duration-300 relative">
             <Play className="w-4 h-4 fill-white ml-0.5" aria-hidden="true" focusable="false" />
           </div>
         </div>
@@ -231,14 +231,14 @@ function TestimonialCard({ item, onSelectCard }) {
             </h4>
             <p className="text-[12px] sm:text-[13px] leading-[1.4] text-[#0F172A]/70 truncate font-normal">
               {item.role},{" "}
-              <span className="text-[#2563EB] font-medium">{item.company}</span>
+              <span className="text-[#00488E] font-medium">{item.company}</span>
             </p>
           </div>
         </div>
 
         {/* Verified Rating Badge */}
-        <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FFFFFF] border border-[#0F172A]/10 text-[#102A56] text-[12px] font-medium leading-[1.3] shrink-0">
-          <CheckCircle2 className="w-3.5 h-3.5 text-[#F97316]" aria-hidden="true" focusable="false" />
+        <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FFFFFF] border border-[#0F172A]/10 text-[#00488E] text-[12px] font-medium leading-[1.3] shrink-0">
+          <CheckCircle2 className="w-3.5 h-3.5 text-[#00488E]" aria-hidden="true" focusable="false" />
           <span>{item.rating}.0</span>
         </div>
       </div>
@@ -280,8 +280,8 @@ export default function Testimonials() {
 
       {/* Header Block Section */}
       <div className="max-w-3xl mx-auto px-5 sm:px-6 lg:px-8 mb-10 sm:mb-12 text-center relative z-10 flex flex-col items-center">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#102A56]/10 bg-[#F1F5F9] text-[#102A56] text-[12px] sm:text-[13px] font-medium leading-[1.4] mb-4 shadow-xs select-none">
-          <MessageSquareQuote className="w-4 h-4 text-[#F97316]" aria-hidden="true" focusable="false" />
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#00488E]/15 bg-[#F1F5F9] text-[#00488E] text-[12px] sm:text-[13px] font-medium leading-[1.4] mb-4 shadow-xs select-none">
+          <MessageSquareQuote className="w-4 h-4 text-[#00488E]" aria-hidden="true" focusable="false" />
           <span>Client Love</span>
         </div>
 
@@ -296,10 +296,6 @@ export default function Testimonials() {
 
       {/* Dual-Row Infinite Horizontal Marquee Tracks */}
       <div className="relative w-full overflow-hidden flex flex-col gap-6 py-4">
-        {/* Soft Side Fade Masks */}
-        <div className="absolute inset-y-0 left-0 w-12 sm:w-28 bg-gradient-to-r from-[#FFFFFF] to-transparent z-10 pointer-events-none" />
-        <div className="absolute inset-y-0 right-0 w-12 sm:w-28 bg-gradient-to-l from-[#FFFFFF] to-transparent z-10 pointer-events-none" />
-
         {/* ROW 1: Right to Left */}
         <div className="flex gap-5 min-w-max animate-marquee-left">
           {doubleRow1.map((item, idx) => (
@@ -330,13 +326,13 @@ export default function Testimonials() {
           onClick={() => setActiveVideo(null)}
         >
           <div
-            className="relative w-full max-w-4xl bg-[#102A56] rounded-2xl overflow-hidden shadow-2xl border border-white/15 flex flex-col md:flex-row max-h-[90vh]"
+            className="relative w-full max-w-4xl bg-[#00488E] rounded-2xl overflow-hidden shadow-2xl border border-white/15 flex flex-col md:flex-row max-h-[90vh]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
             <button
               onClick={() => setActiveVideo(null)}
-              className="absolute top-4 right-4 text-[#F1F5F9]/80 hover:text-[#FFFFFF] transition-colors p-2 rounded-lg hover:bg-white/10 z-20 bg-[#102A56]/70 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
+              className="absolute top-4 right-4 text-[#F1F5F9]/80 hover:text-[#FFFFFF] transition-colors p-2 rounded-lg hover:bg-white/10 z-20 bg-[#00488E]/75 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
               aria-label="Close modal"
             >
               <X className="w-6 h-6" aria-hidden="true" focusable="false" />
@@ -354,9 +350,9 @@ export default function Testimonials() {
             </div>
 
             {/* Client Detail Info Panel */}
-            <div className="p-6 md:p-8 flex flex-col justify-between bg-[#102A56] md:w-2/5 max-h-[40vh] md:max-h-none overflow-y-auto">
+            <div className="p-6 md:p-8 flex flex-col justify-between bg-[#00488E] md:w-2/5 max-h-[40vh] md:max-h-none overflow-y-auto">
               <div className="mt-4 md:mt-8">
-                <Quote className="w-8 h-8 text-[#F97316]/60 mb-4" aria-hidden="true" focusable="false" />
+                <Quote className="w-8 h-8 text-[#F7A800]/75 mb-4" aria-hidden="true" focusable="false" />
                 <p className="text-[#FFFFFF] text-[15px] md:text-[17px] font-normal leading-[1.65] mb-6 italic">
                   "{activeVideo.content}"
                 </p>
@@ -374,7 +370,7 @@ export default function Testimonials() {
                   </h4>
                   <p className="text-[#F1F5F9]/80 text-[13px] sm:text-[14px] font-normal leading-[1.4] mt-0.5">
                     {activeVideo.role},{" "}
-                    <span className="text-[#F97316] font-medium">
+                    <span className="text-[#F7A800] font-medium">
                       {activeVideo.company}
                     </span>
                   </p>

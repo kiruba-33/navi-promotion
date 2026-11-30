@@ -9,15 +9,15 @@ export default function ServiceCTA({
   return (
     <section className="py-12 sm:py-16 lg:py-20 bg-white">
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-2xl bg-[#102A56] p-8 sm:p-12 lg:p-14 text-white shadow-xl border border-[#102A56]">
+        <div className="relative overflow-hidden rounded-2xl bg-[#00488E] p-8 sm:p-12 lg:p-14 text-white shadow-xl border border-[#00488E]">
           {/* Ambient Glow */}
-          <div className="absolute top-0 right-0 w-[450px] h-[450px] bg-[#2563EB]/20 rounded-full blur-[100px] pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-[350px] h-[350px] bg-[#F97316]/10 rounded-full blur-[100px] pointer-events-none" />
+          <div className="absolute top-0 right-0 w-[450px] h-[450px] bg-white/10 rounded-full blur-[100px] pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-[350px] h-[350px] bg-[#F7A800]/15 rounded-full blur-[100px] pointer-events-none" />
 
           <div className="relative z-10 max-w-3xl">
             {/* Eyebrow Badge */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-white/10 border border-white/15 backdrop-blur-md mb-6 select-none">
-              <Rocket className="w-4 h-4 text-[#F97316]" />
+              <Rocket className="w-4 h-4 text-[#F7A800]" />
               <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-white">
                 Let&apos;s Build Together
               </span>
@@ -37,7 +37,7 @@ export default function ServiceCTA({
             <div className="flex flex-wrap items-center gap-4">
               <Link
                 to="/become-client"
-                className="h-12 px-7 rounded-[10px] bg-[#F97316] text-white font-medium text-[14px] sm:text-[15px] inline-flex items-center justify-center gap-2 hover:bg-[#2563EB] transition-all duration-200 shadow-md"
+                className="h-12 px-7 rounded-[10px] bg-[#F7A800] text-[#00488E] font-semibold text-[14px] sm:text-[15px] inline-flex items-center justify-center gap-2 hover:bg-white hover:text-[#00488E] transition-all duration-200 shadow-md"
               >
                 <span>Become Client</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" focusable="false" />
@@ -54,17 +54,17 @@ export default function ServiceCTA({
             {/* Trust Indicators */}
             <div className="mt-10 pt-8 border-t border-white/15 flex flex-wrap items-center gap-6 sm:gap-8 text-xs sm:text-sm text-[#F1F5F9]/85">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#F97316]" />
+                <CheckCircle2 className="w-4 h-4 text-[#F7A800]" />
                 <span>Strategy-First Execution</span>
               </div>
 
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#F97316]" />
+                <CheckCircle2 className="w-4 h-4 text-[#F7A800]" />
                 <span>Transparent Delivery SLAs</span>
               </div>
 
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#F97316]" />
+                <CheckCircle2 className="w-4 h-4 text-[#F7A800]" />
                 <span>Measurable Growth Impact</span>
               </div>
             </div>

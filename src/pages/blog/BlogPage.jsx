@@ -12,70 +12,49 @@ import {
 } from "../../data/blogs";
 
 export default function BlogPage() {
-  const [activeCategory, setActiveCategory] =
-    useState("All");
-
-  const [searchQuery, setSearchQuery] =
-    useState("");
+  const [activeCategory, setActiveCategory] = useState("All");
+  const [searchQuery, setSearchQuery] = useState("");
 
   const { containerRef, yText, opacityHero, scaleImage } = useHeroScrollAnimation();
 
-  const filteredPosts = blogs.filter(
-    (post) => {
-      const matchesCategory =
-        activeCategory === "All" ||
-        post.category === activeCategory;
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const isFiltered = activeCategory !== "All" || normalizedQuery !== "";
 
-      const matchesSearch =
-        post.title
-          .toLowerCase()
-          .includes(
-            searchQuery.toLowerCase()
-          ) ||
-        post.excerpt
-          .toLowerCase()
-          .includes(
-            searchQuery.toLowerCase()
-          );
+  const filteredPosts = blogs.filter((post) => {
+    const matchesCategory =
+      activeCategory === "All" || post.category === activeCategory;
 
-      return (
-        matchesCategory &&
-        matchesSearch
-      );
-    }
-  );
+    const matchesSearch =
+      !normalizedQuery ||
+      post.title.toLowerCase().includes(normalizedQuery) ||
+      post.excerpt.toLowerCase().includes(normalizedQuery) ||
+      post.category.toLowerCase().includes(normalizedQuery) ||
+      (post.tags &&
+        post.tags.some((tag) => tag.toLowerCase().includes(normalizedQuery)));
+
+    return matchesCategory && matchesSearch;
+  });
+
+  const handleResetFilters = () => {
+    setActiveCategory("All");
+    setSearchQuery("");
+  };
 
   return (
     <>
       <Helmet>
-        <title>
-          Blog | Navi Promotions
-        </title>
-
+        <title>Blog | Navi Promotions</title>
         <meta
           name="description"
-          content="
-            Latest digital marketing,
-            branding and growth insights
-            from Navi Promotions.
-          "
+          content="Latest digital marketing, branding and growth insights from Navi Promotions."
         />
       </Helmet>
 
-      <main
-        className="
-          bg-white
-          min-h-screen
-        "
-      >
+      <div className="bg-[#FFFFFF] min-h-screen">
         <BlogHero
           categories={blogCategories}
-          activeCategory={
-            activeCategory
-          }
-          setActiveCategory={
-            setActiveCategory
-          }
+          activeCategory={activeCategory}
+          setActiveCategory={setActiveCategory}
           containerRef={containerRef}
           yText={yText}
           opacityHero={opacityHero}
@@ -83,31 +62,33 @@ export default function BlogPage() {
         />
 
         <BlogSearch
-          searchQuery={
-            searchQuery
-          }
-          setSearchQuery={
-            setSearchQuery
-          }
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
         />
 
-        <section
+        <div
           className="
-            max-w-7xl
             mx-auto
+            max-w-7xl
             px-5
             sm:px-6
             lg:px-8
-            pb-20
-            sm:pb-24
-            lg:pb-32
+            pb-16
+            sm:pb-20
+            lg:pb-24
           "
         >
           <BlogGrid
             posts={filteredPosts}
+            allPosts={blogs}
+            categories={blogCategories}
+            isFiltered={isFiltered}
+            activeCategory={activeCategory}
+            onSelectCategory={setActiveCategory}
+            onResetFilters={handleResetFilters}
           />
-        </section>
-      </main>
+        </div>
+      </div>
     </>
   );
 }

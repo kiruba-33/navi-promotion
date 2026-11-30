@@ -7,6 +7,7 @@ import "@fontsource/inter/600.css";
 
 import ArrowButton from "../../ui/ArrowButton";
 import { blogs } from "../../../data/blogs";
+import InsightsAbstractSvg from "./InsightsAbstractSvg";
 
 export default function Insights() {
   return (
@@ -16,12 +17,18 @@ export default function Insights() {
         py-16
         sm:py-20
         lg:py-24
-        bg-[#F1F5F9]
+        bg-[#FFFFFF]
         relative
         overflow-hidden
       "
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 select-none"
+      >
+        <InsightsAbstractSvg />
+      </div>
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
 
         {/* HEADER */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 sm:mb-14 lg:mb-16">
@@ -32,8 +39,8 @@ export default function Insights() {
 
             <React.Fragment>
 
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#102A56]/10 bg-[#FFFFFF] text-[#102A56] text-[12px] sm:text-[13px] font-medium leading-[1.4] mb-4 shadow-xs select-none">
-                <BookOpen className="w-4 h-4 text-[#F97316]" aria-hidden="true" focusable="false" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#00488E]/15 bg-[#FFFFFF] text-[#00488E] text-[12px] sm:text-[13px] font-medium leading-[1.4] mb-4 shadow-xs select-none">
+                <BookOpen className="w-4 h-4 text-[#00488E]" aria-hidden="true" focusable="false" />
                 <span>Company Intel</span>
               </div>
 
@@ -112,7 +119,7 @@ export default function Insights() {
                     shadow-sm
                     hover:shadow-lg
                     transition-shadow duration-300
-                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2
+                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E] focus-visible:ring-offset-2
                   ">
 
                   <img
@@ -127,13 +134,13 @@ export default function Insights() {
                     "
                   />
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#102A56] via-[#102A56]/55 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
 
                   <div className="absolute inset-0 p-6 sm:p-8 lg:p-10 flex flex-col justify-end">
 
                     <div className="flex items-center gap-3 mb-4 flex-wrap">
 
-                      <span className="px-3 py-1 bg-[#2563EB] border border-white/20 rounded-lg text-[12px] font-medium leading-[1.3] text-[#FFFFFF] uppercase tracking-[0.04em]">
+                      <span className="px-3 py-1 bg-[#00488E] border border-white/20 rounded-lg text-[12px] font-medium leading-[1.3] text-[#FFFFFF] uppercase tracking-[0.04em]">
 
                         {post.category}
 
@@ -160,7 +167,7 @@ export default function Insights() {
                         mb-5
                         transition-colors
                         duration-300
-                        group-hover:text-[#F97316]
+                        group-hover:text-[#F7A800]
                       `}
                     >
                       {post.title}
@@ -175,13 +182,15 @@ export default function Insights() {
                           w-9
                           h-9
                           rounded-lg
-                          bg-[#2563EB]
+                          bg-[#00488E]
+                          text-[#FFFFFF]
                           flex
                           items-center
                           justify-center
                           transition-all
                           duration-300
-                          group-hover:bg-[#F97316]
+                          group-hover:bg-[#F7A800]
+                          group-hover:text-[#00488E]
                         "
                       >
 
@@ -218,7 +227,7 @@ export default function Insights() {
           <ArrowButton
             text="Explore All Insights"
             to="/blog"
-            className="!text-[14px] sm:!text-[15px] !font-medium !py-3.5 !px-6 !rounded-[10px] !bg-[#2563EB] hover:!bg-[#102A56] !shadow-md !shadow-[#2563EB]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
+            className="!text-[14px] sm:!text-[15px] !font-medium !py-3.5 !px-6 !rounded-[10px] !bg-[#00488E] hover:!bg-[#F7A800] hover:!text-[#00488E] !shadow-md !shadow-[#00488E]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E] focus-visible:ring-offset-2"
           />
 
         </div>

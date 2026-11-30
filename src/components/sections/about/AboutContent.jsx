@@ -14,8 +14,8 @@ export default function AboutContent() {
           {/* Left */}
           <div>
             {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#102A56]/10 bg-[#F1F5F9] text-[#102A56] text-[12px] sm:text-[13px] font-medium mb-5 shadow-xs select-none">
-              <BookOpen className="w-4 h-4 text-[#F97316]" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#00488E]/15 bg-[#F1F5F9] text-[#00488E] text-[12px] sm:text-[13px] font-medium mb-5 shadow-xs select-none">
+              <BookOpen className="w-4 h-4 text-[#00488E]" aria-hidden="true" />
               <span>{aboutContentData.badge}</span>
             </div>
 
@@ -63,7 +63,7 @@ export default function AboutContent() {
                 {item.value}
               </h3>
 
-              <p className="text-[12px] sm:text-[13px] font-medium uppercase tracking-[0.04em] text-[#102A56]/80">
+              <p className="text-[12px] sm:text-[13px] font-medium uppercase tracking-[0.04em] text-[#00488E]/80">
                 {item.label}
               </p>
             </div>

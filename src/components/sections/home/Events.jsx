@@ -25,8 +25,8 @@ export default function Events() {
         <div className="flex flex-col md:flex-row items-start md:items-end justify-between mb-12 sm:mb-14 gap-8">
           <div className="max-w-2xl">
             {/* TAG */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#102A56]/10 bg-[#F1F5F9] text-[#102A56] text-[12px] sm:text-[13px] font-medium leading-[1.4] mb-4 select-none shadow-xs">
-              <Calendar className="w-4 h-4 text-[#F97316]" aria-hidden="true" focusable="false" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#00488E]/15 bg-[#F1F5F9] text-[#00488E] text-[12px] sm:text-[13px] font-medium leading-[1.4] mb-4 select-none shadow-xs">
+              <Calendar className="w-4 h-4 text-[#00488E]" aria-hidden="true" focusable="false" />
               <span>Latest Events</span>
             </div>
 
@@ -46,8 +46,8 @@ export default function Events() {
             <ArrowButton
               text="Explore Gallery"
               to="/gallery"
-              variant="orange"
-              className="!text-[14px] sm:!text-[15px] !font-medium !py-3.5 !px-6 !rounded-[10px] !bg-[#F97316] hover:!bg-[#102A56] !shadow-md !shadow-[#F97316]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
+              variant="yellow"
+              className="!text-[14px] sm:!text-[15px] !font-semibold !py-3.5 !px-6 !rounded-[10px] !bg-[#F7A800] hover:!bg-[#00488E] !text-[#00488E] hover:!text-[#FFFFFF] !shadow-md !shadow-[#00488E]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E] focus-visible:ring-offset-2"
             />
           </div>
         </div>
@@ -76,7 +76,7 @@ export default function Events() {
                 <Link
                   to="/gallery"
                   aria-label="View event photo in gallery"
-                  className="block relative w-full h-[280px] sm:h-[380px] lg:h-[460px] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-inset rounded-2xl"
+                  className="block relative w-full h-[280px] sm:h-[380px] lg:h-[460px] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E] focus-visible:ring-inset rounded-2xl"
                 >
                   <img
                     src={img}
@@ -88,14 +88,14 @@ export default function Events() {
                     "
                   />
 
-                  {/* Gradient Overlay */}
+                  {/* Neutral Hover Gradient */}
                   <div
                     className="
                       absolute
                       inset-0
                       bg-gradient-to-t
-                      from-[#102A56]/90
-                      via-[#102A56]/25
+                      from-black/65
+                      via-black/15
                       to-transparent
                       opacity-0
                       group-hover:opacity-100
@@ -119,7 +119,7 @@ export default function Events() {
                   >
                     <span className="text-[#FFFFFF] font-medium flex items-center gap-2 text-[14px] sm:text-[15px] leading-[1.4]">
                       View Event
-                      <ArrowRight className="w-4 h-4 text-[#F97316] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" focusable="false" />
+                      <ArrowRight className="w-4 h-4 text-[#F7A800] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" focusable="false" />
                     </span>
                   </div>
                 </Link>

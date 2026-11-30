@@ -72,7 +72,7 @@ export default function DevelopmentHero() {
               mb-6
             "
           >
-            <Code2 className="w-4 h-4 text-[#F97316]" />
+            <Code2 className="w-4 h-4 text-[#F7A800]" />
 
             <span
               className="

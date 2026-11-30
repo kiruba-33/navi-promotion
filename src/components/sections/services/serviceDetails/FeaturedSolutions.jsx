@@ -1,17 +1,24 @@
 import React from "react";
 import { Layers } from "lucide-react";
+import { FeaturedSolutionsAbstractSvg } from "../../../svg/ServiceDetailWaveSvgs";
 
 export default function FeaturedSolutions({
   solutions = [],
 }) {
   return (
-    <section className="py-12 sm:py-16 lg:py-20 bg-[#F1F5F9] border-b border-slate-200/80">
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden py-12 sm:py-16 lg:py-20 border-b border-slate-200/80">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 select-none"
+      >
+        <FeaturedSolutionsAbstractSvg />
+      </div>
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl mb-12 sm:mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-white border border-[#2563EB]/20 shadow-2xs mb-5 select-none">
-            <Layers className="w-4 h-4 text-[#F97316]" />
-            <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-[#2563EB]">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-white border border-[#00488E]/20 shadow-2xs mb-5 select-none">
+            <Layers className="w-4 h-4 text-[#00488E]" />
+            <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-[#00488E]">
               Specialized Solutions
             </span>
           </div>
@@ -30,12 +37,12 @@ export default function FeaturedSolutions({
           {solutions.map((solution, index) => (
             <div
               key={index}
-              className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-xs hover:border-[#2563EB]/40 hover:shadow-md transition-all duration-300"
+              className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-xs hover:border-[#00488E]/40 hover:shadow-md transition-all duration-300"
             >
               <div>
                 {/* Header Tag */}
                 <div className="flex items-center justify-between mb-5">
-                  <span className="w-10 h-10 rounded-xl bg-[#F97316]/10 border border-[#F97316]/25 flex items-center justify-center text-[#F97316] group-hover:bg-[#F97316] group-hover:text-white transition-colors font-semibold text-sm">
+                  <span className="w-10 h-10 rounded-xl bg-[#F7A800]/15 border border-[#F7A800]/45 flex items-center justify-center text-[#00488E] group-hover:bg-[#00488E] group-hover:text-[#F7A800] transition-colors font-semibold text-sm">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="text-[11px] font-medium uppercase tracking-wider text-[#0F172A]/45">
@@ -44,7 +51,7 @@ export default function FeaturedSolutions({
                 </div>
 
                 {/* Title */}
-                <h3 className="heading-card text-[20px] sm:text-[22px] font-semibold leading-[1.3] text-[#0F172A] group-hover:text-[#2563EB] transition-colors mb-3">
+                <h3 className="heading-card text-[20px] sm:text-[22px] font-semibold leading-[1.3] text-[#0F172A] group-hover:text-[#00488E] transition-colors mb-3">
                   {solution.title}
                 </h3>
 
@@ -63,10 +70,10 @@ export default function FeaturedSolutions({
                     return (
                       <div
                         key={tag}
-                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#F1F5F9] border border-slate-200/80 text-[#102A56] text-xs font-medium hover:border-[#2563EB]/40 transition-colors"
+                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#F1F5F9] border border-slate-200/80 text-[#00488E] text-xs font-medium hover:border-[#00488E]/40 transition-colors"
                       >
                         {TagIcon && (
-                          <TagIcon className="w-3.5 h-3.5 text-[#F97316]" />
+                          <TagIcon className="w-3.5 h-3.5 text-[#00488E]" />
                         )}
                         <span>{tag}</span>
                       </div>

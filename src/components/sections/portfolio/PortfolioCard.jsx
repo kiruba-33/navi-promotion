@@ -1,8 +1,6 @@
-import React, { useState, memo } from "react";
+import React, { memo } from "react";
 import {
   ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
   ExternalLink,
   Globe,
 } from "lucide-react";
@@ -11,33 +9,10 @@ const PortfolioCard = memo(function PortfolioCard({
   item,
   onProjectSelect,
 }) {
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  const images = item.images && item.images.length > 0
-    ? item.images
-    : item.image
-    ? [item.image]
-    : [];
-
-  const currentImage = images[currentIndex] || item.coverImage || item.image;
-
-  const nextSlide = (event) => {
-    event.stopPropagation();
-    if (images.length <= 1) return;
-    setCurrentIndex(
-      (prev) => (prev + 1) % images.length
-    );
-  };
-
-  const prevSlide = (event) => {
-    event.stopPropagation();
-    if (images.length <= 1) return;
-    setCurrentIndex(
-      (prev) =>
-        (prev - 1 + images.length) %
-        images.length
-    );
-  };
+  const previewImage =
+    item.coverImage ||
+    item.image ||
+    (item.images && item.images.length > 0 ? item.images[0] : null);
 
   const hasLiveUrl =
     item.liveUrl &&
@@ -55,310 +30,152 @@ const PortfolioCard = memo(function PortfolioCard({
     onProjectSelect(item);
   };
 
+  const resultText = item.results || item.result;
+  const descriptionText = item.shortDescription || item.description;
+
   return (
     <article
       onClick={handleCardClick}
       className="
         group
-        relative
-        h-[420px]
-        sm:h-[450px]
-        overflow-hidden
-        rounded-2xl
-        border
-        border-[#0F172A]/10
+        flex
+        flex-col
         bg-[#FFFFFF]
         cursor-pointer
-        transition-all
-        duration-300
-        hover:border-[#2563EB]/50
-        shadow-xs hover:shadow-md
       "
     >
-      <div className="relative h-full w-full overflow-hidden">
-        {/* Slider Image / Clean Fallback (z-0: Bottom layer) */}
-        {currentImage ? (
+      {/* 1. Single Static Image Container — Smooth 20px Curved Corners */}
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[20px] bg-[#F1F5F9]">
+        {previewImage ? (
           <img
-            src={currentImage}
+            src={previewImage}
             alt={item.title}
+            loading="lazy"
+            decoding="async"
             className="
-              absolute
-              inset-0
               h-full
               w-full
+              rounded-[20px]
               object-cover
-              z-0
-              transition-opacity
-              duration-300
+              object-center
+              transition-transform
+              duration-500
+              group-hover:scale-[1.03]
             "
           />
         ) : (
-          <div className="absolute inset-0 z-0 flex flex-col items-center justify-center bg-[#102A56] p-6 text-center select-none">
-            <div className="w-14 h-14 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center mb-3 backdrop-blur-sm">
-              <Globe className="w-7 h-7 text-[#F97316]" />
-            </div>
-            <span className="text-[12px] font-medium uppercase tracking-[0.04em] text-[#F1F5F9]/75">
-              Official Web Platform
-            </span>
-          </div>
-        )}
-
-        {/* Deep Navy Overlay */}
-        <div
-          className="
-            absolute
-            inset-0
-            bg-gradient-to-r
-            from-[#102A56]/85
-            via-[#102A56]/55
-            to-[#102A56]/25
-            z-10
-          "
-        />
-
-        {/* Extra Depth Fade Layer */}
-        <div
-          className="
-            absolute
-            inset-0
-            bg-gradient-to-t
-            from-[#102A56]/85
-            via-transparent
-            to-[#102A56]/20
-            z-10
-          "
-        />
-
-        {/* Content Panel */}
-        <div
-          className="
-            absolute
-            inset-0
-            z-20
-            flex
-            flex-col
-            justify-between
-            p-6
-            sm:p-7
-          "
-        >
-          {/* Top Row: Service Tag & Action Arrow / Preview */}
-          <div className="flex items-center justify-between gap-3">
-            <span
-              className="
-                inline-block
-                rounded-lg
-                bg-[#102A56]/75
-                border border-white/20
-                px-3
-                py-1
-                text-[11px]
-                font-medium
-                uppercase
-                tracking-[0.04em]
-                text-[#F1F5F9]
-                backdrop-blur-md
-              "
-            >
-              {item.service}
-            </span>
-
-            <div className="flex items-center gap-2">
-              {hasLiveUrl && (
-                <button
-                  type="button"
-                  onClick={handlePreviewClick}
-                  className="
-                    inline-flex
-                    items-center
-                    gap-1.5
-                    rounded-lg
-                    bg-[#FFFFFF]
-                    hover:bg-[#F97316]
-                    text-[#102A56]
-                    hover:text-[#FFFFFF]
-                    px-3
-                    py-1.5
-                    text-[12px]
-                    font-medium
-                    shadow-sm
-                    transition-colors
-                    cursor-pointer
-                  "
-                  title="Open live preview in new tab"
-                >
-                  <span>Preview</span>
-                  <ExternalLink size={12} />
-                </button>
-              )}
-
-              {/* Action Icon Container */}
-              <div
-                className="
-                  flex
-                  h-10
-                  w-10
-                  shrink-0
-                  items-center
-                  justify-center
-                  rounded-lg
-                  bg-[#2563EB]
-                  group-hover:bg-[#F97316]
-                  text-[#FFFFFF]
-                  opacity-100
-                  lg:opacity-0
-                  transition-all
-                  duration-300
-                  lg:group-hover:opacity-100
-                "
-              >
-                <ArrowUpRight size={18} />
+          <div className="flex h-full w-full flex-col justify-between rounded-[20px] bg-[#F1F5F9] p-6 select-none">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#0F172A]/20" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#0F172A]/15" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#0F172A]/10" />
               </div>
-            </div>
-          </div>
-
-          {/* Bottom Section: Title -> Navigation Controls -> Category + Metric -> Progress Bar */}
-          <div className="w-full">
-            {/* Title Section */}
-            <h3
-              className="
-                mb-3
-                text-[20px]
-                sm:text-[22px]
-                font-semibold
-                text-[#FFFFFF]
-                leading-[1.25]
-                tracking-[-0.005em]
-                break-words
-                line-clamp-2
-              "
-            >
-              {item.title}
-            </h3>
-
-            {/* Carousel Navigation Controls Row (Below Title) */}
-            {images.length > 1 ? (
-              <div
-                className="
-                  mb-3
-                  flex
-                  items-center
-                  justify-between
-                  opacity-100
-                  lg:opacity-0
-                  lg:group-hover:opacity-100
-                  transition-opacity
-                  duration-300
-                "
-              >
-                <button
-                  type="button"
-                  onClick={prevSlide}
-                  className="
-                    flex
-                    h-8
-                    w-8
-                    items-center
-                    justify-center
-                    rounded-lg
-                    bg-[#102A56]/70
-                    border border-white/20
-                    backdrop-blur-md
-                    text-[#FFFFFF]
-                    hover:bg-[#2563EB]
-                    transition-colors
-                    duration-200
-                    cursor-pointer
-                  "
-                  aria-label="Previous image"
-                >
-                  <ChevronLeft size={16} aria-hidden="true" focusable="false" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={nextSlide}
-                  className="
-                    flex
-                    h-8
-                    w-8
-                    items-center
-                    justify-center
-                    rounded-lg
-                    bg-[#102A56]/70
-                    border border-white/20
-                    backdrop-blur-md
-                    text-[#FFFFFF]
-                    hover:bg-[#2563EB]
-                    transition-colors
-                    duration-200
-                    cursor-pointer
-                  "
-                  aria-label="Next image"
-                >
-                  <ChevronRight size={16} aria-hidden="true" focusable="false" />
-                </button>
-              </div>
-            ) : null}
-
-            {/* Bottom Row: Category & Results */}
-            <div
-              className="
-                flex
-                items-center
-                justify-between
-                gap-3
-                pt-1
-              "
-            >
-              <p
-                className="
-                  text-[12px]
-                  uppercase
-                  tracking-[0.04em]
-                  text-[#F1F5F9]/85
-                  font-medium
-                "
-              >
-                {item.category}
-              </p>
-
-              <span
-                className="
-                  text-[13px]
-                  sm:text-[14px]
-                  font-semibold
-                  text-[#F97316]
-                  whitespace-nowrap
-                "
-              >
-                {item.results || item.result}
+              <span className="text-[11px] font-medium uppercase tracking-[0.04em] text-[#00488E]">
+                {item.subCategory || "Web Platform"}
               </span>
             </div>
 
-            {/* Progress Bar Indicators */}
-            {images.length > 1 && (
-              <div className="mt-3 flex gap-1.5">
-                {images.map((_, index) => (
-                  <div
-                    key={index}
-                    className={`
-                      h-1
-                      flex-1
-                      rounded-full
-                      transition-all
-                      duration-300
-                      ${
-                        currentIndex === index
-                          ? "bg-white/100"
-                          : "bg-white/25"
-                      }
-                    `}
-                  />
-                ))}
+            <div className="my-auto flex flex-col items-center text-center px-3">
+              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-[#FFFFFF] text-[#00488E] shadow-xs">
+                <Globe className="h-6 w-6" aria-hidden="true" />
               </div>
-            )}
+              <p className="text-[15px] font-semibold text-[#0F172A] leading-[1.35]">
+                {item.client || item.title}
+              </p>
+              <span className="mt-1 text-[12px] font-normal text-[#0F172A]/65">
+                {item.projectType || "Official Web Platform"}
+              </span>
+            </div>
+
+            <div className="h-1" />
           </div>
+        )}
+      </div>
+
+      {/* 2. Clean Editorial Content Directly Below the Image */}
+      <div className="flex flex-1 flex-col pt-4">
+        {/* Category / Service Label + Result */}
+        <div className="mb-1.5 flex items-center justify-between gap-3">
+          <div className="inline-flex items-center gap-2 min-w-0">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#F7A800] shrink-0" aria-hidden="true" />
+            <span className="truncate text-[12px] font-medium uppercase tracking-[0.04em] text-[#00488E]">
+              {item.category}
+              {item.service ? ` · ${item.service}` : ""}
+            </span>
+          </div>
+
+          {resultText && (
+            <span className="shrink-0 text-[12px] font-semibold text-[#0F172A]/80">
+              {resultText}
+            </span>
+          )}
+        </div>
+
+        {/* Project Title */}
+        <h3
+          className="
+            text-[19px]
+            sm:text-[20px]
+            font-semibold
+            text-[#0F172A]
+            group-hover:text-[#00488E]
+            leading-[1.3]
+            tracking-[-0.005em]
+            transition-colors
+            duration-200
+          "
+        >
+          {item.title}
+        </h3>
+
+        {/* Existing Project Description */}
+        {descriptionText && (
+          <p className="mt-2 text-[14px] text-[#0F172A]/75 leading-[1.6] font-normal line-clamp-2">
+            {descriptionText}
+          </p>
+        )}
+
+        {/* Case Study & Optional Live Preview Actions */}
+        <div className="mt-4 pt-3 border-t border-[#0F172A]/10 flex items-center justify-between gap-3">
+          <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#00488E] group-hover:underline underline-offset-4">
+            <span>View Case Study</span>
+            <ArrowUpRight
+              size={15}
+              className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </span>
+
+          {hasLiveUrl && (
+            <button
+              type="button"
+              onClick={handlePreviewClick}
+              className="
+                inline-flex
+                items-center
+                gap-1.5
+                rounded-[8px]
+                border
+                border-[#00488E]/20
+                bg-[#F1F5F9]
+                hover:bg-[#00488E]
+                text-[#00488E]
+                hover:text-[#FFFFFF]
+                px-3
+                py-1.5
+                text-[12px]
+                font-medium
+                transition-colors
+                duration-200
+                cursor-pointer
+              "
+              title="Open live preview in new tab"
+            >
+              <span>Live Site</span>
+              <ExternalLink size={12} aria-hidden="true" />
+            </button>
+          )}
         </div>
       </div>
     </article>

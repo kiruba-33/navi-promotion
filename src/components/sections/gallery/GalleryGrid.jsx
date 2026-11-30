@@ -37,9 +37,9 @@ export default function GalleryGrid({
           "
         >
           <div
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#102A56]/10 bg-[#F1F5F9] text-[#102A56] text-[12px] sm:text-[13px] font-medium mb-4 shadow-xs select-none"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#00488E]/15 bg-[#F1F5F9] text-[#00488E] text-[12px] sm:text-[13px] font-medium mb-4 shadow-xs select-none"
           >
-            <Camera className="w-4 h-4 text-[#F97316]" aria-hidden="true" />
+            <Camera className="w-4 h-4 text-[#00488E]" aria-hidden="true" />
             <span>Our Events</span>
           </div>
 
@@ -93,7 +93,7 @@ export default function GalleryGrid({
                 border border-[#0F172A]/10
                 bg-[#FFFFFF]
                 shadow-xs hover:shadow-md
-                hover:border-[#2563EB]/40
+                hover:border-[#00488E]/40
                 transition-all
                 duration-300
               "
@@ -111,14 +111,14 @@ export default function GalleryGrid({
                 "
               />
 
-              {/* Overlay */}
+              {/* Neutral Bottom Contrast Scrim */}
               <div
                 className="
                   absolute
                   inset-0
                   bg-gradient-to-t
-                  from-[#102A56]/95
-                  via-[#102A56]/40
+                  from-black/75
+                  via-black/25
                   to-transparent
                 "
               />
@@ -147,7 +147,7 @@ export default function GalleryGrid({
                         rounded-lg
                         border
                         border-white/20
-                        bg-[#102A56]/75
+                        bg-[#00488E]/80
                         px-3
                         py-1.5
                         text-[12px]
@@ -156,7 +156,7 @@ export default function GalleryGrid({
                         backdrop-blur-md
                       "
                     >
-                      <Calendar className="h-3.5 w-3.5 text-[#F97316]" aria-hidden="true" focusable="false" />
+                      <Calendar className="h-3.5 w-3.5 text-[#F7A800]" aria-hidden="true" focusable="false" />
                       {event.date}
                     </span>
                   </div>
@@ -207,7 +207,7 @@ export default function GalleryGrid({
                       View Gallery
                     </span>
 
-                    <Maximize2 className="h-4 w-4 text-[#F97316]" aria-hidden="true" />
+                    <Maximize2 className="h-4 w-4 text-[#F7A800]" aria-hidden="true" />
                   </div>
                 </div>
               </div>

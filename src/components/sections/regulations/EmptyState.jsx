@@ -39,7 +39,7 @@ export default function EmptyState({
             className="
               h-7
               w-7
-              text-[#2563EB]
+              text-[#00488E]
             "
            aria-hidden="true" focusable="false" />
         </div>
@@ -72,14 +72,15 @@ export default function EmptyState({
           }}
           className="
             rounded-[10px]
-            bg-[#2563EB]
+            bg-[#00488E]
             px-6
             py-3.5
             text-[14px]
             font-medium
             text-[#FFFFFF]
             transition-colors
-            hover:bg-[#102A56]
+            hover:bg-[#F7A800]
+            hover:text-[#00488E]
             cursor-pointer
           "
         >

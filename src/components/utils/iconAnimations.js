@@ -16,8 +16,8 @@ export const iconWrapperAnimation = `
 
   transition-colors
   duration-300
-  group-hover:bg-[#2563EB]
-  group-hover:border-[#2563EB]
+  group-hover:bg-[#00488E]
+  group-hover:border-[#F7A800]
 `;
 
 export const iconRingAnimation = `
@@ -27,7 +27,7 @@ export const iconRingAnimation = `
 export const iconAnimation = `
   w-5
   h-5
-  text-white
+  text-[#F7A800]
 
   transition-transform
   duration-300

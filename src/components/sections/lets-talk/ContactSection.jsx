@@ -76,8 +76,8 @@ export default function ContactSection() {
           {/* Left Side */}
           <div className="lg:sticky lg:top-28 h-fit">
             <div className="mb-5">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#102A56]/10 bg-[#F1F5F9] text-[#102A56] text-[12px] sm:text-[13px] font-medium shadow-xs select-none">
-                <MessageCircle className="w-4 h-4 text-[#F97316]" aria-hidden="true" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#00488E]/15 bg-[#F1F5F9] text-[#00488E] text-[12px] sm:text-[13px] font-medium shadow-xs select-none">
+                <MessageCircle className="w-4 h-4 text-[#00488E]" aria-hidden="true" />
                 <span>Contact Information</span>
               </div>
             </div>
@@ -130,13 +130,13 @@ export default function ContactSection() {
                         justify-center
                         rounded-xl
                         border
-                        border-[#102A56]/10
+                        border-[#00488E]/15
                         bg-[#F1F5F9]
-                        text-[#2563EB]
+                        text-[#00488E]
                         transition-colors
                         duration-200
-                        group-hover:bg-[#2563EB]
-                        group-hover:border-[#2563EB]
+                        group-hover:bg-[#00488E]
+                        group-hover:border-[#00488E]
                         group-hover:text-[#FFFFFF]
                       "
                     >
@@ -167,7 +167,7 @@ export default function ContactSection() {
                         className="
                           text-[15px]
                           font-medium
-                          text-[#102A56]
+                          text-[#00488E]
                         "
                       >
                         {item.value}
@@ -189,19 +189,20 @@ export default function ContactSection() {
                 gap-2.5
                 rounded-[10px]
                 bg-[#FFFFFF]
-                border border-[#102A56]/25
-                hover:border-[#2563EB]
-                hover:text-[#2563EB]
+                border border-[#00488E]/25
+                hover:border-[#00488E]
+                hover:bg-[#00488E]
+                hover:text-[#FFFFFF]
                 px-6
                 py-3.5
                 text-[14px]
                 sm:text-[15px]
                 font-medium
-                text-[#102A56]
+                text-[#00488E]
                 transition-colors
               "
             >
-              <MessageCircle className="h-5 w-5 text-[#F97316]" aria-hidden="true" />
+              <MessageCircle className="h-5 w-5 text-current" aria-hidden="true" />
               Chat On WhatsApp
             </a>
           </div>
@@ -235,7 +236,7 @@ export default function ContactSection() {
                   name="name"
                   placeholder="Full Name"
                   onChange={handleChange}
-                  className="w-full rounded-[10px] border border-[#0F172A]/15 bg-[#F1F5F9] px-4 py-3.5 text-[14px] text-[#0F172A] placeholder:text-[#0F172A]/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus:border-[#2563EB] focus:bg-[#FFFFFF] transition-colors"
+                  className="w-full rounded-[10px] border border-[#0F172A]/15 bg-[#F1F5F9] px-4 py-3.5 text-[14px] text-[#0F172A] placeholder:text-[#0F172A]/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E] focus:border-[#00488E] focus:bg-[#FFFFFF] transition-colors"
                 />
 
                 <input
@@ -243,7 +244,7 @@ export default function ContactSection() {
                   name="email"
                   placeholder="Email Address"
                   onChange={handleChange}
-                  className="w-full rounded-[10px] border border-[#0F172A]/15 bg-[#F1F5F9] px-4 py-3.5 text-[14px] text-[#0F172A] placeholder:text-[#0F172A]/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus:border-[#2563EB] focus:bg-[#FFFFFF] transition-colors"
+                  className="w-full rounded-[10px] border border-[#0F172A]/15 bg-[#F1F5F9] px-4 py-3.5 text-[14px] text-[#0F172A] placeholder:text-[#0F172A]/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E] focus:border-[#00488E] focus:bg-[#FFFFFF] transition-colors"
                 />
               </div>
 
@@ -259,7 +260,7 @@ export default function ContactSection() {
                   name="phone"
                   placeholder="Phone Number"
                   onChange={handleChange}
-                  className="w-full rounded-[10px] border border-[#0F172A]/15 bg-[#F1F5F9] px-4 py-3.5 text-[14px] text-[#0F172A] placeholder:text-[#0F172A]/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus:border-[#2563EB] focus:bg-[#FFFFFF] transition-colors"
+                  className="w-full rounded-[10px] border border-[#0F172A]/15 bg-[#F1F5F9] px-4 py-3.5 text-[14px] text-[#0F172A] placeholder:text-[#0F172A]/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E] focus:border-[#00488E] focus:bg-[#FFFFFF] transition-colors"
                 />
 
                 <input
@@ -267,14 +268,14 @@ export default function ContactSection() {
                   name="company"
                   placeholder="Company Name"
                   onChange={handleChange}
-                  className="w-full rounded-[10px] border border-[#0F172A]/15 bg-[#F1F5F9] px-4 py-3.5 text-[14px] text-[#0F172A] placeholder:text-[#0F172A]/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus:border-[#2563EB] focus:bg-[#FFFFFF] transition-colors"
+                  className="w-full rounded-[10px] border border-[#0F172A]/15 bg-[#F1F5F9] px-4 py-3.5 text-[14px] text-[#0F172A] placeholder:text-[#0F172A]/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E] focus:border-[#00488E] focus:bg-[#FFFFFF] transition-colors"
                 />
               </div>
 
               <select
                 name="service"
                 onChange={handleChange}
-                className="w-full rounded-[10px] border border-[#0F172A]/15 bg-[#F1F5F9] px-4 py-3.5 text-[14px] text-[#0F172A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus:border-[#2563EB] focus:bg-[#FFFFFF] transition-colors cursor-pointer"
+                className="w-full rounded-[10px] border border-[#0F172A]/15 bg-[#F1F5F9] px-4 py-3.5 text-[14px] text-[#0F172A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E] focus:border-[#00488E] focus:bg-[#FFFFFF] transition-colors cursor-pointer"
               >
                 <option value="">
                   Select Service
@@ -302,7 +303,7 @@ export default function ContactSection() {
                 <select
                   name="budget"
                   onChange={handleChange}
-                  className="w-full rounded-[10px] border border-[#0F172A]/15 bg-[#F1F5F9] px-4 py-3.5 text-[14px] text-[#0F172A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus:border-[#2563EB] focus:bg-[#FFFFFF] transition-colors cursor-pointer"
+                  className="w-full rounded-[10px] border border-[#0F172A]/15 bg-[#F1F5F9] px-4 py-3.5 text-[14px] text-[#0F172A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E] focus:border-[#00488E] focus:bg-[#FFFFFF] transition-colors cursor-pointer"
                 >
                   <option value="">
                     Budget Range
@@ -323,7 +324,7 @@ export default function ContactSection() {
                 <select
                   name="timeline"
                   onChange={handleChange}
-                  className="w-full rounded-[10px] border border-[#0F172A]/15 bg-[#F1F5F9] px-4 py-3.5 text-[14px] text-[#0F172A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus:border-[#2563EB] focus:bg-[#FFFFFF] transition-colors cursor-pointer"
+                  className="w-full rounded-[10px] border border-[#0F172A]/15 bg-[#F1F5F9] px-4 py-3.5 text-[14px] text-[#0F172A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E] focus:border-[#00488E] focus:bg-[#FFFFFF] transition-colors cursor-pointer"
                 >
                   <option value="">
                     Project Timeline
@@ -358,8 +359,8 @@ export default function ContactSection() {
                   text-[14px]
                   text-[#0F172A]
                   placeholder:text-[#0F172A]/45
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]
-                  focus:border-[#2563EB]
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E]
+                  focus:border-[#00488E]
                   focus:bg-[#FFFFFF]
                   transition-colors
                 "
@@ -374,21 +375,22 @@ export default function ContactSection() {
                   justify-center
                   gap-2.5
                   rounded-[10px]
-                  bg-[#F97316]
-                  hover:bg-[#102A56]
+                  bg-[#F7A800]
+                  hover:bg-[#00488E]
                   py-3.5
                   text-[14px]
                   sm:text-[15px]
-                  font-medium
-                  text-[#FFFFFF]
+                  font-semibold
+                  text-[#00488E]
+                  hover:text-[#FFFFFF]
                   transition-colors
                   duration-200
                   cursor-pointer
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00488E] focus-visible:ring-offset-2
                 "
               >
                 Send Inquiry
-                <Send className="h-4 w-4 text-[#FFFFFF]" />
+                <Send className="h-4 w-4 text-current" />
               </button>
 
               <p
