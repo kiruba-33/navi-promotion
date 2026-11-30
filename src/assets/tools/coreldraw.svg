@@ -1,8 +1,16 @@
-<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="64" height="64" rx="16" fill="#F8FAFC"/>
-  <circle cx="24" cy="24" r="8" fill="#FF7A00"/>
-  <circle cx="40" cy="24" r="8" fill="#0F172A"/>
-  <circle cx="32" cy="40" r="8" fill="#1D4ED8"/>
-  <path d="M24 24L32 40" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
-  <path d="M40 24L32 40" stroke="#FF7A00" stroke-width="3" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" fill="none">
+  <defs>
+    <linearGradient id="cdr-a" x1="38" y1="38" x2="262" y2="262" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8CC63F"/>
+      <stop offset="0.3" stop-color="#6DB43D"/>
+      <stop offset="0.7" stop-color="#4EA93B"/>
+      <stop offset="1" stop-color="#1D8F37"/>
+    </linearGradient>
+  </defs>
+  <!-- Main balloon shape -->
+  <path d="M150 20C85 20 32 73 32 138c0 42 22 79 55 100l16 42c3 8 14 8 17 0l16-42c33-21 55-58 55-100C191 73 215 20 150 20z" fill="url(#cdr-a)" transform="translate(0,0)"/>
+  <!-- Inner C shape -->
+  <path d="M150 60c-43 0-78 35-78 78s35 78 78 78c14 0 27-4 38-10" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" fill="none"/>
+  <!-- Swoosh detail -->
+  <path d="M198 105c8 12 12 26 12 42 0 20-8 38-20 51" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.6"/>
 </svg>
